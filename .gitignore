@@ -1,85 +1,35 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-
-# Project
-*.idea
-.fuse*
-# C extensions
-*.so
-*.save
-*.xml
-
-# Distribution / packaging
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-lib64/
-parts/
-sdist/
-var/
 *.egg-info/
-.installed.cfg
-*.egg
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
+# Virtual environments
+.venv/
+venv/
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# Build
+build/
+_build/
+dist/
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
+# Testing and coverage
+.pytest_cache/
 .coverage
-.cache
-nosetests.xml
+.coverage.*
+htmlcov/
 coverage.xml
 
-# Translations
-*.mo
-*.pot
+# Static analysis
+.mypy_cache/
+.ruff_cache/
 
-# Django stuff:
-*.log
+# Flatpak
+.flatpak-builder/
+flatpak-build/
+flatpak-repo/
+*.flatpak
 
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-target/
-
-# Diretory files
-.directory
-
-# Config files
-# Database files
-*.db
-
-*.py~
-*.xml~
-*.deb
-*.rpm
-*.pacman
-env*/
-.venv
-.python-version
-.vscode
-*.bin
-.backup
-.env*
-
-package/usr/bin/*
-.flatpak-builder
-repo
-builddir
-dist
-flatpak
+# Editors
+*.swp
+*.swo
+*~
