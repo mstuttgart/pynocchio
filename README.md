@@ -41,6 +41,13 @@
   <em>This screenshot contains a page of the webcomic <a href="https://www.peppercarrot.com/">Pepper&Carrot</a> by David Revoy, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</em>
 </p>
 
+> [!IMPORTANT]
+> This branch contains the ongoing development of Pynocchio 5.0.
+>
+> The application is being rewritten using Python, GTK4 and libadwaita, with a focus on simplicity, maintainability, performance and native Linux desktop integration.
+>
+> This branch is currently experimental and is not ready for production use. For the stable version, please refer to the `main` branch and the existing releases.
+
 ## Features
 
 The current version is stable, and we aim to improve it further.
