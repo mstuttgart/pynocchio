@@ -1,6 +1,6 @@
 #include "window.h"
 
-#define APPLICATION_ID "io.github.mstuttgart.Pynocchio"
+#define APPLICATION_ID "io.github.mstuttgart.Nocchio"
 
 static void on_activate(GtkApplication *app, gpointer user_data) {
 
@@ -9,7 +9,7 @@ static void on_activate(GtkApplication *app, gpointer user_data) {
   GtkWindow *window = gtk_application_get_active_window(app);
 
   if (window == NULL) {
-    window = pynocchio_window_new(app);
+    window = nocchio_window_new(app);
   }
 
   // show window

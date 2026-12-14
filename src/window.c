@@ -46,11 +46,11 @@ static void on_open_clicked(GtkButton *button, gpointer user_data) {
   g_object_unref(dialog);
 }
 
-GtkWindow *pynocchio_window_new(GtkApplication *app) {
+GtkWindow *nocchio_window_new(GtkApplication *app) {
 
   GtkWindow *window = GTK_WINDOW(adw_application_window_new(app));
 
-  gtk_window_set_title(window, "Pynocchio");
+  gtk_window_set_title(window, "Nocchio");
   gtk_window_set_default_size(window, 800, 600);
 
   // Toolbar view

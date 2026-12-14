@@ -1,5 +1,5 @@
 project(
-    'pynocchio',
+    'nocchio',
     'c',
     version: '5.0.0.dev0',
     default_options: [
@@ -17,7 +17,7 @@ sources = files(
 )
 
 executable(
-    'pynocchio',
+    'nocchio',
     sources,
     dependencies: [
         gtk_dep,
