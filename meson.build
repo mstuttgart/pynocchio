@@ -10,10 +10,12 @@ project(
 
 gtk_dep = dependency('gtk4')
 adw_dep = dependency('libadwaita-1')
+archive_dep = dependency('libarchive')
 
 sources = files(
     'src/main.c',
     'src/window.c',
+    'src/comic.c',
 )
 
 executable(
@@ -22,6 +24,7 @@ executable(
     dependencies: [
         gtk_dep,
         adw_dep,
+        archive_dep,
     ],
     install: true,
 )
