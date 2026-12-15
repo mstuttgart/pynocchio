@@ -83,6 +83,7 @@ addopts = "-ra --strict-markers --strict-config"
 [tool.coverage.run]
 branch = true
 source = ["nocchio"]
+patch = ["subprocess"]
 
 [tool.coverage.report]
 show_missing = true

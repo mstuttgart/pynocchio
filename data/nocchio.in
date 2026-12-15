@@ -1,0 +1,6 @@
+#!@PYTHON@
+
+import runpy
+
+runpy.run_module("@MODULE_NAME@", run_name="__main__", alter_sys=True)
+
