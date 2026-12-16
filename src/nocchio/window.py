@@ -8,7 +8,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk  # noqa: E402  # pyright: ignore[reportMissingModuleSource]
 
 
-@Gtk.Template(filename="data/ui/window.ui")
+@Gtk.Template(resource_path="/io/github/mstuttgart/Nocchio/ui/window.ui")
 class NocchioMainWindow(Adw.ApplicationWindow):
     """MainWindow of application"""
 

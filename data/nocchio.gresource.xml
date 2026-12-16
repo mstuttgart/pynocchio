@@ -1,0 +1,5 @@
+<gresources>
+  <gresource prefix="/io/github/mstuttgart/Nocchio">
+    <file>ui/window.ui</file>
+  </gresource>
+</gresources>

@@ -43,6 +43,7 @@ dev = [
     "pytest",
     "pytest-cov",
     "ruff",
+    "rust-just>=1.59.0",
 ]
 
 [tool.uv]
