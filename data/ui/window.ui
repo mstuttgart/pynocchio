@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0" />
+  <requires lib="Adw" version="1.0" />
+
+  <template class="NocchioMainWindow"
+    parent="AdwApplicationWindow">
+
+    <property name="title">Nocchio</property>
+    <property name="default-width">800</property>
+    <property name="default-height">600</property>
+
+    <property name="content">
+      <object class="AdwToolbarView" id="toolbar_view">
+
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <child>
+              <object class="GtkButton" id="header_open_button">
+                <property name="label">Open</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <property name="content">
+          <object class="AdwStatusPage">
+            <property name="title">No Comic Open</property>
+            <property name="description">Open a comic book to start reading</property>
+            <property name="icon-name">x-office-document-symbolic</property>
+            <child>
+              <object class="GtkButton" id="open_button">
+                <property name="label">Open Comic</property>
+                <property name="halign">center</property>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </property>
+
+      </object>
+    </property>
+
+  </template>
+
+</interface>

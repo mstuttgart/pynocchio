@@ -2,6 +2,8 @@
 
 import gi
 
+from nocchio.window import NocchioMainWindow
+
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
@@ -21,8 +23,6 @@ class NocchioApplication(Adw.Application):
         window = self.get_active_window()
 
         if window is None:
-            window = Adw.ApplicationWindow(application=self)
-            window.set_title("Nocchio")
-            window.set_default_size(800, 600)
+            window = NocchioMainWindow(application=self)
 
         window.present()
