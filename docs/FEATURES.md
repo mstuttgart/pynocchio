@@ -12,3 +12,5 @@ CBZ, CBR and PDF; single-page reading; fit width/height/window; page selection, 
 
 ## Later
 Recent files, reading progress, bookmarks, double-page and manga modes, manual zoom, thumbnails, CBT/CB7, rotation, image directories, adjacent documents, continuous reading and export. These are candidates, not commitments. No database until a feature needs it.
+
+The initial reader indexes JPEG, PNG and WebP filenames. Archive indexing, page reads and image decoding temporarily run synchronously on the GTK thread. Large or highly compressed pages may pause the interface and consume substantial memory. Only the requested page is read, with no page cache.

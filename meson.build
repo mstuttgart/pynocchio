@@ -23,6 +23,8 @@ py.install_sources(
         'src/nocchio/__init__.py',
         'src/nocchio/__main__.py',
         'src/nocchio/application.py',
+        'src/nocchio/document.py',
+        'src/nocchio/reader.py',
         'src/nocchio/window.py',
     ],
     subdir: 'nocchio',
