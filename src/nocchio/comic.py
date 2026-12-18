@@ -1,9 +1,17 @@
 """Index a CBZ without extracting its contents."""
 
 import re
+import sys
 import zlib
+from lzma import LZMAError
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile, ZipInfo
+
+_READ_ERRORS: tuple[type[Exception], ...] = (RuntimeError, EOFError, zlib.error, LZMAError)
+if sys.version_info >= (3, 14):
+    from compression.zstd import ZstdError
+
+    _READ_ERRORS += (ZstdError,)
 
 _IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
 
@@ -13,9 +21,12 @@ def _natural_key(entry: ZipInfo) -> list[str | int]:
     return [int(part) if i % 2 else part for i, part in enumerate(parts)]
 
 
-class Document:
+class Comic:
     def __init__(self, path: Path) -> None:
-        self._archive = ZipFile(path)
+        try:
+            self._archive = ZipFile(path)
+        except NotImplementedError as error:
+            raise BadZipFile("Unsupported ZIP version") from error
         try:
             self._pages = sorted(
                 (
@@ -40,7 +51,7 @@ class Document:
             raise IndexError(index)
         try:
             return self._archive.read(self._pages[index])
-        except (RuntimeError, EOFError, zlib.error) as error:
+        except _READ_ERRORS as error:
             raise BadZipFile("Cannot decompress page") from error
 
     def close(self) -> None:

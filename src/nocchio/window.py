@@ -5,7 +5,7 @@ from zipfile import BadZipFile
 
 import gi
 
-from nocchio.document import Document
+from nocchio.comic import Comic
 from nocchio.reader import Reader
 
 gi.require_version("Gtk", "4.0")
@@ -23,7 +23,7 @@ class NocchioMainWindow(Adw.ApplicationWindow):
     def __init__(self, application: Adw.Application) -> None:
         super().__init__(application=application)
 
-        self.document: Document | None = None
+        self.comic: Comic | None = None
         self.reader: Reader | None = None
         self.header_open_button.connect("clicked", self._choose)
         self.open_button.connect("clicked", self._choose)
@@ -62,27 +62,27 @@ class NocchioMainWindow(Adw.ApplicationWindow):
 
     def _open(self, path: Path) -> None:
         try:
-            document = Document(path)
+            comic = Comic(path)
         except (OSError, BadZipFile, ValueError):
             self.overlay.add_toast(Adw.Toast(title="Could not open CBZ or no supported pages"))
             return
-        if not self._show_page(document, Reader(document.page_count)):
-            document.close()
+        if not self._show_page(comic, Reader(comic.page_count)):
+            comic.close()
             return
-        if self.document is not None:
-            self.document.close()
-        self.document = document
+        if self.comic is not None:
+            self.comic.close()
+        self.comic = comic
 
     def _navigate(self, button: Gtk.Button, offset: int) -> None:
-        if self.document is None or self.reader is None:
+        if self.comic is None or self.reader is None:
             return
         target = self.reader.move(offset)
         if target != self.reader:
-            self._show_page(self.document, target)
+            self._show_page(self.comic, target)
 
-    def _show_page(self, document: Document, reader: Reader) -> bool:
+    def _show_page(self, comic: Comic, reader: Reader) -> bool:
         try:
-            data = document.read_page(reader.index)
+            data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
         except (OSError, BadZipFile, GLib.Error, ValueError):
             self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
@@ -95,6 +95,6 @@ class NocchioMainWindow(Adw.ApplicationWindow):
         return True
 
     def _close(self, window: Gtk.Window) -> bool:
-        if self.document is not None:
-            self.document.close()
+        if self.comic is not None:
+            self.comic.close()
         return False
