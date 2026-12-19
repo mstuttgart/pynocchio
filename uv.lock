@@ -466,7 +466,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pygobject" },
-    { name = "rarfile", git = "https://github.com/mstuttgart/rarfile.git?rev=3d615331621c0153a1a4182341e6581699fb2869" },
+    { name = "rarfile", git = "https://github.com/mstuttgart/rarfile.git?rev=cd7c666f8d600544587d7f612a4f81534b19fa7f" },
 ]
 
 [package.metadata.requires-dev]
@@ -512,7 +512,7 @@ wheels = [
 [[package]]
 name = "rarfile"
 version = "5.0.dev1"
-source = { git = "https://github.com/mstuttgart/rarfile.git?rev=3d615331621c0153a1a4182341e6581699fb2869#3d615331621c0153a1a4182341e6581699fb2869" }
+source = { git = "https://github.com/mstuttgart/rarfile.git?rev=cd7c666f8d600544587d7f612a4f81534b19fa7f#cd7c666f8d600544587d7f612a4f81534b19fa7f" }
 dependencies = [
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]

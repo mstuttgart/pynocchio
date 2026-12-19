@@ -17,7 +17,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/mstuttgart/rarfile.git
-        commit: 3d615331621c0153a1a4182341e6581699fb2869
+        commit: cd7c666f8d600544587d7f612a4f81534b19fa7f
       - type: file
         url: https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl
         sha256: 51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670

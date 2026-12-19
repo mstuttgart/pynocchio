@@ -52,7 +52,7 @@ package = false
 config-settings-package = { pygobject-stubs = { config = "Gtk4,Gdk4,Soup3" } }
 
 [tool.uv.sources]
-rarfile = { git = "https://github.com/mstuttgart/rarfile.git", rev = "3d615331621c0153a1a4182341e6581699fb2869" }
+rarfile = { git = "https://github.com/mstuttgart/rarfile.git", rev = "cd7c666f8d600544587d7f612a4f81534b19fa7f" }
 
 [tool.ruff]
 target-version = "py312"

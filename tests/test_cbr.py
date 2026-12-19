@@ -73,3 +73,12 @@ def test_comment_cleanup_without_supported_pages(tmp_path: Path) -> None:
 def test_directory_collides_with_page_name() -> None:
     with pytest.raises(ValueError, match="Duplicate"):
         Comic(FIXTURES / "collision.cbr")
+
+
+def test_stored_rar3_page_truncated_after_indexing(tmp_path: Path) -> None:
+    path = tmp_path / "book.cbr"
+    path.write_bytes((FIXTURES / "rar3.cbr").read_bytes())
+    with closing(Comic(path)) as comic:
+        path.write_bytes(b"")
+        with pytest.raises(BadRarFile):
+            comic.read_page(1)
