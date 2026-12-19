@@ -5,7 +5,6 @@ import sys
 
 from gi.repository import Gio
 
-# register resources
 resource_file = os.environ.get(
     "PYNOCCHIO_RESOURCE_FILE",
     "build/pynocchio.gresource",

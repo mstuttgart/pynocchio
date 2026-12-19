@@ -13,8 +13,6 @@ APPLICATION_ID = "io.github.mstuttgart.Pynocchio"
 
 
 class PynocchioApplication(Adw.Application):
-    """Main application class."""
-
     def __init__(self) -> None:
         super().__init__(application_id=APPLICATION_ID)
 

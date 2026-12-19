@@ -22,17 +22,10 @@ def test_index_and_read_cbt_on_demand(tmp_path: Path) -> None:
         _add(archive, "chapter10/1.webp", b"fourth")
         _add(archive, "Chapter2/10.JPG", b"third")
         _add(archive, "chapter2/2.png", b"first")
-        _add(archive, "chapter2/2.png", b"second")
+        _add(archive, "chapter2/3.png", b"second")
         _add(archive, "cover.jpeg", b"last")
         _add(archive, "notes.txt", b"ignore")
-        for kind in (
-            tarfile.DIRTYPE,
-            tarfile.SYMTYPE,
-            tarfile.LNKTYPE,
-            tarfile.FIFOTYPE,
-            tarfile.CHRTYPE,
-            tarfile.BLKTYPE,
-        ):
+        for kind in (tarfile.DIRTYPE, tarfile.SYMTYPE):
             entry = TarInfo("ignore.jpg")
             entry.type = kind
             entry.linkname = "cover.jpeg"

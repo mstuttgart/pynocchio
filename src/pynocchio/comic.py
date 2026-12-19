@@ -3,7 +3,6 @@
 import re
 import sys
 import zlib
-from collections import Counter
 from collections.abc import Iterable
 from lzma import LZMAError
 from pathlib import Path
@@ -34,9 +33,10 @@ def _natural_key(entry: ZipInfo | TarInfo | RarInfo) -> list[str | int]:
 class Comic:
     def __init__(self, path: Path) -> None:
         self._archive: ZipFile | TarFile | RarFile
-        if path.suffix.lower() == ".cbt":
+        suffix = path.suffix.lower()
+        if suffix == ".cbt":
             self._archive = TarFile.open(path, "r:")
-        elif path.suffix.lower() == ".cbr":
+        elif suffix == ".cbr":
             config.USE_EXTRACT_HACK = 0
             tool_setup(unrar=False, unar=False, bsdtar=True, sevenzip=False, force=True)
             self._archive = RarFile(path, errors="strict", crc_check=True)
@@ -55,18 +55,13 @@ class Comic:
                     raise ValueError("Encrypted and solid RAR archives are unsupported")
                 entries = (info for info in self._archive.infolist() if info.is_file())
             else:
-                entries = (info for info in self._archive.infolist() if not info.is_dir())
+                entries = self._archive.infolist()
             self._pages = sorted(
                 (entry for entry in entries if _name(entry).lower().endswith(_IMAGE_SUFFIXES)),
                 key=_natural_key,
             )
             if not self._pages:
                 raise ValueError("No supported images in this archive")
-            if isinstance(self._archive, RarFile):
-                # rarfile strips trailing slashes even when looking up a RarInfo.
-                counts = Counter(info.filename.rstrip("/") for info in self._archive.infolist())
-                if any(counts[_name(page)] > 1 for page in self._pages):
-                    raise ValueError("Duplicate RAR page names")
         except BaseException:
             self.close()
             raise

@@ -54,7 +54,8 @@ It lists JPEG, PNG and WebP pages in natural filename order and reads each
 page on demand without unpacking the comic to disk.
 
 CBR supports stored and individually compressed pages. Solid, encrypted and
-password-protected archives and duplicate page names are unsupported.
+password-protected archives are unsupported. Duplicate or conflicting member
+names can cause repeated pages or read failures.
 `bsdtar` treats compressed member names as patterns. Names such as `page[2].jpg`
 can fail or select a different member. CRC checks caught the tested mismatch
 but cannot guarantee exact member identity. For compressed RAR3 comments,

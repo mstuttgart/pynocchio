@@ -15,11 +15,11 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
+_COMIC_ERRORS = (OSError, BadZipFile, TarError, RarError, ValueError)
+
 
 @Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
 class PynocchioMainWindow(Adw.ApplicationWindow):
-    """MainWindow of application"""
-
     __gtype_name__ = "PynocchioMainWindow"
 
     def __init__(self, application: Adw.Application) -> None:
@@ -44,9 +44,8 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     def _choose(self, button: Gtk.Button) -> None:
         comics = Gtk.FileFilter()
         comics.set_name("Comic books (*.cbz, *.cbt, *.cbr)")
-        comics.add_suffix("cbz")
-        comics.add_suffix("cbt")
-        comics.add_suffix("cbr")
+        for suffix in ("cbz", "cbt", "cbr"):
+            comics.add_suffix(suffix)
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(comics)
         dialog = Gtk.FileDialog(title="Open Comic", filters=filters)
@@ -67,7 +66,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     def _open(self, path: Path) -> None:
         try:
             comic = Comic(path)
-        except (OSError, BadZipFile, TarError, RarError, ValueError):
+        except _COMIC_ERRORS:
             self.overlay.add_toast(Adw.Toast(title="Could not open comic or no supported pages"))
             return
         if not self._show_page(comic, Reader(comic.page_count)):
@@ -88,7 +87,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         try:
             data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
-        except (OSError, BadZipFile, TarError, RarError, GLib.Error, ValueError):
+        except (*_COMIC_ERRORS, GLib.Error):
             self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
             return False
         self.reader = reader
