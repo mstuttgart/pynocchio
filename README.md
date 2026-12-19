@@ -1,8 +1,8 @@
 
 <h1 align="center">
   <br>
-  <a href="https://nocchio.github.io/">
-    <img src="./resources/logo.svg" alt="Nocchio Logo" width="20%"/>
+  <a href="https://github.com/mstuttgart/pynocchio">
+    <img src="./data/artwork/logo.svg" alt="Nocchio Logo" width="20%"/>
   </a>
   <br>
   Nocchio
@@ -12,17 +12,17 @@
 <h4 align="center">A minimalist comic reader</h4>
 
 <p align="center">
-  <a href="https://github.com/mstuttgart/nocchio/actions?query=workflow%3A%22Github+CI%22">
-    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/nocchio/test.yml?color=a6bf2e&branch=develop">
+  <a href="https://github.com/mstuttgart/pynocchio/actions?query=workflow%3A%22Github+CI%22">
+    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/pynocchio/test.yml?color=a6bf2e&branch=develop">
   </a>
   <a style="text-decoration:none">
-    <img src="https://img.shields.io/badge/PySide-6.9-blue?color=a6bf2e" alt="PySide 6.9"/>
+    <img src="https://img.shields.io/badge/GTK-4-blue?color=a6bf2e" alt="GTK 4"/>
   </a>
-  <a href="https://github.com/mstuttgart/nocchio/releases">
-    <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/mstuttgart/nocchio/total.svg?color=a6bf2e">
+  <a href="https://github.com/mstuttgart/pynocchio/releases">
+    <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/mstuttgart/pynocchio/total.svg?color=a6bf2e">
   </a>
-  <a href="https://github.com/mstuttgart/nocchio/blob/develop/LICENSE">
-    <img alt="License" src="https://img.shields.io/github/license/mstuttgart/nocchio.svg?color=a6bf2e">
+  <a href="https://github.com/mstuttgart/pynocchio/blob/develop/LICENSE">
+    <img alt="License" src="https://img.shields.io/github/license/mstuttgart/pynocchio.svg?color=a6bf2e">
   </a>
 </p>
 
@@ -51,8 +51,36 @@
 
 ## Installation
 
-Download latest release [here](https://github.com/mstuttgart/nocchio/releases).
+Download latest release [here](https://github.com/mstuttgart/pynocchio/releases).
 
+
+### Experimental local Flatpak
+
+Install Flatpak and flatpak-builder on the host and configure the Flathub
+remote. The GNOME 51 Platform and matching SDK provide Python, PyGObject,
+GTK 4, libadwaita and the Meson build tools. No host Python environment
+or uv is needed for this build.
+
+From the repository root, install the runtime and SDK, then build and
+install the current checkout for your user. The build replaces the contents
+of the dedicated `flatpak-build/` directory.
+
+```sh
+flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
+flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgart.Nocchio.yml
+flatpak run io.github.mstuttgart.Nocchio
+```
+
+Use **Open** to select a CBZ through the desktop portal. The sandbox has
+no general access to your files or the network. Repeat the builder command
+to test local changes. To remove the experimental app, run
+
+```sh
+flatpak uninstall --user io.github.mstuttgart.Nocchio
+```
+
+For native development, run `uv run --locked just setup` once, then
+`uv run --locked just run`.
 
 ## Credits
 
