@@ -1,6 +1,6 @@
 import pytest
 
-from nocchio.reader import Reader
+from pynocchio.reader import Reader
 
 
 def test_navigation_preserves_original_position() -> None:

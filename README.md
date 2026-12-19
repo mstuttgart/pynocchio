@@ -2,10 +2,10 @@
 <h1 align="center">
   <br>
   <a href="https://github.com/mstuttgart/pynocchio">
-    <img src="./data/artwork/logo.svg" alt="Nocchio Logo" width="20%"/>
+    <img src="./data/artwork/logo.svg" alt="Pynocchio Logo" width="20%"/>
   </a>
   <br>
-  Nocchio
+  Pynocchio
   <br>
 </h1>
 
@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <img src="./.github/screenshot.png" alt="Nocchio Comic Reader - Main Screen">
+  <img src="./.github/screenshot.png" alt="Pynocchio Comic Reader - Main Screen">
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 </p>
 
 > [!IMPORTANT]
-> This branch contains the ongoing development of Nocchio 5.0.
+> This branch contains the ongoing development of Pynocchio 5.0.
 >
 > The application is being rewritten using Python, GTK4 and libadwaita, with a focus on simplicity, maintainability, performance and native Linux desktop integration.
 >
@@ -61,14 +61,21 @@ remote. The GNOME 51 Platform and matching SDK provide Python, PyGObject,
 GTK 4, libadwaita and the Meson build tools. No host Python environment
 or uv is needed for this build.
 
+If you installed the earlier experimental Nocchio Flatpak, remove it first.
+Flatpak treats Pynocchio as a separate application because its ID changed.
+
+```sh
+flatpak uninstall --user io.github.mstuttgart.Nocchio
+```
+
 From the repository root, install the runtime and SDK, then build and
 install the current checkout for your user. The build replaces the contents
 of the dedicated `flatpak-build/` directory.
 
 ```sh
 flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
-flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgart.Nocchio.yml
-flatpak run io.github.mstuttgart.Nocchio
+flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgart.Pynocchio.yml
+flatpak run io.github.mstuttgart.Pynocchio
 ```
 
 Use **Open** to select a CBZ through the desktop portal. The sandbox has
@@ -76,7 +83,7 @@ no general access to your files or the network. Repeat the builder command
 to test local changes. To remove the experimental app, run
 
 ```sh
-flatpak uninstall --user io.github.mstuttgart.Nocchio
+flatpak uninstall --user io.github.mstuttgart.Pynocchio
 ```
 
 For native development, run `uv run --locked just setup` once, then

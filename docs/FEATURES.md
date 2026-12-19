@@ -1,6 +1,6 @@
 # Product scope
 
-Nocchio succeeds Pynocchio and preserves its logo, license, history and contributor credits. It is a small Linux comic reader with a minimal interface and accessible controls. Official distribution targets Flatpak and Flathub. The PyQt5 and PySide6 versions are behavioral references, not architectural templates. Start with fresh user data; no legacy data migration.
+The GTK4 rewrite of Pynocchio preserves the original logo, license, history and contributor credits. It is a small Linux comic reader with a minimal interface and accessible controls. Official distribution targets Flatpak and Flathub. The PyQt5 and PySide6 versions are behavioral references, not architectural templates. Start with fresh user data; no legacy data migration.
 
 ## First delivery
 - Open a local CBZ, list supported image entries in natural order, display the first page and navigate forward/backward.

@@ -1,7 +1,0 @@
-<gresources>
-  <gresource prefix="/io/github/mstuttgart/Nocchio">
-    <file>io.github.mstuttgart.Nocchio.metainfo.xml</file>
-    <file alias="icons/scalable/apps/io.github.mstuttgart.Nocchio.svg">icons/hicolor/scalable/apps/io.github.mstuttgart.Nocchio.svg</file>
-    <file>ui/window.ui</file>
-  </gresource>
-</gresources>

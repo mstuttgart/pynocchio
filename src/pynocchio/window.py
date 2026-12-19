@@ -5,8 +5,8 @@ from zipfile import BadZipFile
 
 import gi
 
-from nocchio.comic import Comic
-from nocchio.reader import Reader
+from pynocchio.comic import Comic
+from pynocchio.reader import Reader
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -14,11 +14,11 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 
-@Gtk.Template(resource_path="/io/github/mstuttgart/Nocchio/ui/window.ui")
-class NocchioMainWindow(Adw.ApplicationWindow):
+@Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
+class PynocchioMainWindow(Adw.ApplicationWindow):
     """MainWindow of application"""
 
-    __gtype_name__ = "NocchioMainWindow"
+    __gtype_name__ = "PynocchioMainWindow"
 
     def __init__(self, application: Adw.Application) -> None:
         super().__init__(application=application)

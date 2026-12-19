@@ -1,5 +1,5 @@
 <!--
-  Thanks for contributing to nocchio!
+  Thanks for contributing to pynocchio!
 -->
 
 ## Proposed change
@@ -23,7 +23,7 @@ Your PR description goes here.
 - [ ] Dependency update (version deprecation/pin/upgrade)
 - [ ] Bugfix (non-breaking change which fixes an issue)
 - [ ] Breaking change (a code change causing existing functionality to break)
-- [ ] New feature (new `nocchio` functionality in general)
+- [ ] New feature (new `pynocchio` functionality in general)
 
 ## Checklist
 
@@ -38,4 +38,4 @@ Your PR description goes here.
   Thanks again for your contribution!
 -->
 
-[contributing-guidelines]: https://github.com/mstuttgart/nocchio/blob/dev/CONTRIBUTING.md
+[contributing-guidelines]: https://github.com/mstuttgart/pynocchio/blob/dev/CONTRIBUTING.md

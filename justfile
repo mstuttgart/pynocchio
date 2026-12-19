@@ -13,7 +13,7 @@ build:
 
 # Run the application.
 run: build
-    PYTHONPATH=src NOCCHIO_RESOURCE_FILE=build/nocchio.gresource uv run --locked python -m nocchio
+    PYTHONPATH=src PYNOCCHIO_RESOURCE_FILE=build/pynocchio.gresource uv run --locked python -m pynocchio
 
 # Check code quality.
 lint:

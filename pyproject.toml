@@ -1,5 +1,5 @@
 [project]
-name = "nocchio"
+name = "pynocchio"
 version = "5.0.0.dev0"
 description = "A simple and distraction-free comic book reader for Linux"
 readme = "README.md"
@@ -32,9 +32,9 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/mstuttgart/nocchio"
-Issues = "https://github.com/mstuttgart/nocchio/issues"
-Changelog = "https://github.com/mstuttgart/nocchio/blob/main/CHANGELOG"
+Repository = "https://github.com/mstuttgart/pynocchio"
+Issues = "https://github.com/mstuttgart/pynocchio/issues"
+Changelog = "https://github.com/mstuttgart/pynocchio/blob/main/CHANGELOG"
 
 [dependency-groups]
 dev = [
@@ -83,7 +83,7 @@ addopts = "-ra --strict-markers --strict-config"
 
 [tool.coverage.run]
 branch = true
-source = ["nocchio"]
+source = ["pynocchio"]
 patch = ["subprocess"]
 
 [tool.coverage.report]

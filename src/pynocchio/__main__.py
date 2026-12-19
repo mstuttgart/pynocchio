@@ -1,4 +1,4 @@
-"""Nocchio application entry point."""
+"""Pynocchio application entry point."""
 
 import os
 import sys
@@ -7,20 +7,20 @@ from gi.repository import Gio
 
 # register resources
 resource_file = os.environ.get(
-    "NOCCHIO_RESOURCE_FILE",
-    "build/nocchio.gresource",
+    "PYNOCCHIO_RESOURCE_FILE",
+    "build/pynocchio.gresource",
 )
 
 resource = Gio.Resource.load(resource_file)
 Gio.resources_register(resource)
 
-from nocchio.application import NocchioApplication  # noqa: E402
+from pynocchio.application import PynocchioApplication  # noqa: E402
 
 
 def main() -> int:
-    """Run the Nocchio application."""
+    """Run the Pynocchio application."""
 
-    app = NocchioApplication()
+    app = PynocchioApplication()
     return app.run(sys.argv)
 
 

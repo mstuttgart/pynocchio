@@ -1,10 +1,10 @@
 project(
-    'nocchio',
+    'pynocchio',
     version: '5.0.0.dev0',
     meson_version: '>= 1.0.0',
 )
 
-application_id = 'io.github.mstuttgart.Nocchio'
+application_id = 'io.github.mstuttgart.Pynocchio'
 
 
 message(meson.project_name())
@@ -19,27 +19,27 @@ message(py.get_install_dir())
 
 py.install_sources(
     [
-        'src/nocchio/__init__.py',
-        'src/nocchio/__main__.py',
-        'src/nocchio/application.py',
-        'src/nocchio/comic.py',
-        'src/nocchio/reader.py',
-        'src/nocchio/window.py',
+        'src/pynocchio/__init__.py',
+        'src/pynocchio/__main__.py',
+        'src/pynocchio/application.py',
+        'src/pynocchio/comic.py',
+        'src/pynocchio/reader.py',
+        'src/pynocchio/window.py',
     ],
-    subdir: 'nocchio',
+    subdir: 'pynocchio',
 )
 
 conf = configuration_data()
 
-resource_file = get_option('prefix') / get_option('datadir') / 'nocchio' / 'nocchio.gresource'
+resource_file = get_option('prefix') / get_option('datadir') / 'pynocchio' / 'pynocchio.gresource'
 
 conf.set('PYTHON', py.full_path())
 conf.set('MODULE_NAME', meson.project_name())
 conf.set('RESOURCE_FILE', resource_file)
 
 configure_file(
-    input: 'data/nocchio.in',
-    output: 'nocchio',
+    input: 'data/pynocchio.in',
+    output: 'pynocchio',
     configuration: conf,
     install: true,
     install_dir: get_option('bindir'),
@@ -60,13 +60,13 @@ metainfo = configure_file(
 )
 
 gnome.compile_resources(
-    'nocchio',
-    'data/nocchio.gresource.xml',
+    'pynocchio',
+    'data/pynocchio.gresource.xml',
     source_dir: 'data',
     dependencies: metainfo,
     gresource_bundle: true,
     install: true,
-    install_dir: get_option('datadir') / 'nocchio',
+    install_dir: get_option('datadir') / 'pynocchio',
 )
 
 
