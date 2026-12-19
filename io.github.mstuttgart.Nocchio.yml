@@ -1,0 +1,26 @@
+app-id: io.github.mstuttgart.Nocchio
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: nocchio
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+modules:
+  - name: nocchio
+    buildsystem: meson
+    sources:
+      - type: file
+        path: meson.build
+      - type: dir
+        path: data
+        dest: data
+      - type: dir
+        path: src
+        dest: src
+        skip:
+          - __pycache__
+      - type: file
+        path: LICENSE

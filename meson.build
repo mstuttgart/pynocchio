@@ -4,7 +4,6 @@ project(
     meson_version: '>= 1.0.0',
 )
 
-application_name = 'Nocchio'
 application_id = 'io.github.mstuttgart.Nocchio'
 
 
@@ -47,10 +46,24 @@ configure_file(
     install_mode: 'rwxr-xr-x',
 )
 
+datadir = get_option('datadir')
+install_data('data/' + application_id + '.desktop', install_dir: datadir / 'applications')
+icon_dir = 'icons/hicolor/scalable/apps'
+install_data('data' / icon_dir / (application_id + '.svg'), install_dir: datadir / icon_dir)
+install_data('LICENSE', install_dir: datadir / 'licenses' / application_id)
+
+metainfo = configure_file(
+    input: 'data/' + application_id + '.metainfo.xml.in',
+    output: application_id + '.metainfo.xml',
+    configuration: {'VERSION': meson.project_version()},
+    install_dir: datadir / 'metainfo',
+)
+
 gnome.compile_resources(
     'nocchio',
     'data/nocchio.gresource.xml',
     source_dir: 'data',
+    dependencies: metainfo,
     gresource_bundle: true,
     install: true,
     install_dir: get_option('datadir') / 'nocchio',

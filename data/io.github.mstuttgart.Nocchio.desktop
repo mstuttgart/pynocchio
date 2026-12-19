@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nocchio
+Comment=Read CBZ comics
+Exec=nocchio
+Icon=io.github.mstuttgart.Nocchio
+Terminal=false
+Categories=Graphics;Viewer;
+Keywords=Comic;CBZ;Reader;
