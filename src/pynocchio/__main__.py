@@ -20,6 +20,7 @@ def main() -> int:
     """Run the Pynocchio application."""
 
     app = PynocchioApplication()
+
     return app.run(sys.argv)
 
 

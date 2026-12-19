@@ -27,6 +27,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
         self.comic: Comic | None = None
         self.reader: Reader | None = None
+
         self.header_open_button.connect("clicked", self._choose)
         self.open_button.connect("clicked", self._choose)
         self.previous_button.connect("clicked", self._navigate, -1)
@@ -44,10 +45,13 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     def _choose(self, button: Gtk.Button) -> None:
         comics = Gtk.FileFilter()
         comics.set_name("Comic books (*.cbz, *.cbt, *.cbr)")
+
         for suffix in ("cbz", "cbt", "cbr"):
             comics.add_suffix(suffix)
+
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(comics)
+
         dialog = Gtk.FileDialog(title="Open Comic", filters=filters)
         dialog.open(self, None, self._chosen)
 
@@ -57,10 +61,13 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         except GLib.Error as error:
             if not error.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
                 self.overlay.add_toast(Adw.Toast(title="Could not select a comic"))
+
             return
+
         if path is None:
             self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ, CBT or CBR file"))
             return
+
         self._open(Path(path))
 
     def _open(self, path: Path) -> None:
@@ -69,17 +76,22 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         except _COMIC_ERRORS:
             self.overlay.add_toast(Adw.Toast(title="Could not open comic or no supported pages"))
             return
+
         if not self._show_page(comic, Reader(comic.page_count)):
             comic.close()
             return
+
         if self.comic is not None:
             self.comic.close()
+
         self.comic = comic
 
     def _navigate(self, button: Gtk.Button, offset: int) -> None:
         if self.comic is None or self.reader is None:
             return
+
         target = self.reader.move(offset)
+
         if target != self.reader:
             self._show_page(self.comic, target)
 
@@ -90,14 +102,18 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         except (*_COMIC_ERRORS, GLib.Error):
             self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
             return False
+
         self.reader = reader
         self.picture.set_paintable(texture)
         self.stack.set_visible_child(self.picture)
+
         self.previous_button.set_sensitive(reader.index > 0)
         self.next_button.set_sensitive(reader.index + 1 < reader.page_count)
+
         return True
 
     def _close(self, window: Gtk.Window) -> bool:
         if self.comic is not None:
             self.comic.close()
+
         return False

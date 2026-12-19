@@ -14,6 +14,8 @@ class Reader:
 
     def move(self, offset: int) -> "Reader":
         target = self.index + offset
+
         if 0 <= target < self.page_count:
             return Reader(self.page_count, target)
+
         return self

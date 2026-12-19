@@ -24,6 +24,7 @@ class PynocchioApplication(Adw.Application):
         dialog = Adw.AboutDialog.new_from_appdata(
             f"/io/github/mstuttgart/Pynocchio/{APPLICATION_ID}.metainfo.xml"
         )
+
         dialog.set_copyright("Copyright © 2014-2025 Michell Stuttgart")
         dialog.set_developers(["Michell Stuttgart"])
         dialog.add_credit_section(
@@ -47,10 +48,12 @@ class PynocchioApplication(Adw.Application):
                 "Vincent Bermel",
             ],
         )
+
         dialog.present(self.get_active_window())
 
     def do_activate(self) -> None:
         """Activate the application."""
+
         window = self.get_active_window()
 
         if window is None:
