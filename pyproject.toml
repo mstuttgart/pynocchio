@@ -11,6 +11,7 @@ authors = [
 
 dependencies = [
     "PyGObject",
+    "rarfile",
 ]
 
 keywords = [
@@ -49,6 +50,9 @@ dev = [
 [tool.uv]
 package = false
 config-settings-package = { pygobject-stubs = { config = "Gtk4,Gdk4,Soup3" } }
+
+[tool.uv.sources]
+rarfile = { git = "https://github.com/mstuttgart/rarfile.git", rev = "3d615331621c0153a1a4182341e6581699fb2869" }
 
 [tool.ruff]
 target-version = "py312"
