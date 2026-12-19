@@ -5,8 +5,6 @@ import sys
 
 from gi.repository import Gio
 
-from nocchio.application import NocchioApplication
-
 # register resources
 resource_file = os.environ.get(
     "NOCCHIO_RESOURCE_FILE",
@@ -15,6 +13,8 @@ resource_file = os.environ.get(
 
 resource = Gio.Resource.load(resource_file)
 Gio.resources_register(resource)
+
+from nocchio.application import NocchioApplication  # noqa: E402
 
 
 def main() -> int:

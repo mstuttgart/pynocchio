@@ -20,23 +20,49 @@
                 <property name="label">Open</property>
               </object>
             </child>
+            <child type="end">
+              <object class="GtkButton" id="next_button">
+                <property name="label">Next</property>
+                <property name="sensitive">false</property>
+              </object>
+            </child>
+            <child type="end">
+              <object class="GtkButton" id="previous_button">
+                <property name="label">Previous</property>
+                <property name="sensitive">false</property>
+              </object>
+            </child>
           </object>
         </child>
 
         <property name="content">
-          <object class="AdwStatusPage">
-            <property name="title">No Comic Open</property>
-            <property name="description">Open a comic book to start reading</property>
-            <property name="icon-name">x-office-document-symbolic</property>
-            <child>
-              <object class="GtkButton" id="open_button">
-                <property name="label">Open Comic</property>
-                <property name="halign">center</property>
-                <style>
-                  <class name="suggested-action"/>
-                </style>
+          <object class="AdwToastOverlay" id="overlay">
+            <property name="child">
+              <object class="GtkStack" id="stack">
+                <child>
+                  <object class="AdwStatusPage">
+                    <property name="title">No Comic Open</property>
+                    <property name="description">Open a comic book to start reading</property>
+                    <property name="icon-name">x-office-document-symbolic</property>
+                    <child>
+                      <object class="GtkButton" id="open_button">
+                        <property name="label">Open Comic</property>
+                        <property name="halign">center</property>
+                        <style>
+                          <class name="suggested-action"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkPicture" id="picture">
+                    <property name="content-fit">contain</property>
+                    <property name="can-shrink">true</property>
+                  </object>
+                </child>
               </object>
-            </child>
+            </property>
           </object>
         </property>
 
