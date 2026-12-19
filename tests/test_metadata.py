@@ -13,6 +13,7 @@ def test_desktop_and_about_metadata_agree() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     metadata = ElementTree.parse(data / "io.github.mstuttgart.Pynocchio.metainfo.xml.in")
     app_id = metadata.findtext("id")
+
     assert app_id == "io.github.mstuttgart.Pynocchio"
     assert metadata.findtext("launchable") == f"{app_id}.desktop"
     assert metadata.findtext("project_license") == project["license"]
@@ -21,6 +22,7 @@ def test_desktop_and_about_metadata_agree() -> None:
     desktop = ConfigParser()
     desktop.read(data / f"{app_id}.desktop")
     entry = desktop["Desktop Entry"]
+
     assert entry["Name"] == metadata.findtext("name") == "Pynocchio"
     assert entry["Exec"] == project["name"] == "pynocchio"
     assert entry["Icon"] == app_id

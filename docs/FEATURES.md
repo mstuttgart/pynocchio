@@ -6,7 +6,7 @@ The GTK4 rewrite of Pynocchio preserves the original logo, license, history and 
 - Open a local CBZ (ZIP), CBT (uncompressed TAR) or CBR (RAR3 and RAR5), list supported image entries in natural order, display the first page and navigate forward/backward.
 - Preserve aspect ratio and handle cancellation, empty archives, invalid files and page boundaries. Keep the current comic and page visible if opening or reading fails.
 - Read only requested page data; do not extract an archive to disk.
-- CBR supports stored and individually compressed pages. Reject solid, encrypted and password-protected archives and duplicate page names. Pattern characters in compressed names may cause failed or incorrect selection even with integrity checks enabled.
+- CBR supports stored and individually compressed pages. Reject solid, encrypted and password-protected archives. Duplicate or conflicting member names can cause repeated pages or read failures. Pattern characters in compressed names may cause failed or incorrect selection even with integrity checks enabled.
 
 ## Proposed stable 5.0 scope
 CBZ, CBT, CBR, CB7 and PDF; single-page reading; fit width/height/window; page selection, keyboard navigation and fullscreen; responsive reading and bounded resource use; desktop file opening, MIME integration, system appearance, translations and Flatpak distribution. Validate exact scope before release; CB7 and PDF will follow in separate deliveries. Backend selection remains open.
