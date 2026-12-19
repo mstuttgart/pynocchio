@@ -367,7 +367,7 @@ wheels = [
 ]
 
 [[package]]
-name = "nocchio"
+name = "pynocchio"
 version = "5.0.0.dev0"
 source = { virtual = "." }
 dependencies = [

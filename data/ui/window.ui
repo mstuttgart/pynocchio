@@ -6,16 +6,16 @@
   <menu id="primary_menu">
     <section>
       <item>
-        <attribute name="label">About Nocchio</attribute>
+        <attribute name="label">About Pynocchio</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>
   </menu>
 
-  <template class="NocchioMainWindow"
+  <template class="PynocchioMainWindow"
     parent="AdwApplicationWindow">
 
-    <property name="title">Nocchio</property>
+    <property name="title">Pynocchio</property>
     <property name="default-width">800</property>
     <property name="default-height">600</property>
 

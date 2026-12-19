@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Nocchio
+Name=Pynocchio
 Comment=Read CBZ comics
-Exec=nocchio
-Icon=io.github.mstuttgart.Nocchio
+Exec=pynocchio
+Icon=io.github.mstuttgart.Pynocchio
 Terminal=false
 Categories=Graphics;Viewer;
 Keywords=Comic;CBZ;Reader;

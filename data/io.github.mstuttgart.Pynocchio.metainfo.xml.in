@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.mstuttgart.Nocchio</id>
+  <id>io.github.mstuttgart.Pynocchio</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <name>Nocchio</name>
+  <name>Pynocchio</name>
   <summary>Read CBZ comics</summary>
   <developer id="io.github.mstuttgart">
     <name>Michell Stuttgart</name>
   </developer>
   <description>
-    <p>Open a local CBZ comic and read one page at a time. Nocchio fits each
+    <p>Open a local CBZ comic and read one page at a time. Pynocchio fits each
     page to the window and keeps its original proportions.</p>
   </description>
-  <launchable type="desktop-id">io.github.mstuttgart.Nocchio.desktop</launchable>
+  <launchable type="desktop-id">io.github.mstuttgart.Pynocchio.desktop</launchable>
   <url type="homepage">https://github.com/mstuttgart/pynocchio</url>
   <url type="bugtracker">https://github.com/mstuttgart/pynocchio/issues</url>
   <content_rating type="oars-1.1"/>

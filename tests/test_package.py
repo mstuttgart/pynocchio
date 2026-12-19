@@ -1,4 +1,4 @@
-"""Tests for the Nocchio package."""
+"""Tests for the Pynocchio package."""
 
 import os
 import subprocess
@@ -19,7 +19,7 @@ def test_package_import_does_not_load_gtk() -> None:
         [
             sys.executable,
             "-c",
-            "import sys; import nocchio; assert 'gi' not in sys.modules",
+            "import sys; import pynocchio; assert 'gi' not in sys.modules",
         ],
         env=env,
         capture_output=True,

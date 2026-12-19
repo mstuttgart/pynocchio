@@ -2,17 +2,17 @@
 
 import gi
 
-from nocchio.window import NocchioMainWindow
+from pynocchio.window import PynocchioMainWindow
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib  # noqa: E402  # pyright: ignore[reportMissingModuleSource]
 
-APPLICATION_ID = "io.github.mstuttgart.Nocchio"
+APPLICATION_ID = "io.github.mstuttgart.Pynocchio"
 
 
-class NocchioApplication(Adw.Application):
+class PynocchioApplication(Adw.Application):
     """Main application class."""
 
     def __init__(self) -> None:
@@ -24,7 +24,7 @@ class NocchioApplication(Adw.Application):
 
     def _show_about(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new_from_appdata(
-            f"/io/github/mstuttgart/Nocchio/{APPLICATION_ID}.metainfo.xml"
+            f"/io/github/mstuttgart/Pynocchio/{APPLICATION_ID}.metainfo.xml"
         )
         dialog.set_copyright("Copyright © 2014-2025 Michell Stuttgart")
         dialog.set_developers(["Michell Stuttgart"])
@@ -56,6 +56,6 @@ class NocchioApplication(Adw.Application):
         window = self.get_active_window()
 
         if window is None:
-            window = NocchioMainWindow(application=self)
+            window = PynocchioMainWindow(application=self)
 
         window.present()

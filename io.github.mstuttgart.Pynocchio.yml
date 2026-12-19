@@ -1,15 +1,15 @@
-app-id: io.github.mstuttgart.Nocchio
+app-id: io.github.mstuttgart.Pynocchio
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
-command: nocchio
+command: pynocchio
 finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --share=ipc
   - --device=dri
 modules:
-  - name: nocchio
+  - name: pynocchio
     buildsystem: meson
     sources:
       - type: file

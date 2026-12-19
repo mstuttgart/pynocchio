@@ -1,0 +1,7 @@
+<gresources>
+  <gresource prefix="/io/github/mstuttgart/Pynocchio">
+    <file>io.github.mstuttgart.Pynocchio.metainfo.xml</file>
+    <file alias="icons/scalable/apps/io.github.mstuttgart.Pynocchio.svg">icons/hicolor/scalable/apps/io.github.mstuttgart.Pynocchio.svg</file>
+    <file>ui/window.ui</file>
+  </gresource>
+</gresources>
