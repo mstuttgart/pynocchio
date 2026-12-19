@@ -49,6 +49,10 @@
 > This branch is currently experimental and is not ready for production use. For the stable version, please refer to the `main` branch and the existing releases.
 
 
+The experimental reader opens CBZ (ZIP) and CBT (uncompressed TAR) comics.
+It lists JPEG, PNG and WebP pages in natural filename order and reads each
+page on demand without unpacking the comic to disk.
+
 ## Installation
 
 Download latest release [here](https://github.com/mstuttgart/pynocchio/releases).
@@ -78,7 +82,7 @@ flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgar
 flatpak run io.github.mstuttgart.Pynocchio
 ```
 
-Use **Open** to select a CBZ through the desktop portal. The sandbox has
+Use **Open** to select a CBZ or CBT through the desktop portal. The sandbox has
 no general access to your files or the network. Repeat the builder command
 to test local changes. To remove the experimental app, run
 

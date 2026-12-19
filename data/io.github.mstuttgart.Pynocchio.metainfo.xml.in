@@ -4,12 +4,12 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <name>Pynocchio</name>
-  <summary>Read CBZ comics</summary>
+  <summary>Read CBZ and CBT comics</summary>
   <developer id="io.github.mstuttgart">
     <name>Michell Stuttgart</name>
   </developer>
   <description>
-    <p>Open a local CBZ comic and read one page at a time. Pynocchio fits each
+    <p>Open a local CBZ or CBT comic and read one page at a time. Pynocchio fits each
     page to the window and keeps its original proportions.</p>
   </description>
   <launchable type="desktop-id">io.github.mstuttgart.Pynocchio.desktop</launchable>
