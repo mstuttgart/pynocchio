@@ -1,6 +1,7 @@
 """Main application window"""
 
 from pathlib import Path
+from tarfile import TarError
 from zipfile import BadZipFile
 
 import gi
@@ -40,11 +41,12 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     overlay = Gtk.Template.Child()
 
     def _choose(self, button: Gtk.Button) -> None:
-        cbz = Gtk.FileFilter()
-        cbz.set_name("Comic books (*.cbz)")
-        cbz.add_suffix("cbz")
+        comics = Gtk.FileFilter()
+        comics.set_name("Comic books (*.cbz, *.cbt)")
+        comics.add_suffix("cbz")
+        comics.add_suffix("cbt")
         filters = Gio.ListStore.new(Gtk.FileFilter)
-        filters.append(cbz)
+        filters.append(comics)
         dialog = Gtk.FileDialog(title="Open Comic", filters=filters)
         dialog.open(self, None, self._chosen)
 
@@ -56,15 +58,15 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
                 self.overlay.add_toast(Adw.Toast(title="Could not select a comic"))
             return
         if path is None:
-            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ file"))
+            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ or CBT file"))
             return
         self._open(Path(path))
 
     def _open(self, path: Path) -> None:
         try:
             comic = Comic(path)
-        except (OSError, BadZipFile, ValueError):
-            self.overlay.add_toast(Adw.Toast(title="Could not open CBZ or no supported pages"))
+        except (OSError, BadZipFile, TarError, ValueError):
+            self.overlay.add_toast(Adw.Toast(title="Could not open comic or no supported pages"))
             return
         if not self._show_page(comic, Reader(comic.page_count)):
             comic.close()
@@ -84,7 +86,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         try:
             data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
-        except (OSError, BadZipFile, GLib.Error, ValueError):
+        except (OSError, BadZipFile, TarError, GLib.Error, ValueError):
             self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
             return False
         self.reader = reader
