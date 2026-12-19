@@ -68,3 +68,8 @@ def test_comment_cleanup_without_supported_pages(tmp_path: Path) -> None:
         assert not list(tmp_path.iterdir())
     finally:
         tempfile.tempdir = previous
+
+
+def test_directory_collides_with_page_name() -> None:
+    with pytest.raises(ValueError, match="Duplicate"):
+        Comic(FIXTURES / "collision.cbr")

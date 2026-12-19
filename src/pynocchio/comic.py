@@ -3,6 +3,7 @@
 import re
 import sys
 import zlib
+from collections import Counter
 from collections.abc import Iterable
 from lzma import LZMAError
 from pathlib import Path
@@ -61,11 +62,11 @@ class Comic:
             )
             if not self._pages:
                 raise ValueError("No supported images in this archive")
-            # rarfile resolves even RarInfo objects by name.
-            if isinstance(self._archive, RarFile) and len({_name(p) for p in self._pages}) != len(
-                self._pages
-            ):
-                raise ValueError("Duplicate RAR page names")
+            if isinstance(self._archive, RarFile):
+                # rarfile strips trailing slashes even when looking up a RarInfo.
+                counts = Counter(info.filename.rstrip("/") for info in self._archive.infolist())
+                if any(counts[_name(page)] > 1 for page in self._pages):
+                    raise ValueError("Duplicate RAR page names")
         except BaseException:
             self.close()
             raise

@@ -11,3 +11,5 @@ These small CBR samples test archive bytes independently of image decoding.
   solid compression, file encryption or header encryption (password
   `test`), or rename page2.jpg to page10.jpg to produce duplicate names.
   `patterns` contains page[2].jpg (A), page2.jpg (B) and -page.jpg (C).
+- `collision.cbr` contains a file named `cover.jpg` followed by a directory
+  renamed to `cover.jpg/` with RAR 7.30.
