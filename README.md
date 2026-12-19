@@ -49,9 +49,16 @@
 > This branch is currently experimental and is not ready for production use. For the stable version, please refer to the `main` branch and the existing releases.
 
 
-The experimental reader opens CBZ (ZIP) and CBT (uncompressed TAR) comics.
+The experimental reader opens CBZ (ZIP), CBT (uncompressed TAR) and CBR (RAR3 and RAR5) comics.
 It lists JPEG, PNG and WebP pages in natural filename order and reads each
 page on demand without unpacking the comic to disk.
+
+CBR supports stored and individually compressed pages. Solid, encrypted and
+password-protected archives and duplicate page names are unsupported.
+`bsdtar` treats compressed member names as patterns. Names such as `page[2].jpg`
+can fail or select a different member. CRC checks caught the tested mismatch
+but cannot guarantee exact member identity. For compressed RAR3 comments,
+rarfile may create and remove temporary archives during indexing.
 
 ## Installation
 
@@ -82,7 +89,7 @@ flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgar
 flatpak run io.github.mstuttgart.Pynocchio
 ```
 
-Use **Open** to select a CBZ or CBT through the desktop portal. The sandbox has
+Use **Open** to select a CBZ, CBT or CBR through the desktop portal. The sandbox has
 no general access to your files or the network. Repeat the builder command
 to test local changes. To remove the experimental app, run
 
@@ -90,7 +97,7 @@ to test local changes. To remove the experimental app, run
 flatpak uninstall --user io.github.mstuttgart.Pynocchio
 ```
 
-For native development, run `uv run --locked just setup` once, then
+For native development, install `bsdtar` (libarchive) and run `uv run --locked just setup` once, then
 `uv run --locked just run`.
 
 ## Credits

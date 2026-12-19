@@ -5,6 +5,7 @@ from tarfile import TarError
 from zipfile import BadZipFile
 
 import gi
+from rarfile.errors import Error as RarError
 
 from pynocchio.comic import Comic
 from pynocchio.reader import Reader
@@ -42,9 +43,10 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     def _choose(self, button: Gtk.Button) -> None:
         comics = Gtk.FileFilter()
-        comics.set_name("Comic books (*.cbz, *.cbt)")
+        comics.set_name("Comic books (*.cbz, *.cbt, *.cbr)")
         comics.add_suffix("cbz")
         comics.add_suffix("cbt")
+        comics.add_suffix("cbr")
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(comics)
         dialog = Gtk.FileDialog(title="Open Comic", filters=filters)
@@ -58,14 +60,14 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
                 self.overlay.add_toast(Adw.Toast(title="Could not select a comic"))
             return
         if path is None:
-            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ or CBT file"))
+            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ, CBT or CBR file"))
             return
         self._open(Path(path))
 
     def _open(self, path: Path) -> None:
         try:
             comic = Comic(path)
-        except (OSError, BadZipFile, TarError, ValueError):
+        except (OSError, BadZipFile, TarError, RarError, ValueError):
             self.overlay.add_toast(Adw.Toast(title="Could not open comic or no supported pages"))
             return
         if not self._show_page(comic, Reader(comic.page_count)):
@@ -86,7 +88,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         try:
             data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
-        except (OSError, BadZipFile, TarError, GLib.Error, ValueError):
+        except (OSError, BadZipFile, TarError, RarError, GLib.Error, ValueError):
             self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
             return False
         self.reader = reader

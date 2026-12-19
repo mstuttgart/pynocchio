@@ -5,12 +5,14 @@ Use the existing Python 3.12+ / GTK4 / libadwaita / PyGObject stack, GtkBuilder,
 ## Initial responsibilities
 - `application.py`: application lifecycle and global actions.
 - `window.py`: window, actions, file selection, rendering and simple coordination.
-- `comic.py` (`Comic`): owns a `tarfile` archive for uncompressed CBT or a `zipfile` archive for CBZ. Both expose `page_count`, `read_page(index)` and `close()` without GTK. Filter regular TAR files before applying shared image filtering and natural ordering. Keep entry objects so duplicate names remain distinct. Read only the requested entry, then close its stream.
+- `comic.py` (`Comic`): owns a `tarfile` archive for uncompressed CBT, a `zipfile` archive for CBZ or a `rarfile` archive for CBR. All expose `page_count`, `read_page(index)` and `close()` without GTK. Filter regular TAR files before applying shared image filtering and natural ordering. Keep entry objects so duplicate CBZ and CBT names remain distinct. Read only the requested entry, then close its stream.
 - `reader.py` (`Reader`): current page and navigation bounds, independent of GTK and archive implementation.
 
-Use GDK/GTK for image decoding/display. Prefer composition and explicit ownership. Do not introduce a controller, generic provider interface, service layer, event bus, DI framework or plugin system before a concrete need is demonstrated. Revisit the comic contract when adding CBR, CB7 or PDF.
+Native and Flatpak builds pin mstuttgart/rarfile at `cd7c666f8d600544587d7f612a4f81534b19fa7f` for the bsdtar argument order fix in [PR #160](https://github.com/markokr/rarfile/pull/160) and a fix that raises `BadRarFile` if a stored entry header disappears after indexing. Select bsdtar explicitly, enable strict parsing and CRC checks, and disable temporary archives for page reads. Compressed RAR3 comments can still cause rarfile to create and remove temporary archives during indexing. Reject page names that collide with any member after rarfile strips trailing slashes. bsdtar interprets names as patterns, so CRC checks can detect mismatches but cannot guarantee exact member selection.
+
+Use GDK/GTK for image decoding/display. Prefer composition and explicit ownership. Do not introduce a controller, generic provider interface, service layer, event bus, DI framework or plugin system before a concrete need is demonstrated. Revisit the comic contract when adding CB7 or PDF.
 
 ## Proportionate quality
 Handle malformed inputs and expected failures; avoid extracting untrusted archive paths. Read one page at a time, and release resources when replacing comics. Keep UI work responsive; a synchronous first prototype is acceptable only as an explicitly documented temporary limitation. Reassess robustness before stable release. Introduce resource limits, asynchronous loading or bounded caching only when justified by observed issues. No speculative performance targets or complex concurrency frameworks. Validate with representative comics.
 
-Use focused unit tests for comic and navigation behavior, plus manual GUI checks. No new runtime or development dependency without approval. Keep installation working with Meson; validate Flatpak early. CBR, CB7 and PDF backend decisions remain open.
+Use focused unit tests for comic and navigation behavior, plus manual GUI checks. No new runtime or development dependency without approval. Keep installation working with Meson; validate Flatpak early. CB7 and PDF backend decisions remain open.
