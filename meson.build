@@ -35,6 +35,7 @@ py.install_sources(
         'src/pynocchio/formats/archive.py',
         'src/pynocchio/formats/cbz.py',
         'src/pynocchio/formats/cbt.py',
+        'src/pynocchio/formats/cb7.py',
         'src/pynocchio/formats/cbr.py',
     ],
     subdir: 'pynocchio/formats',

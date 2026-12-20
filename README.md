@@ -49,9 +49,13 @@
 > This branch is currently experimental and is not ready for production use. For the stable version, please refer to the `main` branch and the existing releases.
 
 
-The experimental reader opens CBZ (ZIP), CBT (uncompressed TAR) and CBR (RAR3 and RAR5) comics.
+The experimental reader opens CBZ (ZIP), CBT (uncompressed TAR), CBR (RAR3 and RAR5) and CB7 (7-Zip) comics.
 It lists JPEG, PNG and WebP pages in natural filename order and reads each
 page on demand without unpacking the comic to disk.
+
+CB7 supports stored and non-solid compressed pages. Encrypted archives,
+solid archives and duplicate file names are unsupported. Pages may fail
+to load if py7zr changes their names during extraction.
 
 CBR supports stored and individually compressed pages. Solid, encrypted and
 password-protected archives are unsupported. Duplicate or conflicting member
@@ -67,6 +71,9 @@ Download latest release [here](https://github.com/mstuttgart/pynocchio/releases)
 
 
 ### Experimental local Flatpak
+
+The current checkout requires py7zr at startup. The manifest will include
+it in delivery 4.4. Until then, use the native development build.
 
 Install Flatpak and flatpak-builder on the host and configure the Flathub
 remote. The GNOME 51 Platform and matching SDK provide Python, PyGObject,
