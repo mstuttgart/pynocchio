@@ -5,6 +5,7 @@ from tarfile import TarError
 from zipfile import BadZipFile
 
 import gi
+from py7zr.exceptions import AbsolutePathError, ArchiveError, PasswordRequired
 from rarfile.errors import Error as RarError
 
 from pynocchio.comic import Comic
@@ -15,7 +16,16 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-_COMIC_ERRORS = (OSError, BadZipFile, TarError, RarError, ValueError)
+_COMIC_ERRORS = (
+    OSError,
+    BadZipFile,
+    TarError,
+    RarError,
+    ArchiveError,
+    PasswordRequired,
+    AbsolutePathError,
+    ValueError,
+)
 
 
 @Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
@@ -44,9 +54,9 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     def _choose(self, button: Gtk.Button) -> None:
         comics = Gtk.FileFilter()
-        comics.set_name("Comic books (*.cbz, *.cbt, *.cbr)")
+        comics.set_name("Comic books (*.cbz, *.cbr, *.cbt, *.cb7)")
 
-        for suffix in ("cbz", "cbt", "cbr"):
+        for suffix in ("cbz", "cbr", "cbt", "cb7"):
             comics.add_suffix(suffix)
 
         filters = Gio.ListStore.new(Gtk.FileFilter)
@@ -65,7 +75,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             return
 
         if path is None:
-            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ, CBT or CBR file"))
+            self.overlay.add_toast(Adw.Toast(title="Choose a local comic file"))
             return
 
         self._open(Path(path))

@@ -10,6 +10,7 @@ authors = [
 ]
 
 dependencies = [
+    "py7zr==1.1.4",
     "PyGObject",
     "rarfile",
 ]

@@ -1,9 +1,10 @@
-"""Index a CBZ, CBT or CBR without extracting its contents."""
+"""Index comic pages without extracting their contents."""
 
 import re
 from pathlib import Path
 
 from .formats.archive import Archive, ArchiveEntry
+from .formats.cb7 import Cb7
 from .formats.cbr import Cbr
 from .formats.cbt import Cbt
 from .formats.cbz import Cbz
@@ -28,6 +29,8 @@ class Comic:
             self._archive = Cbr(path)
         elif suffix == ".cbt":
             self._archive = Cbt(path)
+        elif suffix == ".cb7":
+            self._archive = Cb7(path)
         else:
             raise ValueError(f"Unsupported comic extension: {suffix!r}")
 
