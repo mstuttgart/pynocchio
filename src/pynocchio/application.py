@@ -1,5 +1,7 @@
 """Application lifecycle management."""
 
+from collections.abc import Sequence
+
 import gi
 
 from pynocchio.window import GENERAL_SHORTCUTS, PynocchioMainWindow
@@ -7,14 +9,18 @@ from pynocchio.window import GENERAL_SHORTCUTS, PynocchioMainWindow
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gio, GLib  # noqa: E402  # pyright: ignore[reportMissingModuleSource]
+from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402  # pyright: ignore[reportMissingModuleSource]
 
 APPLICATION_ID = "io.github.mstuttgart.Pynocchio"
 
 
 class PynocchioApplication(Adw.Application):
     def __init__(self) -> None:
-        super().__init__(application_id=APPLICATION_ID)
+        super().__init__(application_id=APPLICATION_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
+
+        new_window = Gio.SimpleAction.new("new-window", None)
+        new_window.connect("activate", lambda *_: PynocchioMainWindow(application=self).present())
+        self.add_action(new_window)
 
         about = Gio.SimpleAction.new("about", None)
         about.connect("activate", self._show_about)
@@ -67,3 +73,21 @@ class PynocchioApplication(Adw.Application):
             window = PynocchioMainWindow(application=self)
 
         window.present()
+
+    def do_open(self, files: Sequence[Gio.File], n_files: int, hint: str) -> None:
+        empty = [
+            window
+            for window in self.get_windows()
+            if isinstance(window, PynocchioMainWindow) and window.comic is None
+        ]
+
+        for file in files:
+            window = empty.pop(0) if empty else PynocchioMainWindow(application=self)
+            window.open_file(file)
+            window.present()
+
+    def do_window_removed(self, window: Gtk.Window) -> None:
+        if isinstance(window, PynocchioMainWindow):
+            window.release_resources()
+
+        Adw.Application.do_window_removed(self, window)

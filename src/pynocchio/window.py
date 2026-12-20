@@ -18,6 +18,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 GENERAL_SHORTCUTS = (
+    ("app.new-window", "New Window", "<Control>n"),
     ("win.open", "Open Comic", "<Control>o"),
     ("win.fullscreen", "Toggle Fullscreen", "F11"),
     ("win.shortcuts", "Keyboard Shortcuts", "<Control>question"),
@@ -99,7 +100,6 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.page_input.connect("changed", self._validate_page_input)
         self.page_input.connect("activate", self._confirm_page)
         self.go_button.connect("clicked", self._confirm_page)
-        self.connect("close-request", self._close)
 
     toolbar_view = Gtk.Template.Child()
     header_bar = Gtk.Template.Child()
@@ -268,20 +268,24 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     def _chosen(self, dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
         try:
-            path = dialog.open_finish(result).get_path()
+            file = dialog.open_finish(result)
         except GLib.Error as error:
             if not error.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
                 self.overlay.add_toast(Adw.Toast(title="Could not select a comic"))
 
             return
 
-        if path is None:
+        self.open_file(file)
+
+    def open_file(self, file: Gio.File) -> None:
+        local_path = file.get_path()
+
+        if local_path is None:
             self.overlay.add_toast(Adw.Toast(title="Choose a local comic file"))
             return
 
-        self._open(Path(path))
+        path = Path(local_path)
 
-    def _open(self, path: Path) -> None:
         try:
             comic = Comic(path)
         except _COMIC_ERRORS:
@@ -370,10 +374,11 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
         return True
 
-    def _close(self, window: Gtk.Window) -> bool:
+    def release_resources(self) -> None:
         self.context_menu.unparent()
 
         if self.comic is not None:
             self.comic.close()
+            self.comic = None
 
-        return False
+        self.picture.set_paintable(None)
