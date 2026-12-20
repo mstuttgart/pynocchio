@@ -46,6 +46,9 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     header_open_button = Gtk.Template.Child()
     open_button = Gtk.Template.Child()
+    comic_title = Gtk.Template.Child()
+    navigation = Gtk.Template.Child()
+    page_indicator = Gtk.Template.Child()
     previous_button = Gtk.Template.Child()
     next_button = Gtk.Template.Child()
     picture = Gtk.Template.Child()
@@ -95,6 +98,8 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             self.comic.close()
 
         self.comic = comic
+        self.comic_title.set_text(path.stem)
+        self.navigation.set_visible(True)
 
     def _navigate(self, button: Gtk.Button, offset: int) -> None:
         if self.comic is None or self.reader is None:
@@ -117,8 +122,9 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.picture.set_paintable(texture)
         self.stack.set_visible_child(self.picture)
 
-        self.previous_button.set_sensitive(reader.index > 0)
-        self.next_button.set_sensitive(reader.index + 1 < reader.page_count)
+        self.page_indicator.set_text(f"{reader.page_number} / {reader.page_count}")
+        self.previous_button.set_sensitive(reader.page_number > 1)
+        self.next_button.set_sensitive(reader.page_number < reader.page_count)
 
         return True
 

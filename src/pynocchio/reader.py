@@ -12,6 +12,10 @@ class Reader:
         if not 0 <= self.index < self.page_count:
             raise ValueError("Page outside document")
 
+    @property
+    def page_number(self) -> int:
+        return self.index + 1
+
     def move(self, offset: int) -> "Reader":
         target = self.index + offset
 

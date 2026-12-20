@@ -24,6 +24,61 @@
 
         <child type="top">
           <object class="AdwHeaderBar">
+            <property name="centering-policy">strict</property>
+            <property name="title-widget">
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="valign">center</property>
+                <child>
+                  <object class="GtkLabel" id="comic_title">
+                    <property name="label">Pynocchio</property>
+                    <property name="ellipsize">end</property>
+                    <style>
+                      <class name="title"/>
+                    </style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox" id="navigation">
+                    <property name="visible">false</property>
+                    <property name="halign">center</property>
+                    <child>
+                      <object class="GtkButton" id="previous_button">
+                        <property name="icon-name">go-previous-symbolic</property>
+                        <property name="tooltip-text">Previous Page</property>
+                        <property name="sensitive">false</property>
+                        <accessibility>
+                          <property name="label">Previous Page</property>
+                        </accessibility>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="page_indicator">
+                        <style>
+                          <class name="caption"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="next_button">
+                        <property name="icon-name">go-next-symbolic</property>
+                        <property name="tooltip-text">Next Page</property>
+                        <property name="sensitive">false</property>
+                        <accessibility>
+                          <property name="label">Next Page</property>
+                        </accessibility>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </property>
             <child>
               <object class="GtkButton" id="header_open_button">
                 <property name="label">Open</property>
@@ -35,18 +90,6 @@
                 <property name="tooltip-text">Main Menu</property>
                 <property name="primary">true</property>
                 <property name="menu-model">primary_menu</property>
-              </object>
-            </child>
-            <child type="end">
-              <object class="GtkButton" id="next_button">
-                <property name="label">Next</property>
-                <property name="sensitive">false</property>
-              </object>
-            </child>
-            <child type="end">
-              <object class="GtkButton" id="previous_button">
-                <property name="label">Previous</property>
-                <property name="sensitive">false</property>
               </object>
             </child>
           </object>
