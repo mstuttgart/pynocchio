@@ -22,12 +22,14 @@ class Comic:
         self._archive: Archive
         suffix = path.suffix.lower()
 
-        if suffix == ".cbt":
-            self._archive = Cbt(path)
+        if suffix == ".cbz":
+            self._archive = Cbz(path)
         elif suffix == ".cbr":
             self._archive = Cbr(path)
+        elif suffix == ".cbt":
+            self._archive = Cbt(path)
         else:
-            self._archive = Cbz(path)
+            raise ValueError(f"Unsupported comic extension: {suffix!r}")
 
         try:
             entries = self._archive.entries()
