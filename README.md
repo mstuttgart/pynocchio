@@ -111,6 +111,16 @@ flatpak uninstall --user io.github.mstuttgart.Pynocchio
 For native development, install `bsdtar` (libarchive) and run `uv run --locked just setup` once, then
 `uv run --locked just run`.
 
+## Opening comics
+
+Open one or more local CBZ, CBT, CBR or CB7 files with Pynocchio from your file
+manager. Each file opens in a separate window, reusing empty windows first.
+Flatpak forwards selected files through the document portal.
+
+Use **New Window** (Ctrl+N) for an empty window. **Open** (Ctrl+O) replaces
+the current comic only after the new first page loads. Ctrl+W closes the
+current window and Ctrl+Q quits the application.
+
 ## Credits
 
 Copyright (C) 2014-2025 by Michell Stuttgart

@@ -6,6 +6,12 @@
   <menu id="primary_menu">
     <section>
       <item>
+        <attribute name="label">New Window</attribute>
+        <attribute name="action">app.new-window</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
         <attribute name="label">Fit to Window</attribute>
         <attribute name="action">win.fit</attribute>
         <attribute name="target">window</attribute>

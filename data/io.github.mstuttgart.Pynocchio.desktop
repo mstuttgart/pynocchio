@@ -1,9 +1,10 @@
 [Desktop Entry]
 Type=Application
 Name=Pynocchio
-Comment=Read CBZ, CBT and CBR comics
-Exec=pynocchio
+Comment=Read CBZ, CBT, CBR and CB7 comics
+Exec=pynocchio %F
+MimeType=application/vnd.comicbook+zip;application/x-cbz;application/x-cbt;application/vnd.comicbook-rar;application/x-cbr;application/x-cb7;
 Icon=io.github.mstuttgart.Pynocchio
 Terminal=false
 Categories=Graphics;Viewer;
-Keywords=Comic;CBZ;CBT;CBR;Reader;
+Keywords=Comic;CBZ;CBT;CBR;CB7;Reader;

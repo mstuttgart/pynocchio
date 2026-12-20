@@ -19,11 +19,19 @@ def test_desktop_and_about_metadata_agree() -> None:
     assert metadata.findtext("project_license") == project["license"]
     assert metadata.findtext("developer/name") == project["authors"][0]["name"]
 
-    desktop = ConfigParser()
+    desktop = ConfigParser(interpolation=None)
     desktop.read(data / f"{app_id}.desktop")
     entry = desktop["Desktop Entry"]
 
     assert entry["Name"] == metadata.findtext("name") == "Pynocchio"
-    assert entry["Exec"] == project["name"] == "pynocchio"
+    assert entry["Exec"] == f"{project['name']} %F"
+    assert set(entry["MimeType"].rstrip(";").split(";")) == {
+        "application/vnd.comicbook+zip",
+        "application/x-cbz",
+        "application/x-cbt",
+        "application/vnd.comicbook-rar",
+        "application/x-cbr",
+        "application/x-cb7",
+    }
     assert entry["Icon"] == app_id
     assert (data / "icons/hicolor/scalable/apps" / f"{app_id}.svg").is_file()

@@ -11,11 +11,12 @@ import pytest
 from pynocchio.reader import Reader
 
 if TYPE_CHECKING:
+    from pynocchio.application import PynocchioApplication
     from pynocchio.window import PynocchioMainWindow
 
 
 @pytest.fixture(scope="module")
-def window() -> Iterator["PynocchioMainWindow"]:
+def app() -> "PynocchioApplication":
     if not Path("build/pynocchio.gresource").exists():
         pytest.skip("Requires built application resources")
 
@@ -25,14 +26,20 @@ def window() -> Iterator["PynocchioMainWindow"]:
     Gio.resources_register(Gio.Resource.load("build/pynocchio.gresource"))
 
     from pynocchio.application import PynocchioApplication
-    from pynocchio.window import PynocchioMainWindow
 
     if Gdk.Display.get_default() is None:
         pytest.skip("Requires a GTK display")
 
     app = PynocchioApplication()
-    app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
+    app.set_flags(app.get_flags() | Gio.ApplicationFlags.NON_UNIQUE)
     app.register()
+    return app
+
+
+@pytest.fixture
+def window(app: "PynocchioApplication") -> Iterator["PynocchioMainWindow"]:
+    from pynocchio.window import PynocchioMainWindow
+
     app.activate()
 
     window = app.get_active_window()
@@ -41,16 +48,13 @@ def window() -> Iterator["PynocchioMainWindow"]:
     try:
         yield window
     finally:
-        window.close()
+        for remaining in app.get_windows():
+            remaining.close()
 
 
-def test_navigation_actions_preserve_state_on_load_failure(
-    window: "PynocchioMainWindow", tmp_path: Path
-) -> None:
-    from gi.repository import GdkPixbuf, GLib
-
-    actions = window.navigation_actions
-    assert not any(action.get_enabled() for action in actions.values())
+@pytest.fixture
+def book(tmp_path: Path) -> Path:
+    from gi.repository import GdkPixbuf
 
     pixel = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, 1, 1)
     assert pixel is not None
@@ -63,7 +67,18 @@ def test_navigation_actions_preserve_state_on_load_failure(
         archive.writestr("2.png", b"broken")
         archive.writestr("3.png", png)
 
-    window._open(comic)
+    return comic
+
+
+def test_navigation_actions_preserve_state_on_load_failure(
+    window: "PynocchioMainWindow", book: Path
+) -> None:
+    from gi.repository import Gio, GLib
+
+    actions = window.navigation_actions
+    assert not any(action.get_enabled() for action in actions.values())
+
+    window.open_file(Gio.File.new_for_path(str(book)))
     assert window.reader == Reader(3)
     assert not actions["previous"].get_enabled()
     assert actions["go-to"].get_enabled()
@@ -140,3 +155,62 @@ def test_fullscreen_header(window: "PynocchioMainWindow", monkeypatch: pytest.Mo
     window.notify("fullscreened")
     assert not toolbar.get_extend_content_to_top_edge()
     assert toolbar.get_reveal_top_bars()
+
+
+def test_external_open_and_window_actions(
+    app: "PynocchioApplication", window: "PynocchioMainWindow", book: Path
+) -> None:
+    from gi.repository import Gio, GLib
+
+    from pynocchio.window import PynocchioMainWindow
+
+    app.activate()
+    assert app.get_windows() == [window]
+
+    for action, key in (
+        ("app.new-window", "n"),
+        ("win.open", "o"),
+        ("win.close", "w"),
+        ("app.quit", "q"),
+    ):
+        assert app.get_accels_for_action(action) == [f"<Control>{key}"]
+
+    section = window.primary_menu.get_item_link(0, Gio.MENU_LINK_SECTION)
+    assert section is not None
+    new_window = section.get_item_attribute_value(0, Gio.MENU_ATTRIBUTE_ACTION, None)
+    assert new_window is not None
+    assert new_window.get_string() == "app.new-window"
+
+    file = Gio.File.new_for_path(str(book))
+    app.open([file, file], "")
+    assert len(app.get_windows()) == 2
+
+    other = next(item for item in app.get_windows() if item != window)
+    assert isinstance(other, PynocchioMainWindow)
+    assert other.comic is not None and window.comic is not None
+    assert other.comic is not window.comic
+    assert other.picture.get_paintable() != window.picture.get_paintable()
+
+    window.activate_action("win.last", None)
+    window.activate_action("win.fit", GLib.Variant("s", "width"))
+    assert window.reader == Reader(3, 2)
+    assert other.reader == Reader(3)
+    assert other.get_action_state("fit") == GLib.Variant("s", "window")
+    assert other.get_action_enabled("next")
+
+    invalid = Gio.File.new_for_path(str(book.with_suffix(".missing")))
+    window.open_file(invalid)
+    assert window.reader == Reader(3, 2)
+
+    assert window.activate_action(new_window.get_string(), None)
+    assert len(app.get_windows()) == 3
+    app.open([invalid, file], "")
+    assert len(app.get_windows()) == 4
+    assert window.reader == Reader(3, 2)
+
+    window.activate_action("win.close", None)
+    assert window not in app.get_windows()
+    assert window.comic is None
+    assert window.picture.get_paintable() is None
+    other.activate_action("win.last", None)
+    assert other.reader == Reader(3, 2)
