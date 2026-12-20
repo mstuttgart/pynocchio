@@ -27,6 +27,19 @@ Before reviewing:
 
 Do not assume that proposed changes were previously approved.
 
+A pull request reference should normally be sufficient to initiate a review.
+
+- Derive the review scope from the pull request description, base and head revisions, implementation diff, relevant discussions, and repository instructions.
+- Identify the intended behavior, architectural decisions, dependencies, reported validation, known limitations, and explicitly deferred work.
+- Consult relevant project documentation and referenced technical investigations as needed.
+- Determine the technical review priorities from the actual changes rather than requiring a task-specific checklist from the maintainer.
+- Consider correctness, regressions, architectural consistency, resource management, expected failure handling, dependencies, build integration, tests, and documentation where applicable.
+- Keep the review proportional to the change. Do not turn these considerations into a mandatory exhaustive checklist.
+- Distinguish intentional behavior changes and approved limitations from implementation defects.
+- Do not assume that every claim in the pull request description represents a maintainer-approved decision.
+- Request clarification only when missing context materially affects the review or integration recommendation.
+
+
 ## Procedure
 
 ### 1. Inspect the changes
@@ -136,3 +149,4 @@ Do not invent findings to populate the report.
 - Do not formally approve or merge pull requests.
 - Do not claim validation that was not performed.
 - Leave final decisions to the maintainer.
+
