@@ -21,6 +21,68 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl
         sha256: 51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670
+  - name: py7zr
+    buildsystem: simple
+    build-commands:
+      - python3 -m pip install --no-index --find-links=. --ignore-installed --prefix=/app py7zr==1.1.4
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/22/31/ec5f46fd4c83185b806aa9c736e228cb780f13990a9cf4da0beb70025fcc/multivolumefile-0.2.3-py3-none-any.whl
+        sha256: 237f4353b60af1703087cf7725755a1f6fcaeeea48421e1896940cd1c920d678
+      - type: file
+        url: https://files.pythonhosted.org/packages/96/bd/72bace0bf4025af8ab4bf972394fab466d4b565cdbea805281fbee9a8dbc/py7zr-1.1.4-py3-none-any.whl
+        sha256: f6f868a457a6bd485b78d26e619045718bcd0b7720a6bf97d5fe86a1523423e8
+      - type: file
+        url: https://files.pythonhosted.org/packages/60/3d/cf3383a6c4630f66f5316fa6ac6257964d3ce2246bdfc23627f6e39ce0e5/texttable-1.7.5-py2.py3-none-any.whl
+        sha256: be41be6aab6387a6478783b97dadb39a3200433f06147a98cfc63ecf409f5267
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/c4/07/8948582ce173e8e43cea9fadb8c3c3ea94800fb9814119c9239c1ae6c797/brotli-1.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+        sha256: a998857af4fcd19920bdf5f30f0f1a23f38472a703d33e49168cd4fd32438377
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/90/72/0b6035302e9c33f004240a50cb6e2e1fc7bb1f2b415b02d939c551bdd06b/inflate64-1.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+        sha256: 6f0993214dea0738c557fa56c13cd9083aef0097a201d726c21984ad7f577514
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl
+        sha256: 076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/8e/4f/9f226e64cf82b59d9f803e59f32496edfcd52a40305378eb1dd1f78bb18d/pybcj-1.0.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+        sha256: f23a36e978f4620db473b08239ab56dc57a479c83fd5d3808bc95e5bdbc1a703
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/05/18/38963ed164a09e2de52f2f8308937254bb7c1ec42ef6a9873d793c62f1bd/pycryptodomex-3.24.2-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+        sha256: e340408a601003f235b50117cd16f87b2a5b4760765aafe93340eeaadeb0414d
+      - type: file
+        only-arches: [x86_64]
+        url: https://files.pythonhosted.org/packages/db/85/1fbe296c588270c386eb8e2f5a44c1f7bbb0cedbd180f62bc799a049a3c4/pyppmd-1.3.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+        sha256: 9c456dbfa59321e06be0f5724f9de133b35389bdc4b0098a114bf24fd2a9de28
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/11/95/54e7278ee3fc589a6ac3a9bc191b5412542949411f0b38c56614d0f51282/brotli-1.2.1-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+        sha256: a3942e2d365f009e5e7839114fa315e1a2bcfea12b52064a28f1a7281862a2a7
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/4c/f0/87d3c317ed0acd94f5e9b3b1b9e9000228ea2af0cb4618c62cbfc816da34/inflate64-1.0.4-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+        sha256: b303132cc562a906543a56f35c4e164e3880da6ff041cb4a7b1df9f9d2b4bb69
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/63/65/37648c0c158dc222aba51c089eb3bdfa238e621674dc42d48706e639204f/psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+        sha256: b0726cecd84f9474419d67252add4ac0cd9811b04d61123054b9fb6f57df6e9e
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/b7/28/f50bbf5c154f6eebca31789228b547e135fe541d46c85a026cadb842e8f2/pybcj-1.0.8-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+        sha256: 067982ad967ce68ae28c13cc27f96d8b65b5f497819dd4ad5c4f05ffc2fb2ae3
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/61/13/fd720f518c31f7bdcf8984f5a0f8d01014e2e044dc49932112447a4bf7ba/pycryptodomex-3.24.2-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+        sha256: 97dc6ea02ec1ed55dca0fbc98758ac23d0ca8ce9d7ea32d538c2851e23b8b27f
+      - type: file
+        only-arches: [aarch64]
+        url: https://files.pythonhosted.org/packages/18/2b/fa57c95cf829af3ac0641415519f6012d46112cc088cb9e9036361d456a4/pyppmd-1.3.3-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+        sha256: df29cfc89816f125ab822a68dc685893e828edd42a52e4c2486112d373ab23fa
   - name: pynocchio
     buildsystem: meson
     sources:
