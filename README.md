@@ -72,8 +72,11 @@ Download latest release [here](https://github.com/mstuttgart/pynocchio/releases)
 
 ### Experimental local Flatpak
 
-The current checkout requires py7zr at startup. The manifest will include
-it in delivery 4.4. Until then, use the native development build.
+The Flatpak includes py7zr 1.1.4 and its eight runtime dependencies.
+Flatpak Builder downloads checksum-pinned wheels before pip installs them
+offline. The manifest provides native wheels for x86_64 and aarch64.
+When updating the GNOME SDK or uv.lock, check both sets of wheels against
+the runtime Python ABI (currently CPython 3.14).
 
 Install Flatpak and flatpak-builder on the host and configure the Flathub
 remote. The GNOME 51 Platform and matching SDK provide Python, PyGObject,
@@ -97,7 +100,7 @@ flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgar
 flatpak run io.github.mstuttgart.Pynocchio
 ```
 
-Use **Open** to select a CBZ, CBT or CBR through the desktop portal. The sandbox has
+Use **Open** to select a CBZ, CBT, CBR or CB7 through the desktop portal. The sandbox has
 no general access to your files or the network. Repeat the builder command
 to test local changes. To remove the experimental app, run
 
