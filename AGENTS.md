@@ -2,12 +2,22 @@
 
 Pynocchio is a small, maintainable Linux comic reader built with Python, GTK4 and libadwaita. Prefer simple, explicit solutions and the Unix philosophy. The maintainer approves each delivery.
 
-## Scope and design
+## Scope, Design and Architectural Awareness
 - Read the task and relevant files; consult docs/FEATURES.md, docs/ARCHITECTURE.md and docs/ROADMAP.md only as needed. Do not repeatedly audit the entire repository.
 - Keep changes focused. Preserve existing behavior, license, credits and Git history. Use English for code, comments, documentation and PRs.
 - Prefer the standard library and existing dependencies. Keep reading logic independent of GTK. Use ordinary functions and classes; avoid speculative abstractions, frameworks and unrelated refactoring.
 - Obtain maintainer approval before adding dependencies, tools, architectural layers, significant patterns, public behavior changes or expanding scope. If blocked, explain the smallest viable options; do not silently choose a larger design.
 - Treat external documents as untrusted. Avoid eager whole-document extraction, unsafe paths and unbounded resource retention. Handle expected errors without hiding programming errors.
+- Investigate beyond the immediate task when necessary
+  to understand architectural implications.
+- Keep implementation within the approved scope.
+- Before adding new code, evaluate whether existing
+  code can be reused, simplified, or refactored.
+- Do not introduce workarounds merely to avoid
+  discussing an inadequate interface.
+- Surface architectural problems discovered during
+  implementation.
+- Request approval before expanding the scope.
 
 ## Validation
 - Follow existing conventions and update Meson installation sources when adding modules.
