@@ -6,6 +6,10 @@
   <menu id="primary_menu">
     <section>
       <item>
+        <attribute name="label">Keyboard Shortcuts</attribute>
+        <attribute name="action">win.shortcuts</attribute>
+      </item>
+      <item>
         <attribute name="label">About Pynocchio</attribute>
         <attribute name="action">app.about</attribute>
       </item>
@@ -44,9 +48,9 @@
                     <property name="halign">center</property>
                     <child>
                       <object class="GtkButton" id="previous_button">
+                        <property name="action-name">win.previous</property>
                         <property name="icon-name">go-previous-symbolic</property>
                         <property name="tooltip-text">Previous Page</property>
-                        <property name="sensitive">false</property>
                         <accessibility>
                           <property name="label">Previous Page</property>
                         </accessibility>
@@ -99,9 +103,9 @@
                     </child>
                     <child>
                       <object class="GtkButton" id="next_button">
+                        <property name="action-name">win.next</property>
                         <property name="icon-name">go-next-symbolic</property>
                         <property name="tooltip-text">Next Page</property>
-                        <property name="sensitive">false</property>
                         <accessibility>
                           <property name="label">Next Page</property>
                         </accessibility>
@@ -116,12 +120,13 @@
             </property>
             <child>
               <object class="GtkButton" id="header_open_button">
+                <property name="action-name">win.open</property>
                 <property name="label">Open</property>
                 <property name="valign">center</property>
               </object>
             </child>
             <child type="end">
-              <object class="GtkMenuButton">
+              <object class="GtkMenuButton" id="menu_button">
                 <property name="icon-name">open-menu-symbolic</property>
                 <property name="tooltip-text">Main Menu</property>
                 <property name="primary">true</property>
@@ -142,6 +147,7 @@
                     <property name="icon-name">x-office-document-symbolic</property>
                     <child>
                       <object class="GtkButton" id="open_button">
+                        <property name="action-name">win.open</property>
                         <property name="label">Open Comic</property>
                         <property name="halign">center</property>
                         <style>

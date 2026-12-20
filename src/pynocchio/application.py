@@ -2,7 +2,7 @@
 
 import gi
 
-from pynocchio.window import PynocchioMainWindow
+from pynocchio.window import GENERAL_SHORTCUTS, PynocchioMainWindow
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -19,6 +19,13 @@ class PynocchioApplication(Adw.Application):
         about = Gio.SimpleAction.new("about", None)
         about.connect("activate", self._show_about)
         self.add_action(about)
+
+        quit_action = Gio.SimpleAction.new("quit", None)
+        quit_action.connect("activate", lambda *_: self.quit())
+        self.add_action(quit_action)
+
+        for action, _, accelerator in GENERAL_SHORTCUTS:
+            self.set_accels_for_action(action, [accelerator])
 
     def _show_about(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new_from_appdata(

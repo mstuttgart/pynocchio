@@ -1,5 +1,6 @@
 """Main application window"""
 
+from functools import partial
 from pathlib import Path
 from tarfile import TarError
 from zipfile import BadZipFile
@@ -15,6 +16,21 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+GENERAL_SHORTCUTS = (
+    ("win.open", "Open Comic", "<Control>o"),
+    ("win.shortcuts", "Keyboard Shortcuts", "<Control>question"),
+    ("win.close", "Close Window", "<Control>w"),
+    ("app.quit", "Quit", "<Control>q"),
+)
+
+_NAVIGATION_SHORTCUTS = (
+    ("previous", "Previous Page", "Left <Shift>space"),
+    ("next", "Next Page", "Right space"),
+    ("first", "First Page", "Home"),
+    ("last", "Last Page", "End"),
+    ("go-to", "Go to Page", "<Control>g"),
+)
 
 _COMIC_ERRORS = (
     OSError,
@@ -46,10 +62,17 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         click.connect("pressed", self._show_context_menu)
         self.stack.add_controller(click)
 
-        self.header_open_button.connect("clicked", self._choose)
-        self.open_button.connect("clicked", self._choose)
-        self.previous_button.connect("clicked", self._navigate, -1)
-        self.next_button.connect("clicked", self._navigate, 1)
+        for name, callback in (
+            ("open", self._choose),
+            ("shortcuts", self._show_shortcuts),
+            ("close", lambda *_: self.close()),
+        ):
+            action = Gio.SimpleAction.new(name, None)
+            action.connect("activate", callback)
+            self.add_action(action)
+
+        self._setup_navigation()
+
         self.page_popover.connect("map", self._prepare_page_input)
         self.page_input.connect("changed", self._validate_page_input)
         self.page_input.connect("activate", self._confirm_page)
@@ -57,19 +80,69 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.connect("close-request", self._close)
 
     primary_menu = Gtk.Template.Child()
-    header_open_button = Gtk.Template.Child()
-    open_button = Gtk.Template.Child()
+    menu_button = Gtk.Template.Child()
     comic_title = Gtk.Template.Child()
     navigation = Gtk.Template.Child()
     page_popover = Gtk.Template.Child()
     page_input = Gtk.Template.Child()
     go_button = Gtk.Template.Child()
     page_indicator = Gtk.Template.Child()
-    previous_button = Gtk.Template.Child()
-    next_button = Gtk.Template.Child()
+    page_selector = Gtk.Template.Child()
     picture = Gtk.Template.Child()
     stack = Gtk.Template.Child()
     overlay = Gtk.Template.Child()
+
+    def _setup_navigation(self) -> None:
+        controller = Gtk.ShortcutController()
+        controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        self.navigation_actions: dict[str, Gio.SimpleAction] = {}
+
+        for name, _, accelerators in _NAVIGATION_SHORTCUTS:
+            action = Gio.SimpleAction.new(name, None)
+            action.set_enabled(False)
+            action.connect("activate", self._navigate)
+            self.add_action(action)
+            self.navigation_actions[name] = action
+
+            callback = Gtk.CallbackAction.new(partial(self._read_shortcut, action))
+
+            for accelerator in accelerators.split():
+                trigger = Gtk.ShortcutTrigger.parse_string(accelerator)
+                controller.add_shortcut(Gtk.Shortcut.new(trigger, callback))
+
+        self.add_controller(controller)
+
+    def _read_shortcut(
+        self, action: Gio.SimpleAction, widget: Gtk.Widget, args: GLib.Variant | None
+    ) -> bool:
+        if (
+            self.reader is None
+            or self.get_visible_dialog() is not None
+            or isinstance(self.get_focus(), Gtk.Text)
+            or self.page_popover.get_visible()
+            or self.context_menu.get_visible()
+            or self.menu_button.get_active()
+        ):
+            return False
+
+        action.activate(None)
+
+        return True
+
+    def _show_shortcuts(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
+        dialog = Adw.ShortcutsDialog()
+        general = Adw.ShortcutsSection.new("General")
+        navigation = Adw.ShortcutsSection.new("Navigation")
+
+        for name, title, _ in GENERAL_SHORTCUTS:
+            general.add(Adw.ShortcutsItem.new_from_action(title, name))
+
+        for _, title, accelerators in _NAVIGATION_SHORTCUTS:
+            navigation.add(Adw.ShortcutsItem.new(title, accelerators))
+
+        dialog.add(general)
+        dialog.add(navigation)
+        dialog.present(self)
 
     def _show_context_menu(self, gesture: Gtk.GestureClick, count: int, x: float, y: float) -> None:
         point = Gdk.Rectangle()
@@ -79,7 +152,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.context_menu.set_pointing_to(point)
         self.context_menu.popup()
 
-    def _choose(self, button: Gtk.Button) -> None:
+    def _choose(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         comics = Gtk.FileFilter()
         comics.set_name("Comic books (*.cbz, *.cbr, *.cbt, *.cb7)")
 
@@ -125,9 +198,22 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.comic_title.set_text(path.stem)
         self.navigation.set_visible(True)
 
-    def _navigate(self, button: Gtk.Button, offset: int) -> None:
-        if self.reader is not None:
-            self._navigate_to(self.reader.move(offset))
+    def _navigate(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
+        reader = self.reader
+        if reader is None:
+            return
+
+        match action.get_name():
+            case "previous":
+                self._navigate_to(reader.move(-1))
+            case "next":
+                self._navigate_to(reader.move(1))
+            case "first":
+                self._navigate_to(Reader(reader.page_count))
+            case "last":
+                self._navigate_to(Reader(reader.page_count, reader.page_count - 1))
+            case "go-to":
+                self.page_selector.popup()
 
     def _prepare_page_input(self, popover: Gtk.Popover) -> None:
         if self.reader is None:
@@ -170,8 +256,13 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.stack.set_visible_child(self.picture)
 
         self.page_indicator.set_text(f"{reader.page_number} / {reader.page_count}")
-        self.previous_button.set_sensitive(reader.page_number > 1)
-        self.next_button.set_sensitive(reader.page_number < reader.page_count)
+        for name in ("previous", "first"):
+            self.navigation_actions[name].set_enabled(reader.page_number > 1)
+
+        for name in ("next", "last"):
+            self.navigation_actions[name].set_enabled(reader.page_number < reader.page_count)
+
+        self.navigation_actions["go-to"].set_enabled(True)
 
         return True
 
