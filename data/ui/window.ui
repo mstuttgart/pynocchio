@@ -82,6 +82,7 @@
             <child>
               <object class="GtkButton" id="header_open_button">
                 <property name="label">Open</property>
+                <property name="valign">center</property>
               </object>
             </child>
             <child type="end">
