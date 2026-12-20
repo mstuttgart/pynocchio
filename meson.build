@@ -29,6 +29,17 @@ py.install_sources(
     subdir: 'pynocchio',
 )
 
+py.install_sources(
+    [
+        'src/pynocchio/formats/__init__.py',
+        'src/pynocchio/formats/archive.py',
+        'src/pynocchio/formats/cbz.py',
+        'src/pynocchio/formats/cbt.py',
+        'src/pynocchio/formats/cbr.py',
+    ],
+    subdir: 'pynocchio/formats',
+)
+
 conf = configuration_data()
 
 resource_file = get_option('prefix') / get_option('datadir') / 'pynocchio' / 'pynocchio.gresource'

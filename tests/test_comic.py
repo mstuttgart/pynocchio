@@ -66,3 +66,20 @@ def test_unsupported_zip_version(tmp_path: Path) -> None:
 
     with pytest.raises(BadZipFile):
         Comic(path)
+
+
+def test_duplicate_zip_names_after_filtering_and_sorting(tmp_path: Path) -> None:
+    path = tmp_path / "duplicates.cbz"
+
+    with ZipFile(path, "w") as archive:
+        archive.writestr("10.png", b"last")
+        archive.writestr("notes.txt", b"ignore")
+        archive.writestr("2.png", b"first")
+
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            archive.writestr("2.png", b"second")
+
+    with closing(Comic(path)) as comic:
+        assert comic.read_page(1) == b"second"
+        assert comic.read_page(0) == b"first"
+        assert comic.read_page(2) == b"last"

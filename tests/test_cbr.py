@@ -2,6 +2,7 @@
 
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from rarfile.errors import BadRarFile, NotRarFile
@@ -69,3 +70,14 @@ def test_stored_rar3_page_truncated_after_indexing(tmp_path: Path) -> None:
 
         with pytest.raises(BadRarFile):
             comic.read_page(1)
+
+
+def test_rejected_rar_closes_archive() -> None:
+    with patch("pynocchio.formats.cbr.RarFile") as open_rar:
+        archive = open_rar.return_value
+        archive.needs_password.return_value = True
+
+        with pytest.raises(ValueError, match="Encrypted and solid"):
+            Comic(Path("protected.cbr"))
+
+        archive.close.assert_called_once_with()
