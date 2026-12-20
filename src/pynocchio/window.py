@@ -38,6 +38,14 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.comic: Comic | None = None
         self.reader: Reader | None = None
 
+        self.context_menu = Gtk.PopoverMenu.new_from_model(self.primary_menu)
+        self.context_menu.set_has_arrow(False)
+        self.context_menu.set_parent(self.stack)
+
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        click.connect("pressed", self._show_context_menu)
+        self.stack.add_controller(click)
+
         self.header_open_button.connect("clicked", self._choose)
         self.open_button.connect("clicked", self._choose)
         self.previous_button.connect("clicked", self._navigate, -1)
@@ -48,6 +56,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.go_button.connect("clicked", self._confirm_page)
         self.connect("close-request", self._close)
 
+    primary_menu = Gtk.Template.Child()
     header_open_button = Gtk.Template.Child()
     open_button = Gtk.Template.Child()
     comic_title = Gtk.Template.Child()
@@ -61,6 +70,14 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     picture = Gtk.Template.Child()
     stack = Gtk.Template.Child()
     overlay = Gtk.Template.Child()
+
+    def _show_context_menu(self, gesture: Gtk.GestureClick, count: int, x: float, y: float) -> None:
+        point = Gdk.Rectangle()
+        point.x, point.y = int(x), int(y)
+        point.width = point.height = 1
+
+        self.context_menu.set_pointing_to(point)
+        self.context_menu.popup()
 
     def _choose(self, button: Gtk.Button) -> None:
         comics = Gtk.FileFilter()
@@ -159,6 +176,8 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         return True
 
     def _close(self, window: Gtk.Window) -> bool:
+        self.context_menu.unparent()
+
         if self.comic is not None:
             self.comic.close()
 
