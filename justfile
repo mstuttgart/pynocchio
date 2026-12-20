@@ -40,3 +40,12 @@ test:
 check: lint format-check typecheck test
     uv lock --check
 
+# build and install flatpak
+flatpak-build: 
+  flatpak-builder --user --install --force-clean \
+    flatpak-build io.github.mstuttgart.Pynocchio.yml
+
+# run Flatpak
+flatpak-run: 
+  flatpak run io.github.mstuttgart.Pynocchio
+
