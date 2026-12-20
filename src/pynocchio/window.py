@@ -19,6 +19,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 GENERAL_SHORTCUTS = (
     ("win.open", "Open Comic", "<Control>o"),
+    ("win.fullscreen", "Toggle Fullscreen", "F11"),
     ("win.shortcuts", "Keyboard Shortcuts", "<Control>question"),
     ("win.close", "Close Window", "<Control>w"),
     ("app.quit", "Quit", "<Control>q"),
@@ -71,6 +72,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             action.connect("activate", callback)
             self.add_action(action)
 
+        self._setup_fullscreen()
         self._setup_navigation()
 
         self.page_popover.connect("map", self._prepare_page_input)
@@ -79,6 +81,8 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.go_button.connect("clicked", self._confirm_page)
         self.connect("close-request", self._close)
 
+    toolbar_view = Gtk.Template.Child()
+    header_bar = Gtk.Template.Child()
     primary_menu = Gtk.Template.Child()
     menu_button = Gtk.Template.Child()
     comic_title = Gtk.Template.Child()
@@ -91,6 +95,71 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     picture = Gtk.Template.Child()
     stack = Gtk.Template.Child()
     overlay = Gtk.Template.Child()
+
+    def _setup_fullscreen(self) -> None:
+        self.add_action(Gio.PropertyAction.new("fullscreen", self, "fullscreened"))
+        self.connect("notify::fullscreened", self._fullscreen_changed)
+        self._pointer_in_header = False
+
+        motion = Gtk.EventControllerMotion()
+        motion.connect("enter", self._pointer_moved)
+        motion.connect("motion", self._pointer_moved)
+        motion.connect("leave", self._pointer_left)
+        self.toolbar_view.add_controller(motion)
+
+        self.menu_button.connect("notify::active", self._update_header)
+        self.page_selector.connect("notify::active", self._update_header)
+
+        controller = Gtk.ShortcutController()
+        controller.add_shortcut(
+            Gtk.Shortcut.new(
+                Gtk.KeyvalTrigger.new(Gdk.KEY_Escape, Gdk.ModifierType(0)),
+                Gtk.CallbackAction.new(self._exit_fullscreen),
+            )
+        )
+        self.add_controller(controller)
+
+    def _fullscreen_changed(self, *_: object) -> None:
+        self._pointer_in_header = False
+        self.toolbar_view.set_extend_content_to_top_edge(self.is_fullscreen())
+        self._update_header()
+
+    def _pointer_moved(self, controller: Gtk.EventControllerMotion, x: float, y: float) -> None:
+        if not self.is_fullscreen():
+            return
+
+        self._pointer_in_header = y <= 3 or (
+            self.toolbar_view.get_reveal_top_bars() and y < self.header_bar.get_height()
+        )
+        self._update_header()
+
+    def _pointer_left(self, controller: Gtk.EventControllerMotion) -> None:
+        self._pointer_in_header = False
+        self._update_header()
+
+    def _update_header(self, *_: object) -> None:
+        self.toolbar_view.set_reveal_top_bars(
+            not self.is_fullscreen()
+            or self._pointer_in_header
+            or self.menu_button.get_active()
+            or self.page_selector.get_active()
+        )
+
+    def _interaction_active(self) -> bool:
+        return (
+            self.get_visible_dialog() is not None
+            or self.page_popover.get_visible()
+            or self.context_menu.get_visible()
+            or self.menu_button.get_active()
+        )
+
+    def _exit_fullscreen(self, widget: Gtk.Widget, args: GLib.Variant | None) -> bool:
+        if not self.is_fullscreen() or self._interaction_active():
+            return False
+
+        self.unfullscreen()
+
+        return True
 
     def _setup_navigation(self) -> None:
         controller = Gtk.ShortcutController()
@@ -117,11 +186,8 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     ) -> bool:
         if (
             self.reader is None
-            or self.get_visible_dialog() is not None
+            or self._interaction_active()
             or isinstance(self.get_focus(), Gtk.Text)
-            or self.page_popover.get_visible()
-            or self.context_menu.get_visible()
-            or self.menu_button.get_active()
         ):
             return False
 
@@ -213,6 +279,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             case "last":
                 self._navigate_to(Reader(reader.page_count, reader.page_count - 1))
             case "go-to":
+                self.toolbar_view.set_reveal_top_bars(True)
                 self.page_selector.popup()
 
     def _prepare_page_input(self, popover: Gtk.Popover) -> None:
