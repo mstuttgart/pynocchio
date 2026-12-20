@@ -1,61 +1,38 @@
 """Index a CBZ, CBT or CBR without extracting its contents."""
 
 import re
-from collections.abc import Iterable
 from pathlib import Path
-from tarfile import TarFile, TarInfo
-from zipfile import BadZipFile, ZipFile, ZipInfo
 
-from rarfile import RarFile, RarInfo, config
-from rarfile.backend import tool_setup
+from .formats.archive import Archive, ArchiveEntry
+from .formats.cbr import Cbr
+from .formats.cbt import Cbt
+from .formats.cbz import Cbz
 
 _IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
 
 
-def _name(entry: ZipInfo | TarInfo | RarInfo) -> str:
-    return entry.name if isinstance(entry, TarInfo) else entry.filename
-
-
-def _natural_key(entry: ZipInfo | TarInfo | RarInfo) -> list[str | int]:
-    parts = re.split(r"([0-9]+)", _name(entry).casefold())
+def _natural_key(entry: ArchiveEntry) -> list[str | int]:
+    parts = re.split(r"([0-9]+)", entry.name.casefold())
 
     return [int(part) if i % 2 else part for i, part in enumerate(parts)]
 
 
 class Comic:
     def __init__(self, path: Path) -> None:
-        self._archive: ZipFile | TarFile | RarFile
+        self._archive: Archive
         suffix = path.suffix.lower()
 
         if suffix == ".cbt":
-            self._archive = TarFile.open(path, "r:")
-
+            self._archive = Cbt(path)
         elif suffix == ".cbr":
-            config.USE_EXTRACT_HACK = 0
-            tool_setup(unrar=False, unar=False, bsdtar=True, sevenzip=False, force=True)
-            self._archive = RarFile(path, errors="strict", crc_check=True)
-
+            self._archive = Cbr(path)
         else:
-            try:
-                self._archive = ZipFile(path)
-            except NotImplementedError as error:
-                raise BadZipFile("Unsupported ZIP version") from error
+            self._archive = Cbz(path)
 
         try:
-            entries: Iterable[ZipInfo | TarInfo | RarInfo]
-
-            if isinstance(self._archive, TarFile):
-                entries = (member for member in self._archive if member.isfile())
-            elif isinstance(self._archive, RarFile):
-                if self._archive.needs_password() or self._archive.is_solid():
-                    raise ValueError("Encrypted and solid RAR archives are unsupported")
-
-                entries = (info for info in self._archive.infolist() if info.is_file())
-            else:
-                entries = self._archive.infolist()
-
+            entries = self._archive.entries()
             self._pages = sorted(
-                (entry for entry in entries if _name(entry).lower().endswith(_IMAGE_SUFFIXES)),
+                (entry for entry in entries if entry.name.lower().endswith(_IMAGE_SUFFIXES)),
                 key=_natural_key,
             )
 
@@ -74,24 +51,7 @@ class Comic:
         if not 0 <= index < self.page_count:
             raise IndexError(index)
 
-        entry = self._pages[index]
-
-        if isinstance(self._archive, TarFile):
-            assert isinstance(entry, TarInfo)
-            page = self._archive.extractfile(entry)
-
-            if page is None:
-                raise ValueError("Cannot read TAR page")
-
-            with page:
-                return page.read()
-
-        if isinstance(self._archive, RarFile):
-            assert isinstance(entry, RarInfo)
-            return self._archive.read(entry)
-
-        assert isinstance(entry, ZipInfo)
-        return self._archive.read(entry)
+        return self._archive.read(self._pages[index])
 
     def close(self) -> None:
         self._archive.close()

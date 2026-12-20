@@ -107,3 +107,18 @@ def test_truncated_page_keeps_other_pages_readable(tmp_path: Path) -> None:
             comic.read_page(1)
 
         assert comic.read_page(0) == b"good"
+
+
+def test_duplicate_tar_names_after_filtering_and_sorting(tmp_path: Path) -> None:
+    path = tmp_path / "duplicates.cbt"
+
+    with TarFile.open(path, "w") as archive:
+        _add(archive, "10.png", b"last")
+        _add(archive, "notes.txt", b"ignore")
+        _add(archive, "2.png", b"first")
+        _add(archive, "2.png", b"second")
+
+    with closing(Comic(path)) as comic:
+        assert comic.read_page(1) == b"second"
+        assert comic.read_page(0) == b"first"
+        assert comic.read_page(2) == b"last"
