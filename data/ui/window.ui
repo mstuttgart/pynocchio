@@ -6,6 +6,23 @@
   <menu id="primary_menu">
     <section>
       <item>
+        <attribute name="label">Fit to Window</attribute>
+        <attribute name="action">win.fit</attribute>
+        <attribute name="target">window</attribute>
+      </item>
+      <item>
+        <attribute name="label">Fit to Width</attribute>
+        <attribute name="action">win.fit</attribute>
+        <attribute name="target">width</attribute>
+      </item>
+      <item>
+        <attribute name="label">Fit to Height</attribute>
+        <attribute name="action">win.fit</attribute>
+        <attribute name="target">height</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
         <attribute name="label">Fullscreen</attribute>
         <attribute name="action">win.fullscreen</attribute>
       </item>
@@ -164,9 +181,17 @@
                   </object>
                 </child>
                 <child>
-                  <object class="GtkPicture" id="picture">
-                    <property name="content-fit">contain</property>
-                    <property name="can-shrink">true</property>
+                  <object class="GtkScrolledWindow" id="scroller">
+                    <property name="child">
+                      <object class="GtkViewport" id="viewport">
+                        <property name="child">
+                          <object class="PynocchioPagePicture" id="picture">
+                            <property name="content-fit">contain</property>
+                            <property name="can-shrink">true</property>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
                   </object>
                 </child>
               </object>

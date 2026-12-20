@@ -47,7 +47,7 @@ def window() -> Iterator["PynocchioMainWindow"]:
 def test_navigation_actions_preserve_state_on_load_failure(
     window: "PynocchioMainWindow", tmp_path: Path
 ) -> None:
-    from gi.repository import GdkPixbuf
+    from gi.repository import GdkPixbuf, GLib
 
     actions = window.navigation_actions
     assert not any(action.get_enabled() for action in actions.values())
@@ -69,12 +69,37 @@ def test_navigation_actions_preserve_state_on_load_failure(
     assert actions["go-to"].get_enabled()
 
     picture = window.picture.get_paintable()
+    viewport = window.viewport
+    fit = window.lookup_action("fit")
+    assert fit is not None
+    assert fit.get_state() == GLib.Variant("s", "window")
+
+    viewport.allocate(600, 400, -1, None)
+    assert window.picture.get_height() == 400
+
+    fit.activate(GLib.Variant("s", "height"))
+    viewport.allocate(300, 400, -1, None)
+    assert window.picture.get_width() == 400
+
+    fit.activate(GLib.Variant("s", "width"))
+    viewport.allocate(600, 400, -1, None)
+    assert window.picture.get_height() == 600
+
+    viewport.allocate(800, 400, -1, None)
+    assert window.picture.get_height() == 800
+    assert window.picture.get_paintable() == picture
+
+    scroll = viewport.get_vadjustment()
+    scroll.set_value(100)
     actions["next"].activate(None)
+    assert scroll.get_value() == 100
     assert window.reader == Reader(3)
     assert window.picture.get_paintable() == picture
     assert actions["next"].get_enabled()
 
     actions["last"].activate(None)
+    assert scroll.get_value() == 0
+    assert fit.get_state() == GLib.Variant("s", "width")
     assert window.reader == Reader(3, 2)
     assert not actions["next"].get_enabled()
 
