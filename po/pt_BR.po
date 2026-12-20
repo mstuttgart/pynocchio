@@ -1,0 +1,161 @@
+# Brazilian Portuguese translation of Pynocchio.
+# Distributed under the same license as Pynocchio.
+msgid ""
+msgstr ""
+"Project-Id-Version: pynocchio\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:28-0300\n"
+"PO-Revision-Date: 2026-12-20 20:26-0300\n"
+"Last-Translator: Pynocchio project\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: data/io.github.mstuttgart.Pynocchio.desktop:3
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:6
+msgid "Pynocchio"
+msgstr "Pynocchio"
+
+#: data/io.github.mstuttgart.Pynocchio.desktop:4
+msgid "Read CBZ, CBT, CBR and CB7 comics"
+msgstr "Leia quadrinhos em CBZ, CBT, CBR e CB7"
+
+#: data/io.github.mstuttgart.Pynocchio.desktop:10
+msgid "Comic;CBZ;CBT;CBR;CB7;Reader;"
+msgstr "Quadrinho;CBZ;CBT;CBR;CB7;Leitor;"
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:7
+msgid "Read CBZ, CBT and CBR comics"
+msgstr "Leia quadrinhos em CBZ, CBT e CBR"
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:12
+msgid ""
+"Open a local CBZ, CBT or CBR comic and read one page at a time. Pynocchio "
+"fits each page to the window and keeps its original proportions."
+msgstr ""
+"Abra um quadrinho em CBZ, CBT ou CBR salvo no computador e leia uma página "
+"por vez. O Pynocchio ajusta cada página à janela e mantém as proporções "
+"originais."
+
+#: data/ui/window.ui:9 src/pynocchio/window.py:22
+msgid "New Window"
+msgstr "Nova janela"
+
+#: data/ui/window.ui:15
+msgid "Fit to Window"
+msgstr "Ajustar à janela"
+
+#: data/ui/window.ui:20
+msgid "Fit to Width"
+msgstr "Ajustar à largura"
+
+#: data/ui/window.ui:25
+msgid "Fit to Height"
+msgstr "Ajustar à altura"
+
+#: data/ui/window.ui:32
+msgid "Fullscreen"
+msgstr "Tela cheia"
+
+#: data/ui/window.ui:38 src/pynocchio/window.py:25
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: data/ui/window.ui:42
+msgid "About Pynocchio"
+msgstr "Sobre o Pynocchio"
+
+#: data/ui/window.ui:82 data/ui/window.ui:84 src/pynocchio/window.py:31
+msgid "Previous Page"
+msgstr "Página anterior"
+
+#: data/ui/window.ui:93 src/pynocchio/window.py:35
+msgid "Go to Page"
+msgstr "Ir para a página"
+
+#: data/ui/window.ui:111
+msgid "Page Number"
+msgstr "Número da página"
+
+#: data/ui/window.ui:117
+msgid "Go"
+msgstr "Ir"
+
+#: data/ui/window.ui:137 data/ui/window.ui:139 src/pynocchio/window.py:32
+msgid "Next Page"
+msgstr "Próxima página"
+
+#: data/ui/window.ui:153
+msgid "Open"
+msgstr "Abrir"
+
+#: data/ui/window.ui:160
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: data/ui/window.ui:174
+msgid "No Comic Open"
+msgstr "Nenhum quadrinho aberto"
+
+#: data/ui/window.ui:175
+msgid "Open a comic book to start reading"
+msgstr "Abra um quadrinho para começar a ler"
+
+#: data/ui/window.ui:180 src/pynocchio/window.py:23 src/pynocchio/window.py:267
+msgid "Open Comic"
+msgstr "Abrir quadrinho"
+
+#: src/pynocchio/application.py:45
+msgid "Contributors"
+msgstr "Colaboradores"
+
+#: src/pynocchio/window.py:24
+msgid "Toggle Fullscreen"
+msgstr "Alternar tela cheia"
+
+#: src/pynocchio/window.py:26
+msgid "Close Window"
+msgstr "Fechar janela"
+
+#: src/pynocchio/window.py:27
+msgid "Quit"
+msgstr "Sair"
+
+#: src/pynocchio/window.py:33
+msgid "First Page"
+msgstr "Primeira página"
+
+#: src/pynocchio/window.py:34
+msgid "Last Page"
+msgstr "Última página"
+
+#: src/pynocchio/window.py:236
+msgid "General"
+msgstr "Geral"
+
+#: src/pynocchio/window.py:237
+msgid "Navigation"
+msgstr "Navegação"
+
+#: src/pynocchio/window.py:259
+msgid "Comic books (*.cbz, *.cbr, *.cbt, *.cb7)"
+msgstr "Quadrinhos (*.cbz, *.cbr, *.cbt, *.cb7)"
+
+#: src/pynocchio/window.py:275
+msgid "Could not select a comic"
+msgstr "Não foi possível selecionar um quadrinho"
+
+#: src/pynocchio/window.py:285
+msgid "Choose a local comic file"
+msgstr "Escolha um arquivo de quadrinhos local"
+
+#: src/pynocchio/window.py:293
+msgid "Could not open comic or no supported pages"
+msgstr "Não foi possível abrir o quadrinho ou nenhuma página é compatível"
+
+#: src/pynocchio/window.py:358
+msgid "Could not read this page"
+msgstr "Não foi possível ler esta página"

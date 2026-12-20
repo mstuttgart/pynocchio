@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface>
+<interface domain="pynocchio">
   <requires lib="gtk" version="4.0" />
   <requires lib="Adw" version="1.0" />
 
   <menu id="primary_menu">
     <section>
       <item>
-        <attribute name="label">New Window</attribute>
+        <attribute name="label" translatable="yes">New Window</attribute>
         <attribute name="action">app.new-window</attribute>
       </item>
     </section>
     <section>
       <item>
-        <attribute name="label">Fit to Window</attribute>
+        <attribute name="label" translatable="yes">Fit to Window</attribute>
         <attribute name="action">win.fit</attribute>
         <attribute name="target">window</attribute>
       </item>
       <item>
-        <attribute name="label">Fit to Width</attribute>
+        <attribute name="label" translatable="yes">Fit to Width</attribute>
         <attribute name="action">win.fit</attribute>
         <attribute name="target">width</attribute>
       </item>
       <item>
-        <attribute name="label">Fit to Height</attribute>
+        <attribute name="label" translatable="yes">Fit to Height</attribute>
         <attribute name="action">win.fit</attribute>
         <attribute name="target">height</attribute>
       </item>
     </section>
     <section>
       <item>
-        <attribute name="label">Fullscreen</attribute>
+        <attribute name="label" translatable="yes">Fullscreen</attribute>
         <attribute name="action">win.fullscreen</attribute>
       </item>
     </section>
     <section>
       <item>
-        <attribute name="label">Keyboard Shortcuts</attribute>
+        <attribute name="label" translatable="yes">Keyboard Shortcuts</attribute>
         <attribute name="action">win.shortcuts</attribute>
       </item>
       <item>
-        <attribute name="label">About Pynocchio</attribute>
+        <attribute name="label" translatable="yes">About Pynocchio</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>
@@ -79,9 +79,9 @@
                       <object class="GtkButton" id="previous_button">
                         <property name="action-name">win.previous</property>
                         <property name="icon-name">go-previous-symbolic</property>
-                        <property name="tooltip-text">Previous Page</property>
+                        <property name="tooltip-text" translatable="yes">Previous Page</property>
                         <accessibility>
-                          <property name="label">Previous Page</property>
+                          <property name="label" translatable="yes">Previous Page</property>
                         </accessibility>
                         <style>
                           <class name="flat"/>
@@ -90,7 +90,7 @@
                     </child>
                     <child>
                       <object class="GtkMenuButton" id="page_selector">
-                        <property name="tooltip-text">Go to Page</property>
+                        <property name="tooltip-text" translatable="yes">Go to Page</property>
                         <property name="child">
                           <object class="GtkLabel" id="page_indicator">
                             <style>
@@ -108,13 +108,13 @@
                                     <property name="input-purpose">digits</property>
                                     <property name="width-chars">6</property>
                                     <accessibility>
-                                      <property name="label">Page Number</property>
+                                      <property name="label" translatable="yes">Page Number</property>
                                     </accessibility>
                                   </object>
                                 </child>
                                 <child>
                                   <object class="GtkButton" id="go_button">
-                                    <property name="label">Go</property>
+                                    <property name="label" translatable="yes">Go</property>
                                     <property name="sensitive">false</property>
                                     <style>
                                       <class name="suggested-action"/>
@@ -134,9 +134,9 @@
                       <object class="GtkButton" id="next_button">
                         <property name="action-name">win.next</property>
                         <property name="icon-name">go-next-symbolic</property>
-                        <property name="tooltip-text">Next Page</property>
+                        <property name="tooltip-text" translatable="yes">Next Page</property>
                         <accessibility>
-                          <property name="label">Next Page</property>
+                          <property name="label" translatable="yes">Next Page</property>
                         </accessibility>
                         <style>
                           <class name="flat"/>
@@ -150,14 +150,14 @@
             <child>
               <object class="GtkButton" id="header_open_button">
                 <property name="action-name">win.open</property>
-                <property name="label">Open</property>
+                <property name="label" translatable="yes">Open</property>
                 <property name="valign">center</property>
               </object>
             </child>
             <child type="end">
               <object class="GtkMenuButton" id="menu_button">
                 <property name="icon-name">open-menu-symbolic</property>
-                <property name="tooltip-text">Main Menu</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
                 <property name="primary">true</property>
                 <property name="menu-model">primary_menu</property>
               </object>
@@ -171,13 +171,13 @@
               <object class="GtkStack" id="stack">
                 <child>
                   <object class="AdwStatusPage">
-                    <property name="title">No Comic Open</property>
-                    <property name="description">Open a comic book to start reading</property>
+                    <property name="title" translatable="yes">No Comic Open</property>
+                    <property name="description" translatable="yes">Open a comic book to start reading</property>
                     <property name="icon-name">x-office-document-symbolic</property>
                     <child>
                       <object class="GtkButton" id="open_button">
                         <property name="action-name">win.open</property>
-                        <property name="label">Open Comic</property>
+                        <property name="label" translatable="yes">Open Comic</property>
                         <property name="halign">center</property>
                         <style>
                           <class name="suggested-action"/>

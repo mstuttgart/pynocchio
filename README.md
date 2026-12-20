@@ -108,8 +108,34 @@ to test local changes. To remove the experimental app, run
 flatpak uninstall --user io.github.mstuttgart.Pynocchio
 ```
 
-For native development, install `bsdtar` (libarchive) and run `uv run --locked just setup` once, then
+For native development, install `bsdtar` (libarchive), GNU gettext and the GTK and AppStream gettext rules. Run `uv run --locked just setup` once, then
 `uv run --locked just run`.
+
+## Translations
+
+Pynocchio follows the desktop locale and falls back to English. To preview
+Brazilian Portuguese with the locale installed, close all Pynocchio windows
+and run `LC_ALL=pt_BR.UTF-8 LANGUAGE=pt_BR uv run --locked just run`.
+
+Keep English source strings in `_()` in Python and mark GTK labels with
+`translatable="yes"`. List new source files in `po/POTFILES.in`. From the
+repository root after setup, extract the template, merge changes into the
+catalogs, review fuzzy and untranslated entries, then validate and build.
+
+```sh
+meson compile -C build pynocchio-pot
+meson compile -C build pynocchio-update-po
+msgfmt --check --statistics -o /dev/null po/pt_BR.po
+msgcmp po/pt_BR.po po/pynocchio.pot
+uv run --locked just build
+```
+
+To add a language, extract the template first. Run
+`msginit --input=po/pynocchio.pot --locale=LOCALE --output-file=po/LOCALE.po`
+with the locale code substituted for `LOCALE`. Add the code to `po/LINGUAS`,
+translate the catalog, and run `meson setup --reconfigure build`. Repeat the
+validation commands for the new language. Commit the PO file and language
+list. Meson generates the template and compiled catalogs locally.
 
 ## Opening comics
 

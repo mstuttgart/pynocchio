@@ -3,6 +3,7 @@
 import os
 import runpy
 
+os.environ.setdefault("PYNOCCHIO_LOCALEDIR", "@LOCALEDIR@")
 os.environ.setdefault("PYNOCCHIO_RESOURCE_FILE", "@RESOURCE_FILE@")
 
 runpy.run_module("@MODULE_NAME@", run_name="__main__", alter_sys=True)
