@@ -7,11 +7,13 @@ def test_navigation_preserves_original_position() -> None:
     first = Reader(2)
 
     assert first.index == 0
+    assert first.page_number == 1
     assert first.move(-1) == first
 
     last = first.move(1)
 
     assert last.index == 1
+    assert last.page_number == last.page_count
     assert last.move(1) == last
     assert last.move(-1) == first
 
