@@ -1,10 +1,11 @@
 from contextlib import closing
+from lzma import LZMAError
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 from py7zr import FILTER_COPY, FILTER_LZMA2, SevenZipFile
-from py7zr.exceptions import CrcError, PasswordRequired
+from py7zr.exceptions import ArchiveError, CrcError, PasswordRequired
 from py7zr.io import BytesIOFactory
 
 from pynocchio.comic import Comic
@@ -92,3 +93,22 @@ def test_failed_reads(tmp_path: Path) -> None:
             pytest.raises(CrcError),
         ):
             comic.read_page(0)
+
+
+@pytest.mark.parametrize("control, cause", [(b"\x00", EOFError), (b"\x03", LZMAError)])
+def test_corrupt_lzma2_page(tmp_path: Path, control: bytes, cause: type[Exception]) -> None:
+    path = tmp_path / "book.cb7"
+
+    with SevenZipFile(path, "w", filters=[{"id": FILTER_LZMA2}]) as archive:
+        archive.writestr(b"page", "1.jpg")
+
+    # After the 32-byte 7z header, force an early end or an invalid LZMA2 control byte.
+    with path.open("r+b") as stream:
+        stream.seek(32)
+        stream.write(control)
+
+    with closing(Comic(path)) as comic:
+        with pytest.raises(ArchiveError) as failure:
+            comic.read_page(0)
+
+        assert isinstance(failure.value.__cause__, cause)

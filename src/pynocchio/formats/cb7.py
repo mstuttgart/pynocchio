@@ -1,4 +1,5 @@
 from contextlib import suppress
+from lzma import LZMAError
 from pathlib import Path
 
 from py7zr import SevenZipFile
@@ -38,7 +39,10 @@ class Cb7(Archive):
         factory = BytesIOFactory(member.uncompressed)
 
         try:
-            self._archive.extract(targets=[member.filename], factory=factory)
+            try:
+                self._archive.extract(targets=[member.filename], factory=factory)
+            except (EOFError, LZMAError) as error:
+                raise ArchiveError("Cannot decompress 7z page") from error
 
             # py7zr may sanitize the output name. Never guess a different key.
             try:

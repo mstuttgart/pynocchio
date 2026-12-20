@@ -75,7 +75,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             return
 
         if path is None:
-            self.overlay.add_toast(Adw.Toast(title="Choose a local CBZ, CBT or CBR file"))
+            self.overlay.add_toast(Adw.Toast(title="Choose a local comic file"))
             return
 
         self._open(Path(path))
