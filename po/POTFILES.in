@@ -1,0 +1,5 @@
+data/io.github.mstuttgart.Pynocchio.desktop
+data/io.github.mstuttgart.Pynocchio.metainfo.xml.in
+data/ui/window.ui
+src/pynocchio/application.py
+src/pynocchio/window.py

@@ -6,7 +6,7 @@
   <name>Pynocchio</name>
   <summary>Read CBZ, CBT and CBR comics</summary>
   <developer id="io.github.mstuttgart">
-    <name>Michell Stuttgart</name>
+    <name translate="no">Michell Stuttgart</name>
   </developer>
   <description>
     <p>Open a local CBZ, CBT or CBR comic and read one page at a time. Pynocchio fits each

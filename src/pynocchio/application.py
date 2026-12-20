@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 import gi
 
+from pynocchio.i18n import _
 from pynocchio.window import GENERAL_SHORTCUTS, PynocchioMainWindow
 
 gi.require_version("Gtk", "4.0")
@@ -30,7 +31,7 @@ class PynocchioApplication(Adw.Application):
         quit_action.connect("activate", lambda *_: self.quit())
         self.add_action(quit_action)
 
-        for action, _, accelerator in GENERAL_SHORTCUTS:
+        for action, _title, accelerator in GENERAL_SHORTCUTS:
             self.set_accels_for_action(action, [accelerator])
 
     def _show_about(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
@@ -41,7 +42,7 @@ class PynocchioApplication(Adw.Application):
         dialog.set_copyright("Copyright © 2014-2025 Michell Stuttgart")
         dialog.set_developers(["Michell Stuttgart"])
         dialog.add_credit_section(
-            "Contributors",
+            _("Contributors"),
             [
                 "Benjamin Faguer",
                 "I-am-me",

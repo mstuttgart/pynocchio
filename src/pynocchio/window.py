@@ -10,6 +10,7 @@ from py7zr.exceptions import AbsolutePathError, ArchiveError, PasswordRequired
 from rarfile.errors import Error as RarError
 
 from pynocchio.comic import Comic
+from pynocchio.i18n import _
 from pynocchio.reader import Reader
 
 gi.require_version("Gtk", "4.0")
@@ -18,20 +19,20 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 GENERAL_SHORTCUTS = (
-    ("app.new-window", "New Window", "<Control>n"),
-    ("win.open", "Open Comic", "<Control>o"),
-    ("win.fullscreen", "Toggle Fullscreen", "F11"),
-    ("win.shortcuts", "Keyboard Shortcuts", "<Control>question"),
-    ("win.close", "Close Window", "<Control>w"),
-    ("app.quit", "Quit", "<Control>q"),
+    ("app.new-window", _("New Window"), "<Control>n"),
+    ("win.open", _("Open Comic"), "<Control>o"),
+    ("win.fullscreen", _("Toggle Fullscreen"), "F11"),
+    ("win.shortcuts", _("Keyboard Shortcuts"), "<Control>question"),
+    ("win.close", _("Close Window"), "<Control>w"),
+    ("app.quit", _("Quit"), "<Control>q"),
 )
 
 _NAVIGATION_SHORTCUTS = (
-    ("previous", "Previous Page", "Left <Shift>space"),
-    ("next", "Next Page", "Right space"),
-    ("first", "First Page", "Home"),
-    ("last", "Last Page", "End"),
-    ("go-to", "Go to Page", "<Control>g"),
+    ("previous", _("Previous Page"), "Left <Shift>space"),
+    ("next", _("Next Page"), "Right space"),
+    ("first", _("First Page"), "Home"),
+    ("last", _("Last Page"), "End"),
+    ("go-to", _("Go to Page"), "<Control>g"),
 )
 
 _COMIC_ERRORS = (
@@ -201,7 +202,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         self.navigation_actions: dict[str, Gio.SimpleAction] = {}
 
-        for name, _, accelerators in _NAVIGATION_SHORTCUTS:
+        for name, _title, accelerators in _NAVIGATION_SHORTCUTS:
             action = Gio.SimpleAction.new(name, None)
             action.set_enabled(False)
             action.connect("activate", self._navigate)
@@ -232,13 +233,13 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     def _show_shortcuts(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         dialog = Adw.ShortcutsDialog()
-        general = Adw.ShortcutsSection.new("General")
-        navigation = Adw.ShortcutsSection.new("Navigation")
+        general = Adw.ShortcutsSection.new(_("General"))
+        navigation = Adw.ShortcutsSection.new(_("Navigation"))
 
-        for name, title, _ in GENERAL_SHORTCUTS:
+        for name, title, _accelerator in GENERAL_SHORTCUTS:
             general.add(Adw.ShortcutsItem.new_from_action(title, name))
 
-        for _, title, accelerators in _NAVIGATION_SHORTCUTS:
+        for _name, title, accelerators in _NAVIGATION_SHORTCUTS:
             navigation.add(Adw.ShortcutsItem.new(title, accelerators))
 
         dialog.add(general)
@@ -255,7 +256,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
     def _choose(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         comics = Gtk.FileFilter()
-        comics.set_name("Comic books (*.cbz, *.cbr, *.cbt, *.cb7)")
+        comics.set_name(_("Comic books (*.cbz, *.cbr, *.cbt, *.cb7)"))
 
         for suffix in ("cbz", "cbr", "cbt", "cb7"):
             comics.add_suffix(suffix)
@@ -263,7 +264,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(comics)
 
-        dialog = Gtk.FileDialog(title="Open Comic", filters=filters)
+        dialog = Gtk.FileDialog(title=_("Open Comic"), filters=filters)
         dialog.open(self, None, self._chosen)
 
     def _chosen(self, dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
@@ -271,7 +272,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             file = dialog.open_finish(result)
         except GLib.Error as error:
             if not error.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED):
-                self.overlay.add_toast(Adw.Toast(title="Could not select a comic"))
+                self.overlay.add_toast(Adw.Toast(title=_("Could not select a comic")))
 
             return
 
@@ -281,7 +282,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         local_path = file.get_path()
 
         if local_path is None:
-            self.overlay.add_toast(Adw.Toast(title="Choose a local comic file"))
+            self.overlay.add_toast(Adw.Toast(title=_("Choose a local comic file")))
             return
 
         path = Path(local_path)
@@ -289,7 +290,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         try:
             comic = Comic(path)
         except _COMIC_ERRORS:
-            self.overlay.add_toast(Adw.Toast(title="Could not open comic or no supported pages"))
+            self.overlay.add_toast(Adw.Toast(title=_("Could not open comic or no supported pages")))
             return
 
         if not self._show_page(comic, Reader(comic.page_count)):
@@ -354,7 +355,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
         except (*_COMIC_ERRORS, GLib.Error):
-            self.overlay.add_toast(Adw.Toast(title="Could not read this page"))
+            self.overlay.add_toast(Adw.Toast(title=_("Could not read this page")))
             return False
 
         self.reader = reader

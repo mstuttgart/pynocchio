@@ -12,6 +12,8 @@ message(meson.project_version())
 
 python = import('python')
 gnome = import('gnome')
+i18n = import('i18n')
+subdir('po')
 
 py = python.find_installation('python3')
 
@@ -23,6 +25,7 @@ py.install_sources(
         'src/pynocchio/__main__.py',
         'src/pynocchio/application.py',
         'src/pynocchio/comic.py',
+        'src/pynocchio/i18n.py',
         'src/pynocchio/reader.py',
         'src/pynocchio/window.py',
     ],
@@ -47,6 +50,7 @@ resource_file = get_option('prefix') / get_option('datadir') / 'pynocchio' / 'py
 
 conf.set('PYTHON', py.full_path())
 conf.set('MODULE_NAME', meson.project_name())
+conf.set('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 conf.set('RESOURCE_FILE', resource_file)
 
 configure_file(
@@ -59,15 +63,30 @@ configure_file(
 )
 
 datadir = get_option('datadir')
-install_data('data/' + application_id + '.desktop', install_dir: datadir / 'applications')
+i18n.merge_file(
+    type: 'desktop',
+    input: 'data/' + application_id + '.desktop',
+    output: application_id + '.desktop',
+    po_dir: 'po',
+    install: true,
+    install_dir: datadir / 'applications',
+)
+
 icon_dir = 'icons/hicolor/scalable/apps'
 install_data('data' / icon_dir / (application_id + '.svg'), install_dir: datadir / icon_dir)
 install_data('LICENSE', install_dir: datadir / 'licenses' / application_id)
 
-metainfo = configure_file(
+metainfo_source = configure_file(
     input: 'data/' + application_id + '.metainfo.xml.in',
-    output: application_id + '.metainfo.xml',
+    output: application_id + '.metainfo.xml.in',
     configuration: {'VERSION': meson.project_version()},
+)
+
+metainfo = i18n.merge_file(
+    input: metainfo_source,
+    output: application_id + '.metainfo.xml',
+    po_dir: 'po',
+    install: true,
     install_dir: datadir / 'metainfo',
 )
 

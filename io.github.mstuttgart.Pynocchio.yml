@@ -92,6 +92,9 @@ modules:
         path: data
         dest: data
       - type: dir
+        path: po
+        dest: po
+      - type: dir
         path: src
         dest: src
         skip:
