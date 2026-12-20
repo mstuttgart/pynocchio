@@ -74,6 +74,8 @@ i18n.merge_file(
 
 icon_dir = 'icons/hicolor/scalable/apps'
 install_data('data' / icon_dir / (application_id + '.svg'), install_dir: datadir / icon_dir)
+symbolic_dir = 'icons/hicolor/symbolic/apps'
+install_data('data' / symbolic_dir / (application_id + '-symbolic.svg'), install_dir: datadir / symbolic_dir)
 install_data('LICENSE', install_dir: datadir / 'licenses' / application_id)
 
 metainfo_source = configure_file(
