@@ -39,6 +39,16 @@ def test_index_and_read_on_demand(tmp_path: Path) -> None:
         comic.read_page(0)
 
 
+def test_rejects_unsupported_extension(tmp_path: Path) -> None:
+    path = tmp_path / "book.zip"
+
+    with ZipFile(path, "w") as archive:
+        archive.writestr("1.png", b"page")
+
+    with pytest.raises(ValueError, match="Unsupported comic extension"):
+        Comic(path)
+
+
 def test_invalid_and_empty_archives(tmp_path: Path) -> None:
     path = tmp_path / "bad.cbz"
     path.write_bytes(b"invalid")

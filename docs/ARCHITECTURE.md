@@ -5,7 +5,7 @@ Use the existing Python 3.12+ / GTK4 / libadwaita / PyGObject stack, GtkBuilder,
 ## Initial responsibilities
 - `application.py`: application lifecycle and global actions.
 - `window.py`: window, actions, file selection, rendering and simple coordination.
-- `comic.py` (`Comic`) owns one `Archive`. It selects `Cbt` for .cbt and `Cbr` for .cbr, ignoring case, and defaults to `Cbz` for all other suffixes. It filters image names, sorts them naturally and rejects an empty page list. It exposes `page_count`, checks bounds in `read_page(index)` and delegates reads and `close()` to the archive.
+- `comic.py` (`Comic`) owns one `Archive`. It selects `Cbz` for `.cbz`, `Cbr` for `.cbr` and `Cbt` for `.cbt`, ignoring case. It raises `ValueError` for any other suffix. It filters image names, sorts them naturally and rejects an empty page list. It exposes `page_count`, checks bounds in `read_page(index)` and delegates reads and `close()` to the archive.
 - `formats/archive.py` defines the internal `Archive` abstract base class with `entries()`, `read(entry)` and `close()`. Each immutable `ArchiveEntry` holds a name and an index into the archive's native members. Filtering and sorting change page positions while preserving these indices.
 - `formats/cbz.py`, `formats/cbt.py` and `formats/cbr.py` implement `Archive` using `zipfile`, `tarfile` (uncompressed) and `rarfile`. Each opens and validates its archive, enumerates files and reads individual members on demand. Passing native objects to the library keeps duplicate ZIP and TAR names distinct. Each component closes its resources if initialization fails.
 - `reader.py` (`Reader`): current page and navigation bounds, independent of GTK and archive implementation.
