@@ -56,9 +56,44 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkLabel" id="page_indicator">
+                      <object class="GtkMenuButton" id="page_selector">
+                        <property name="tooltip-text">Go to Page</property>
+                        <property name="child">
+                          <object class="GtkLabel" id="page_indicator">
+                            <style>
+                              <class name="caption"/>
+                            </style>
+                          </object>
+                        </property>
+                        <property name="popover">
+                          <object class="GtkPopover" id="page_popover">
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="spacing">6</property>
+                                <child>
+                                  <object class="GtkEntry" id="page_input">
+                                    <property name="input-purpose">digits</property>
+                                    <property name="width-chars">6</property>
+                                    <accessibility>
+                                      <property name="label">Page Number</property>
+                                    </accessibility>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkButton" id="go_button">
+                                    <property name="label">Go</property>
+                                    <property name="sensitive">false</property>
+                                    <style>
+                                      <class name="suggested-action"/>
+                                    </style>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </property>
                         <style>
-                          <class name="caption"/>
+                          <class name="flat"/>
                         </style>
                       </object>
                     </child>

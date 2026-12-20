@@ -42,12 +42,19 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.open_button.connect("clicked", self._choose)
         self.previous_button.connect("clicked", self._navigate, -1)
         self.next_button.connect("clicked", self._navigate, 1)
+        self.page_popover.connect("map", self._prepare_page_input)
+        self.page_input.connect("changed", self._validate_page_input)
+        self.page_input.connect("activate", self._confirm_page)
+        self.go_button.connect("clicked", self._confirm_page)
         self.connect("close-request", self._close)
 
     header_open_button = Gtk.Template.Child()
     open_button = Gtk.Template.Child()
     comic_title = Gtk.Template.Child()
     navigation = Gtk.Template.Child()
+    page_popover = Gtk.Template.Child()
+    page_input = Gtk.Template.Child()
+    go_button = Gtk.Template.Child()
     page_indicator = Gtk.Template.Child()
     previous_button = Gtk.Template.Child()
     next_button = Gtk.Template.Child()
@@ -102,12 +109,35 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.navigation.set_visible(True)
 
     def _navigate(self, button: Gtk.Button, offset: int) -> None:
-        if self.comic is None or self.reader is None:
+        if self.reader is not None:
+            self._navigate_to(self.reader.move(offset))
+
+    def _prepare_page_input(self, popover: Gtk.Popover) -> None:
+        if self.reader is None:
             return
 
-        target = self.reader.move(offset)
+        self.page_input.set_text(str(self.reader.page_number))
+        self.page_input.grab_focus()
+        self.page_input.select_region(0, -1)
 
-        if target != self.reader:
+    def _validate_page_input(self, entry: Gtk.Entry) -> None:
+        valid = self.reader is not None and self.reader.select_page(entry.get_text()) is not None
+        self.go_button.set_sensitive(valid)
+
+    def _confirm_page(self, widget: Gtk.Widget) -> None:
+        if self.reader is None:
+            return
+
+        target = self.reader.select_page(self.page_input.get_text())
+
+        if target is None:
+            return
+
+        self.page_popover.popdown()
+        self._navigate_to(target)
+
+    def _navigate_to(self, target: Reader) -> None:
+        if self.comic is not None and target != self.reader:
             self._show_page(self.comic, target)
 
     def _show_page(self, comic: Comic, reader: Reader) -> bool:

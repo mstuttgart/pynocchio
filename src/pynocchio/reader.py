@@ -23,3 +23,13 @@ class Reader:
             return Reader(self.page_count, target)
 
         return self
+
+    def select_page(self, text: str) -> "Reader | None":
+        """Return the requested one-based position, or None for invalid input."""
+        if not text.isdecimal():
+            return None
+
+        try:
+            return Reader(self.page_count, int(text) - 1)
+        except ValueError:
+            return None
