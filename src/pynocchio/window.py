@@ -45,6 +45,20 @@ _COMIC_ERRORS = (
 )
 
 
+class PagePicture(Gtk.Picture):
+    """Let the viewport measure the scrolling axis from the fitted axis."""
+
+    __gtype_name__ = "PynocchioPagePicture"
+
+    fit_height = False
+
+    def do_get_request_mode(self) -> Gtk.SizeRequestMode:
+        if self.fit_height:
+            return Gtk.SizeRequestMode.WIDTH_FOR_HEIGHT
+
+        return Gtk.SizeRequestMode.HEIGHT_FOR_WIDTH
+
+
 @Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
 class PynocchioMainWindow(Adw.ApplicationWindow):
     __gtype_name__ = "PynocchioMainWindow"
@@ -72,6 +86,12 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
             action.connect("activate", callback)
             self.add_action(action)
 
+        fit = Gio.SimpleAction.new_stateful(
+            "fit", GLib.VariantType.new("s"), GLib.Variant("s", "window")
+        )
+        fit.connect("change-state", self._change_fit)
+        self.add_action(fit)
+
         self._setup_fullscreen()
         self._setup_navigation()
 
@@ -92,9 +112,24 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     go_button = Gtk.Template.Child()
     page_indicator = Gtk.Template.Child()
     page_selector = Gtk.Template.Child()
+    scroller = Gtk.Template.Child()
+    viewport = Gtk.Template.Child()
     picture = Gtk.Template.Child()
     stack = Gtk.Template.Child()
     overlay = Gtk.Template.Child()
+
+    def _change_fit(self, action: Gio.SimpleAction, value: GLib.Variant) -> None:
+        mode = value.get_string()
+        if mode not in ("window", "width", "height"):
+            return
+
+        self.picture.fit_height = mode == "height"
+        self.picture.queue_resize()
+
+        policy = Gtk.ScrollablePolicy
+        self.viewport.set_hscroll_policy(policy.NATURAL if mode == "height" else policy.MINIMUM)
+        self.viewport.set_vscroll_policy(policy.NATURAL if mode == "width" else policy.MINIMUM)
+        action.set_state(value)
 
     def _setup_fullscreen(self) -> None:
         self.add_action(Gio.PropertyAction.new("fullscreen", self, "fullscreened"))
@@ -320,7 +355,9 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
 
         self.reader = reader
         self.picture.set_paintable(texture)
-        self.stack.set_visible_child(self.picture)
+        self.stack.set_visible_child(self.scroller)
+        self.scroller.get_hadjustment().set_value(0)
+        self.scroller.get_vadjustment().set_value(0)
 
         self.page_indicator.set_text(f"{reader.page_number} / {reader.page_count}")
         for name in ("previous", "first"):
