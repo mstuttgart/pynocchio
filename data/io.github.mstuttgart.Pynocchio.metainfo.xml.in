@@ -4,14 +4,37 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <name>Pynocchio</name>
-  <summary>Read CBZ, CBT and CBR comics</summary>
+  <summary>A simple comic book reader</summary>
   <developer id="io.github.mstuttgart">
     <name translate="no">Michell Stuttgart</name>
   </developer>
   <description>
-    <p>Open a local CBZ, CBT or CBR comic and read one page at a time. Pynocchio fits each
-    page to the window and keeps its original proportions.</p>
+    <p>Pynocchio is a lightweight comic book reader for Linux, designed to provide a simple and distraction-free reading experience.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Support for CBZ, CBR, CBT and CB7 files.</li>
+      <li>Minimalist interface built with GTK4 and libadwaita.</li>
+      <li>Fullscreen reading.</li>
+      <li>Multiple page fitting modes.</li>
+      <li>Keyboard navigation and direct page selection.</li>
+      <li>Independent reading windows.</li>
+      <li>Offline reading.</li>
+    </ul>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A full comic page fitted to the window</caption>
+      <image type="source">https://raw.githubusercontent.com/mstuttgart/pynocchio/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-01.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Page navigation with the title hidden</caption>
+      <image type="source">https://raw.githubusercontent.com/mstuttgart/pynocchio/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-02.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A comic page fitted to the window width</caption>
+      <image type="source">https://raw.githubusercontent.com/mstuttgart/pynocchio/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-03.png</image>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.mstuttgart.Pynocchio.desktop</launchable>
   <url type="homepage">https://github.com/mstuttgart/pynocchio</url>
   <url type="bugtracker">https://github.com/mstuttgart/pynocchio/issues</url>

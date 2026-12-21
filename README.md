@@ -9,7 +9,7 @@
   <br>
 </h1>
 
-<h4 align="center">A minimalist comic reader</h4>
+<h4 align="center">A simple comic book reader</h4>
 
 <p align="center">
   <a href="https://github.com/mstuttgart/pynocchio/actions?query=workflow%3A%22Github+CI%22">
@@ -34,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="./.github/screenshot.png" alt="Pynocchio Comic Reader - Main Screen">
+  <img src="./.github/screenshot-01.png" alt="Pynocchio Comic Reader - Main Screen">
 </p>
 
 <p align="center">
-  <em>This screenshot contains a page of the webcomic <a href="https://www.peppercarrot.com/">Pepper&Carrot</a> by David Revoy, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</em>
+  <em>The application screenshots contain pages of the webcomic <a href="https://www.peppercarrot.com/">Pepper&Carrot</a> by David Revoy, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</em>
 </p>
 
 > [!IMPORTANT]

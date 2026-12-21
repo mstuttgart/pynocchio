@@ -24,6 +24,7 @@ def test_desktop_and_about_metadata_agree() -> None:
     entry = desktop["Desktop Entry"]
 
     assert entry["Name"] == metadata.findtext("name") == "Pynocchio"
+    assert entry["Comment"] == metadata.findtext("summary")
     assert entry["Exec"] == f"{project['name']} %F"
     assert set(entry["MimeType"].rstrip(";").split(";")) == {
         "application/vnd.comicbook+zip",

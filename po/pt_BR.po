@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pynocchio\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:28-0300\n"
-"PO-Revision-Date: 2026-12-20 20:26-0300\n"
+"POT-Creation-Date: 2026-12-20 21:53-0300\n"
+"PO-Revision-Date: 2026-12-20 21:53-0300\n"
 "Last-Translator: Pynocchio project\n"
 "Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
@@ -20,25 +20,65 @@ msgid "Pynocchio"
 msgstr "Pynocchio"
 
 #: data/io.github.mstuttgart.Pynocchio.desktop:4
-msgid "Read CBZ, CBT, CBR and CB7 comics"
-msgstr "Leia quadrinhos em CBZ, CBT, CBR e CB7"
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:7
+msgid "A simple comic book reader"
+msgstr "Um leitor de quadrinhos simples"
 
 #: data/io.github.mstuttgart.Pynocchio.desktop:10
 msgid "Comic;CBZ;CBT;CBR;CB7;Reader;"
 msgstr "Quadrinho;CBZ;CBT;CBR;CB7;Leitor;"
 
-#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:7
-msgid "Read CBZ, CBT and CBR comics"
-msgstr "Leia quadrinhos em CBZ, CBT e CBR"
-
 #: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:12
 msgid ""
-"Open a local CBZ, CBT or CBR comic and read one page at a time. Pynocchio "
-"fits each page to the window and keeps its original proportions."
+"Pynocchio is a lightweight comic book reader for Linux, designed to provide "
+"a simple and distraction-free reading experience."
 msgstr ""
-"Abra um quadrinho em CBZ, CBT ou CBR salvo no computador e leia uma página "
-"por vez. O Pynocchio ajusta cada página à janela e mantém as proporções "
-"originais."
+"O Pynocchio é um leitor de quadrinhos leve para Linux, desenvolvido para "
+"oferecer uma experiência de leitura simples e sem distrações."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:13
+msgid "Features:"
+msgstr "Recursos:"
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:15
+msgid "Support for CBZ, CBR, CBT and CB7 files."
+msgstr "Suporte a arquivos CBZ, CBR, CBT e CB7."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:16
+msgid "Minimalist interface built with GTK4 and libadwaita."
+msgstr "Interface minimalista desenvolvida com GTK4 e libadwaita."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:17
+msgid "Fullscreen reading."
+msgstr "Leitura em tela cheia."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:18
+msgid "Multiple page fitting modes."
+msgstr "Vários modos de ajuste de página."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:19
+msgid "Keyboard navigation and direct page selection."
+msgstr "Navegação pelo teclado e seleção direta de páginas."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:20
+msgid "Independent reading windows."
+msgstr "Janelas de leitura independentes."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:21
+msgid "Offline reading."
+msgstr "Leitura offline."
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:26
+msgid "A full comic page fitted to the window"
+msgstr "Página inteira de quadrinhos ajustada à janela"
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:30
+msgid "Page navigation with the title hidden"
+msgstr "Navegação entre páginas com o título oculto"
+
+#: data/io.github.mstuttgart.Pynocchio.metainfo.xml.in:34
+msgid "A comic page fitted to the window width"
+msgstr "Página de quadrinhos ajustada à largura da janela"
 
 #: data/ui/window.ui:9 src/pynocchio/window.py:22
 msgid "New Window"
