@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/mstuttgart/pynocchio/actions?query=workflow%3A%22Github+CI%22">
-    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/pynocchio/test.yml?color=a6bf2e&branch=develop">
+    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/pynocchio/ci.yml?color=a6bf2e&branch=develop">
   </a>
   <a style="text-decoration:none">
     <img src="https://img.shields.io/badge/GTK-4-blue?color=a6bf2e" alt="GTK 4"/>
