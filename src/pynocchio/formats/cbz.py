@@ -1,3 +1,4 @@
+import zlib
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
@@ -21,7 +22,15 @@ class Cbz(Archive):
         return [ArchiveEntry(index, member.filename) for index, member in enumerate(self._members)]
 
     def read(self, entry: ArchiveEntry) -> bytes:
-        return self._archive.read(self._members[entry.index])
+        member = self._members[entry.index]
+
+        if member.flag_bits & 1:
+            raise BadZipFile("Encrypted ZIP members are unsupported")
+
+        try:
+            return self._archive.read(member)
+        except (zlib.error, NotImplementedError) as error:
+            raise BadZipFile("Cannot decompress ZIP member") from error
 
     def close(self) -> None:
         self._archive.close()

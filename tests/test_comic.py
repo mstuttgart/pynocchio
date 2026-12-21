@@ -1,7 +1,8 @@
+import zlib
 from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
-from zipfile import BadZipFile, ZipFile
+from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 import pytest
 
@@ -93,3 +94,57 @@ def test_duplicate_zip_names_after_filtering_and_sorting(tmp_path: Path) -> None
         assert comic.read_page(1) == b"second"
         assert comic.read_page(0) == b"first"
         assert comic.read_page(2) == b"last"
+
+
+def test_corrupt_deflate_stream(tmp_path: Path) -> None:
+    path = tmp_path / "corrupt.cbz"
+
+    with ZipFile(path, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("1.png", b"page")
+
+    data = bytearray(path.read_bytes())
+    # Set the first DEFLATE block type to the reserved value 3.
+    data[30 + len("1.png")] |= 0b110
+    path.write_bytes(data)
+
+    with closing(Comic(path)) as comic, pytest.raises(BadZipFile) as failure:
+        comic.read_page(0)
+
+    assert isinstance(failure.value.__cause__, zlib.error)
+
+
+def test_unsupported_zip_compression(tmp_path: Path) -> None:
+    path = tmp_path / "unsupported.cbz"
+
+    with ZipFile(path, "w") as archive:
+        archive.writestr("1.png", b"page")
+
+    data = bytearray(path.read_bytes())
+    # Compression method in the local header and central directory.
+    data[8] = data[data.index(b"PK\x01\x02") + 10] = 255
+    path.write_bytes(data)
+
+    with closing(Comic(path)) as comic, pytest.raises(BadZipFile) as failure:
+        comic.read_page(0)
+
+    assert isinstance(failure.value.__cause__, NotImplementedError)
+
+
+def test_encrypted_zip_member(tmp_path: Path) -> None:
+    path = tmp_path / "encrypted.cbz"
+
+    with ZipFile(path, "w") as archive:
+        archive.writestr("2.png", b"private")
+        archive.writestr("1.png", b"public")
+
+    data = bytearray(path.read_bytes())
+    # Encryption flag of the first physical member in both headers.
+    data[6] |= 1
+    data[data.index(b"PK\x01\x02") + 8] |= 1
+    path.write_bytes(data)
+
+    with closing(Comic(path)) as comic:
+        assert comic.read_page(0) == b"public"
+
+        with pytest.raises(BadZipFile, match="Encrypted"):
+            comic.read_page(1)

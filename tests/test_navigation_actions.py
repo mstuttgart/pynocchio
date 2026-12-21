@@ -3,6 +3,7 @@
 from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import gi
@@ -214,3 +215,50 @@ def test_external_open_and_window_actions(
     assert window.picture.get_paintable() is None
     other.activate_action("win.last", None)
     assert other.reader == Reader(3, 2)
+
+
+def test_encrypted_member_recovery(window: "PynocchioMainWindow", book: Path) -> None:
+    from gi.repository import Gio
+
+    with ZipFile(book) as source:
+        png = source.read("1.png")
+
+    def flagged_book(name: str) -> Gio.File:
+        path = book.with_name(f"{name}.cbz")
+
+        with ZipFile(path, "w") as archive:
+            archive.writestr(name, png)
+            archive.writestr("1.png", png)
+            archive.writestr("3.png", png)
+
+        data = bytearray(path.read_bytes())
+        # Mark the first physical member encrypted in both headers.
+        data[6] |= 1
+        data[data.index(b"PK\x01\x02") + 8] |= 1
+        path.write_bytes(data)
+
+        return Gio.File.new_for_path(str(path))
+
+    window.open_file(flagged_book("2.png"))
+    comic = window.comic
+    assert comic is not None
+
+    window.navigation_actions["last"].activate(None)
+    assert window.reader == Reader(3, 2)
+    picture = window.picture.get_paintable()
+
+    candidate = flagged_book("0.png")
+    with patch.object(ZipFile, "close", autospec=True, side_effect=ZipFile.close) as close:
+        window.open_file(candidate)
+        close.assert_called_once()
+
+    assert window.comic is comic
+    assert window.reader == Reader(3, 2)
+    assert window.picture.get_paintable() == picture
+
+    window.navigation_actions["previous"].activate(None)
+    assert window.reader == Reader(3, 2)
+    assert window.picture.get_paintable() == picture
+
+    window.navigation_actions["first"].activate(None)
+    assert window.reader == Reader(3)
