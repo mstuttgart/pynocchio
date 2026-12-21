@@ -55,15 +55,20 @@ def window(app: "PynocchioApplication") -> Iterator["PynocchioMainWindow"]:
             remaining.close()
 
 
-@pytest.fixture
-def book(tmp_path: Path) -> Path:
+def _png(width: int, height: int) -> bytes:
     from gi.repository import GdkPixbuf
 
-    pixel = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, 1, 1)
+    pixel = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, width, height)
     assert pixel is not None
     pixel.fill(0)
     _, png = pixel.save_to_bufferv("png", [], [])
 
+    return png
+
+
+@pytest.fixture
+def book(tmp_path: Path) -> Path:
+    png = _png(2, 3)
     comic = tmp_path / "book.cbz"
     with ZipFile(comic, "w") as archive:
         archive.writestr("1.png", png)
@@ -88,24 +93,8 @@ def test_navigation_actions_preserve_state_on_load_failure(
 
     picture = window.picture.get_paintable()
     viewport = window.viewport
-    fit = window.lookup_action("fit")
-    assert fit is not None
-    assert fit.get_state() == GLib.Variant("s", "window")
-
+    window.activate_action("win.fit", GLib.Variant("s", "width"))
     viewport.allocate(600, 400, -1, None)
-    assert window.picture.get_height() == 400
-
-    fit.activate(GLib.Variant("s", "height"))
-    viewport.allocate(300, 400, -1, None)
-    assert window.picture.get_width() == 400
-
-    fit.activate(GLib.Variant("s", "width"))
-    viewport.allocate(600, 400, -1, None)
-    assert window.picture.get_height() == 600
-
-    viewport.allocate(800, 400, -1, None)
-    assert window.picture.get_height() == 800
-    assert window.picture.get_paintable() == picture
 
     scroll = viewport.get_vadjustment()
     scroll.set_value(100)
@@ -117,11 +106,119 @@ def test_navigation_actions_preserve_state_on_load_failure(
 
     actions["last"].activate(None)
     assert scroll.get_value() == 0
-    assert fit.get_state() == GLib.Variant("s", "width")
+    assert window.get_action_state("fit") == GLib.Variant("s", "width")
     assert window.reader == Reader(3, 2)
     assert not actions["next"].get_enabled()
 
     actions["first"].activate(None)
+    assert window.reader == Reader(3)
+
+
+def test_rectangular_page_fitting(window: "PynocchioMainWindow", book: Path) -> None:
+    from gi.repository import Gio, GLib, Gtk
+
+    window.open_file(Gio.File.new_for_path(str(book)))
+    picture = window.picture
+    texture = picture.get_paintable()
+    assert texture is not None
+
+    viewport = window.viewport
+    assert window.get_action_state("fit") == GLib.Variant("s", "window")
+    viewport.allocate(600, 400, -1, None)
+    assert picture.get_content_fit() == Gtk.ContentFit.CONTAIN
+    assert (picture.get_width(), picture.get_height()) == (600, 400)
+
+    window.activate_action("win.fit", GLib.Variant("s", "height"))
+    viewport.allocate(150, 300, -1, None)
+    assert (picture.get_width(), picture.get_height()) == (200, 300)
+
+    window.activate_action("win.fit", GLib.Variant("s", "width"))
+    viewport.allocate(400, 300, -1, None)
+    assert (picture.get_width(), picture.get_height()) == (400, 600)
+
+    viewport.allocate(600, 300, -1, None)
+    assert (picture.get_width(), picture.get_height()) == (600, 900)
+    assert picture.get_paintable() == texture
+
+
+def test_same_window_replacement(window: "PynocchioMainWindow", tmp_path: Path) -> None:
+    from gi.repository import Gio
+
+    original = tmp_path / "original.cbz"
+    replacement = tmp_path / "replacement.cbz"
+    png = _png(2, 3)
+
+    with ZipFile(original, "w") as archive:
+        archive.writestr("1.png", png)
+        archive.writestr("2.png", png)
+
+    with ZipFile(replacement, "w") as archive:
+        archive.writestr("1.png", _png(3, 2))
+        archive.writestr("2.png", _png(4, 2))
+
+    window.open_file(Gio.File.new_for_path(str(original)))
+    first = window.comic
+    assert first is not None
+    window.activate_action("win.last", None)
+    assert window.reader == Reader(2, 1)
+    assert window.comic_title.get_text() == original.stem
+    picture = window.picture.get_paintable()
+
+    window.open_file(Gio.File.new_for_path(str(replacement)))
+    second = window.comic
+    assert second is not None and second is not first
+    assert window.comic_title.get_text() == replacement.stem
+    assert window.reader == Reader(2)
+    page = window.picture.get_paintable()
+    assert page != picture
+    assert page.get_intrinsic_width() == 3
+
+    with pytest.raises(ValueError):
+        first.read_page(0)
+
+    window.activate_action("win.next", None)
+    assert window.reader == Reader(2, 1)
+    assert window.picture.get_paintable().get_intrinsic_width() == 4
+
+    assert window.activate_action("win.close", None)
+
+    with pytest.raises(ValueError):
+        second.read_page(0)
+
+
+def test_page_selector_and_home_shortcut(window: "PynocchioMainWindow", book: Path) -> None:
+    from gi.repository import Gio, Gtk
+
+    window.open_file(Gio.File.new_for_path(str(book)))
+    home = next(
+        shortcut.get_action()
+        for controller in window.observe_controllers()
+        if isinstance(controller, Gtk.ShortcutController)
+        for shortcut in controller
+        if shortcut.get_trigger().to_string() == "Home"
+    )
+
+    assert window.activate_action("win.go-to", None)
+    assert window.page_popover.get_visible()
+    window.page_input.set_text("4")
+    assert not window.go_button.get_sensitive()
+    window.page_input.emit("activate")
+    assert window.reader == Reader(3)
+
+    window.page_input.set_text("3")
+    assert window.go_button.get_sensitive()
+    window.page_input.emit("activate")
+    assert window.reader == Reader(3, 2)
+    assert window.page_indicator.get_text() == "3 / 3"
+    assert not window.page_popover.get_visible()
+
+    assert window.activate_action("win.go-to", None)
+    assert window.page_popover.get_visible()
+    assert not home.activate(Gtk.ShortcutActionFlags.EXCLUSIVE, window, None)
+    assert window.reader == Reader(3, 2)
+
+    window.page_popover.popdown()
+    assert home.activate(Gtk.ShortcutActionFlags.EXCLUSIVE, window, None)
     assert window.reader == Reader(3)
 
 
