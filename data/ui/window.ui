@@ -188,6 +188,9 @@
                 </child>
                 <child>
                   <object class="GtkScrolledWindow" id="scroller">
+                    <style>
+                      <class name="reader-background"/>
+                    </style>
                     <property name="child">
                       <object class="GtkViewport" id="viewport">
                         <property name="child">
