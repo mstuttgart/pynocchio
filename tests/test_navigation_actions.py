@@ -1,5 +1,7 @@
 """Exercise window actions when the compiled resources and a display are available."""
 
+import gc
+import weakref
 from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -262,3 +264,37 @@ def test_encrypted_member_recovery(window: "PynocchioMainWindow", book: Path) ->
 
     window.navigation_actions["first"].activate(None)
     assert window.reader == Reader(3)
+
+
+def test_closed_window_is_released(
+    app: "PynocchioApplication", window: "PynocchioMainWindow", book: Path
+) -> None:
+    from gi.repository import Gio, GLib
+
+    from pynocchio.window import PynocchioMainWindow
+
+    app.activate_action("new-window", None)
+    other = next(item for item in app.get_windows() if item != window)
+    assert isinstance(other, PynocchioMainWindow)
+    assert other.get_mapped()
+
+    other.open_file(Gio.File.new_for_path(str(book)))
+    assert other.comic is not None
+
+    wrapper = weakref.ref(other)
+    native = other.weak_ref()
+    picture = other.picture.weak_ref()
+
+    assert other.activate_action("win.close", None)
+    del other
+
+    context = GLib.MainContext.default()
+    while context.iteration(False):
+        pass
+
+    gc.collect()
+    assert wrapper() is None
+    assert native() is None
+    assert picture() is None
+    assert app.get_windows() == [window]
+    assert window.get_mapped()

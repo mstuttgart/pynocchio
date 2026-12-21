@@ -1,8 +1,9 @@
 """Main application window"""
 
-from functools import partial
+from collections.abc import Callable
 from pathlib import Path
 from tarfile import TarError
+from weakref import WeakMethod
 from zipfile import BadZipFile
 
 import gi
@@ -61,6 +62,20 @@ class PagePicture(Gtk.Picture):
         return Gtk.SizeRequestMode.HEIGHT_FOR_WIDTH
 
 
+def _weak_callback[T](method: Callable[..., T], *bound: object, expired: T) -> Callable[..., T]:
+    """Keep window-owned actions and widgets from retaining their window."""
+    reference = WeakMethod(method)
+
+    def invoke(*args: object) -> T:
+        callback = reference()
+        if callback is None:
+            return expired
+
+        return callback(*bound, *args)
+
+    return invoke
+
+
 @Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
 class PynocchioMainWindow(Adw.ApplicationWindow):
     __gtype_name__ = "PynocchioMainWindow"
@@ -76,31 +91,31 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self.context_menu.set_parent(self.stack)
 
         click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
-        click.connect("pressed", self._show_context_menu)
+        click.connect("pressed", _weak_callback(self._show_context_menu, expired=None))
         self.stack.add_controller(click)
 
         for name, callback in (
             ("open", self._choose),
             ("shortcuts", self._show_shortcuts),
-            ("close", lambda *_: self.close()),
+            ("close", self._close),
         ):
             action = Gio.SimpleAction.new(name, None)
-            action.connect("activate", callback)
+            action.connect("activate", _weak_callback(callback, expired=None))
             self.add_action(action)
 
         fit = Gio.SimpleAction.new_stateful(
             "fit", GLib.VariantType.new("s"), GLib.Variant("s", "window")
         )
-        fit.connect("change-state", self._change_fit)
+        fit.connect("change-state", _weak_callback(self._change_fit, expired=None))
         self.add_action(fit)
 
         self._setup_fullscreen()
         self._setup_navigation()
 
-        self.page_popover.connect("map", self._prepare_page_input)
-        self.page_input.connect("changed", self._validate_page_input)
-        self.page_input.connect("activate", self._confirm_page)
-        self.go_button.connect("clicked", self._confirm_page)
+        self.page_popover.connect("map", _weak_callback(self._prepare_page_input, expired=None))
+        self.page_input.connect("changed", _weak_callback(self._validate_page_input, expired=None))
+        self.page_input.connect("activate", _weak_callback(self._confirm_page, expired=None))
+        self.go_button.connect("clicked", _weak_callback(self._confirm_page, expired=None))
 
     toolbar_view = Gtk.Template.Child()
     header_bar = Gtk.Template.Child()
@@ -118,6 +133,9 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
     picture = Gtk.Template.Child()
     stack = Gtk.Template.Child()
     overlay = Gtk.Template.Child()
+
+    def _close(self, *_: object) -> None:
+        self.close()
 
     def _change_fit(self, action: Gio.SimpleAction, value: GLib.Variant) -> None:
         mode = value.get_string()
@@ -138,19 +156,23 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         self._pointer_in_header = False
 
         motion = Gtk.EventControllerMotion()
-        motion.connect("enter", self._pointer_moved)
-        motion.connect("motion", self._pointer_moved)
-        motion.connect("leave", self._pointer_left)
+        motion.connect("enter", _weak_callback(self._pointer_moved, expired=None))
+        motion.connect("motion", _weak_callback(self._pointer_moved, expired=None))
+        motion.connect("leave", _weak_callback(self._pointer_left, expired=None))
         self.toolbar_view.add_controller(motion)
 
-        self.menu_button.connect("notify::active", self._update_header)
-        self.page_selector.connect("notify::active", self._update_header)
+        self.menu_button.connect(
+            "notify::active", _weak_callback(self._update_header, expired=None)
+        )
+        self.page_selector.connect(
+            "notify::active", _weak_callback(self._update_header, expired=None)
+        )
 
         controller = Gtk.ShortcutController()
         controller.add_shortcut(
             Gtk.Shortcut.new(
                 Gtk.KeyvalTrigger.new(Gdk.KEY_Escape, Gdk.ModifierType(0)),
-                Gtk.CallbackAction.new(self._exit_fullscreen),
+                Gtk.CallbackAction.new(_weak_callback(self._exit_fullscreen, expired=False)),
             )
         )
         self.add_controller(controller)
@@ -205,11 +227,13 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         for name, _title, accelerators in _NAVIGATION_SHORTCUTS:
             action = Gio.SimpleAction.new(name, None)
             action.set_enabled(False)
-            action.connect("activate", self._navigate)
+            action.connect("activate", _weak_callback(self._navigate, expired=None))
             self.add_action(action)
             self.navigation_actions[name] = action
 
-            callback = Gtk.CallbackAction.new(partial(self._read_shortcut, action))
+            callback = Gtk.CallbackAction.new(
+                _weak_callback(self._read_shortcut, action, expired=False)
+            )
 
             for accelerator in accelerators.split():
                 trigger = Gtk.ShortcutTrigger.parse_string(accelerator)
@@ -376,6 +400,7 @@ class PynocchioMainWindow(Adw.ApplicationWindow):
         return True
 
     def release_resources(self) -> None:
+        self.remove_action("fullscreen")
         self.context_menu.unparent()
 
         if self.comic is not None:
