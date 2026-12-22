@@ -13,6 +13,8 @@ try:
 except locale.Error:
     messages = locale.setlocale(locale.LC_MESSAGES, "C")
 
+# GTK uses the native domain binding. Python loads its own translator
+# from the same directory and falls back to the source strings.
 locale.bindtextdomain(DOMAIN, localedir)
 
 # GNU gettext ignores LANGUAGE in the C locale, including C.UTF-8.

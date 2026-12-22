@@ -393,6 +393,8 @@ def test_closed_window_is_released(
     other.open_file(Gio.File.new_for_path(str(book)))
     assert other.comic is not None
 
+    # Keep a sibling mapped to test release while the application stays alive.
+    # The Python wrapper can disappear while GTK still retains native objects.
     wrapper = weakref.ref(other)
     native = other.weak_ref()
     picture = other.picture.weak_ref()
@@ -400,6 +402,7 @@ def test_closed_window_is_released(
     assert other.activate_action("win.close", None)
     del other
 
+    # Let GTK process pending work before checking for retained references.
     context = GLib.MainContext.default()
     while context.iteration(False):
         pass

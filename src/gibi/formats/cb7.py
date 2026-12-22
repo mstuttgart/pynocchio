@@ -10,7 +10,14 @@ from .archive import Archive, ArchiveEntry
 
 
 class Cb7(Archive):
+    """Read non-solid 7-Zip archives with individually selectable files."""
+
     def __init__(self, path: Path) -> None:
+        """Reject encrypted or solid archives and duplicate file names with ValueError.
+
+        Indices refer to the full listing, but py7zr selects extraction
+        targets by name, so regular file names must be unique.
+        """
         self._archive = SevenZipFile(path, "r")
 
         try:
@@ -35,6 +42,12 @@ class Cb7(Archive):
         ]
 
     def read(self, entry: ArchiveEntry) -> bytes:
+        """Extract one member into a fresh in-memory writer.
+
+        Translate EOFError and LZMAError during extraction to ArchiveError.
+        Raise ValueError if the requested name is missing from the output.
+        The declared size does not strictly limit memory use.
+        """
         member = self._members[entry.index]
         factory = BytesIOFactory(member.uncompressed)
 
@@ -52,6 +65,8 @@ class Cb7(Archive):
 
             data = stream.read()
         except BaseException:
+            # Reset for the next extraction without masking the read error
+            # with an expected reset failure. After success, let reset errors propagate.
             with suppress(OSError, ArchiveError):
                 self._archive.reset()
             raise
