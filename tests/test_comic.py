@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 import pytest
 
-from pynocchio.comic import Comic
+from gibi.comic import Comic
 
 
 def test_index_and_read_on_demand(tmp_path: Path) -> None:

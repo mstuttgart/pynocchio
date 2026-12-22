@@ -1,1 +1,1 @@
-i18n.gettext('pynocchio', preset: 'glib')
+i18n.gettext('gibi', preset: 'glib')

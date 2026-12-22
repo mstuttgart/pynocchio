@@ -8,7 +8,7 @@ from py7zr import FILTER_COPY, FILTER_LZMA2, SevenZipFile
 from py7zr.exceptions import ArchiveError, CrcError, PasswordRequired
 from py7zr.io import BytesIOFactory
 
-from pynocchio.comic import Comic
+from gibi.comic import Comic
 
 
 @pytest.mark.parametrize("method", [FILTER_COPY, FILTER_LZMA2])

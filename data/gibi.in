@@ -1,0 +1,9 @@
+#!@PYTHON@
+
+import os
+import runpy
+
+os.environ.setdefault("GIBI_LOCALEDIR", "@LOCALEDIR@")
+os.environ.setdefault("GIBI_RESOURCE_FILE", "@RESOURCE_FILE@")
+
+runpy.run_module("@MODULE_NAME@", run_name="__main__", alter_sys=True)

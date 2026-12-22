@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="pynocchio">
+<interface domain="gibi">
   <requires lib="gtk" version="4.0" />
   <requires lib="Adw" version="1.0" />
 
@@ -39,16 +39,16 @@
         <attribute name="action">win.shortcuts</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">About Pynocchio</attribute>
+        <attribute name="label" translatable="yes">About Gibi</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>
   </menu>
 
-  <template class="PynocchioMainWindow"
+  <template class="GibiMainWindow"
     parent="AdwApplicationWindow">
 
-    <property name="title">Pynocchio</property>
+    <property name="title">Gibi</property>
     <property name="default-width">800</property>
     <property name="default-height">600</property>
 
@@ -64,7 +64,7 @@
                 <property name="valign">center</property>
                 <child>
                   <object class="GtkLabel" id="comic_title">
-                    <property name="label">Pynocchio</property>
+                    <property name="label">Gibi</property>
                     <property name="ellipsize">end</property>
                     <style>
                       <class name="title"/>
@@ -194,7 +194,7 @@
                     <property name="child">
                       <object class="GtkViewport" id="viewport">
                         <property name="child">
-                          <object class="PynocchioPagePicture" id="picture">
+                          <object class="GibiPagePicture" id="picture">
                             <property name="content-fit">contain</property>
                             <property name="can-shrink">true</property>
                           </object>

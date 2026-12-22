@@ -13,7 +13,7 @@ build:
 
 # Run the application.
 run: build
-    PYTHONPATH=src PYNOCCHIO_RESOURCE_FILE=build/pynocchio.gresource uv run --locked python -m pynocchio
+    PYTHONPATH=src GIBI_RESOURCE_FILE=build/gibi.gresource uv run --locked python -m gibi
 
 # Check code quality.
 lint:
@@ -43,9 +43,9 @@ check: lint format-check typecheck test
 # build and install flatpak
 flatpak-build: 
   flatpak-builder --user --install --force-clean \
-    flatpak-build io.github.mstuttgart.Pynocchio.yml
+    flatpak-build io.github.mstuttgart.Gibi.yml
 
 # run Flatpak
 flatpak-run: 
-  flatpak run io.github.mstuttgart.Pynocchio
+  flatpak run io.github.mstuttgart.Gibi
 

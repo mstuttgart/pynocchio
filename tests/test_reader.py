@@ -1,6 +1,6 @@
 import pytest
 
-from pynocchio.reader import Reader
+from gibi.reader import Reader
 
 
 def test_navigation_preserves_original_position() -> None:

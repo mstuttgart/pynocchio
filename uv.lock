@@ -420,6 +420,43 @@ wheels = [
 ]
 
 [[package]]
+name = "gibi"
+version = "5.0.0.dev0"
+source = { virtual = "." }
+dependencies = [
+    { name = "py7zr" },
+    { name = "pygobject" },
+    { name = "rarfile" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pygobject-stubs" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+    { name = "rust-just" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "py7zr", specifier = "==1.1.4" },
+    { name = "pygobject" },
+    { name = "rarfile", git = "https://github.com/mstuttgart/rarfile.git?rev=cd7c666f8d600544587d7f612a4f81534b19fa7f" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy" },
+    { name = "pygobject-stubs", specifier = ">=2.20.0" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+    { name = "rust-just", specifier = ">=1.59.0" },
+]
+
+[[package]]
 name = "inflate64"
 version = "1.0.4"
 source = { registry = "https://pypi.org/simple" }
@@ -866,43 +903,6 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/13/20718103f5e697c5b6b4d91fd32f0a4e3f4f6e3c4990ffe4d5c3bf5ec598/pygobject_stubs-2.20.0.tar.gz", hash = "sha256:fd61ebf27a893e3b162e0dfb84d80de92ef33f8fdf144298e178239934bce8df", size = 1081385, upload-time = "2026-10-19T18:38:19.621Z" }
-
-[[package]]
-name = "pynocchio"
-version = "5.0.0.dev0"
-source = { virtual = "." }
-dependencies = [
-    { name = "py7zr" },
-    { name = "pygobject" },
-    { name = "rarfile" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "pygobject-stubs" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-    { name = "rust-just" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "py7zr", specifier = "==1.1.4" },
-    { name = "pygobject" },
-    { name = "rarfile", git = "https://github.com/mstuttgart/rarfile.git?rev=cd7c666f8d600544587d7f612a4f81534b19fa7f" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy" },
-    { name = "pygobject-stubs", specifier = ">=2.20.0" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-    { name = "rust-just", specifier = ">=1.59.0" },
-]
 
 [[package]]
 name = "pyppmd"

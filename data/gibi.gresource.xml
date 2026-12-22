@@ -1,0 +1,9 @@
+<gresources>
+  <gresource prefix="/io/github/mstuttgart/Gibi">
+    <file>io.github.mstuttgart.Gibi.metainfo.xml</file>
+    <file alias="icons/scalable/apps/io.github.mstuttgart.Gibi.svg">icons/hicolor/scalable/apps/io.github.mstuttgart.Gibi.svg</file>
+    <file alias="icons/symbolic/apps/io.github.mstuttgart.Gibi-symbolic.svg">icons/hicolor/symbolic/apps/io.github.mstuttgart.Gibi-symbolic.svg</file>
+    <file>style.css</file>
+    <file>ui/window.ui</file>
+  </gresource>
+</gresources>
