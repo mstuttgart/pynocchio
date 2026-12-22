@@ -13,16 +13,16 @@
 
 <p align="center">
   <a href="https://github.com/mstuttgart/pynocchio/actions?query=workflow%3A%22Github+CI%22">
-    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/pynocchio/ci.yml?color=a6bf2e&branch=develop">
+    <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/mstuttgart/pynocchio/ci.yml?color=8FD19E&branch=develop">
   </a>
   <a style="text-decoration:none">
-    <img src="https://img.shields.io/badge/GTK-4-blue?color=a6bf2e" alt="GTK 4"/>
+    <img src="https://img.shields.io/badge/GTK-4-blue?color=8FD19E" alt="GTK 4"/>
   </a>
   <a href="https://github.com/mstuttgart/pynocchio/releases">
-    <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/mstuttgart/pynocchio/total.svg?color=a6bf2e">
+    <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/mstuttgart/pynocchio/total.svg?color=8FD19E">
   </a>
   <a href="https://github.com/mstuttgart/pynocchio/blob/develop/LICENSE">
-    <img alt="License" src="https://img.shields.io/github/license/mstuttgart/pynocchio.svg?color=a6bf2e">
+    <img alt="License" src="https://img.shields.io/github/license/mstuttgart/pynocchio.svg?color=8FD19E">
   </a>
 </p>
 
