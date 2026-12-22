@@ -34,9 +34,9 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/mstuttgart/pynocchio"
-Issues = "https://github.com/mstuttgart/pynocchio/issues"
-Changelog = "https://github.com/mstuttgart/pynocchio/blob/main/CHANGELOG"
+Repository = "https://github.com/mstuttgart/gibi"
+Issues = "https://github.com/mstuttgart/gibi/issues"
+Changelog = "https://github.com/mstuttgart/gibi/blob/develop/NEWS"
 
 [dependency-groups]
 dev = [

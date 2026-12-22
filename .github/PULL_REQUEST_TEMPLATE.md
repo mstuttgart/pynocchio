@@ -32,10 +32,10 @@ Your PR description goes here.
 -->
 
 - [ ] I've followed the [contributing guidelines][contributing-guidelines]
-- [ ] I've successfully run `make check`, all checks and tests are green
+- [ ] I've successfully run `uv run --locked just check`, all checks and tests are green
 
 <!--
   Thanks again for your contribution!
 -->
 
-[contributing-guidelines]: https://github.com/mstuttgart/pynocchio/blob/dev/CONTRIBUTING.md
+[contributing-guidelines]: https://github.com/mstuttgart/gibi/blob/develop/CONTRIBUTING.md
