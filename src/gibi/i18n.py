@@ -5,8 +5,8 @@ import locale
 import os
 from pathlib import Path
 
-DOMAIN = "pynocchio"
-localedir = str(Path(os.environ.get("PYNOCCHIO_LOCALEDIR", "build/po")).resolve())
+DOMAIN = "gibi"
+localedir = str(Path(os.environ.get("GIBI_LOCALEDIR", "build/po")).resolve())
 
 try:
     messages = locale.setlocale(locale.LC_MESSAGES, "")

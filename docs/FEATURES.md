@@ -1,6 +1,6 @@
 # Product scope
 
-The GTK4 rewrite of Pynocchio preserves the original logo, license, history and contributor credits. It is a small Linux comic reader with a minimal interface and accessible controls. Official distribution targets Flatpak and Flathub. The PyQt5 and PySide6 versions are behavioral references, not architectural templates. Start with fresh user data; no legacy data migration.
+Gibi is the GTK4 successor to Pynocchio and preserves its license, history and contributor credits. It is a small Linux comic reader with a minimal interface and accessible controls. Official distribution targets Flatpak and Flathub. The PyQt5 and PySide6 versions are behavioral references, not architectural templates. Start with fresh user data; no legacy data migration.
 
 ## Current delivery: CB7
 - Open a local CBZ (ZIP), CBT (uncompressed TAR), CBR (RAR3 and RAR5) or CB7 (7-Zip), list supported image entries in natural order, display the first page and navigate forward/backward.

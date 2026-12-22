@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from pynocchio.comic import Comic
+from gibi.comic import Comic
 
 
 def _add(archive: TarFile, name: str, data: bytes) -> None:

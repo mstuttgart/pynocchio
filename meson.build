@@ -1,10 +1,10 @@
 project(
-    'pynocchio',
+    'gibi',
     version: '5.0.0.dev0',
     meson_version: '>= 1.0.0',
 )
 
-application_id = 'io.github.mstuttgart.Pynocchio'
+application_id = 'io.github.mstuttgart.Gibi'
 
 
 message(meson.project_name())
@@ -21,32 +21,32 @@ message(py.get_install_dir())
 
 py.install_sources(
     [
-        'src/pynocchio/__init__.py',
-        'src/pynocchio/__main__.py',
-        'src/pynocchio/application.py',
-        'src/pynocchio/comic.py',
-        'src/pynocchio/i18n.py',
-        'src/pynocchio/reader.py',
-        'src/pynocchio/window.py',
+        'src/gibi/__init__.py',
+        'src/gibi/__main__.py',
+        'src/gibi/application.py',
+        'src/gibi/comic.py',
+        'src/gibi/i18n.py',
+        'src/gibi/reader.py',
+        'src/gibi/window.py',
     ],
-    subdir: 'pynocchio',
+    subdir: 'gibi',
 )
 
 py.install_sources(
     [
-        'src/pynocchio/formats/__init__.py',
-        'src/pynocchio/formats/archive.py',
-        'src/pynocchio/formats/cbz.py',
-        'src/pynocchio/formats/cbt.py',
-        'src/pynocchio/formats/cb7.py',
-        'src/pynocchio/formats/cbr.py',
+        'src/gibi/formats/__init__.py',
+        'src/gibi/formats/archive.py',
+        'src/gibi/formats/cbz.py',
+        'src/gibi/formats/cbt.py',
+        'src/gibi/formats/cb7.py',
+        'src/gibi/formats/cbr.py',
     ],
-    subdir: 'pynocchio/formats',
+    subdir: 'gibi/formats',
 )
 
 conf = configuration_data()
 
-resource_file = get_option('prefix') / get_option('datadir') / 'pynocchio' / 'pynocchio.gresource'
+resource_file = get_option('prefix') / get_option('datadir') / 'gibi' / 'gibi.gresource'
 
 conf.set('PYTHON', py.full_path())
 conf.set('MODULE_NAME', meson.project_name())
@@ -54,8 +54,8 @@ conf.set('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 conf.set('RESOURCE_FILE', resource_file)
 
 configure_file(
-    input: 'data/pynocchio.in',
-    output: 'pynocchio',
+    input: 'data/gibi.in',
+    output: 'gibi',
     configuration: conf,
     install: true,
     install_dir: get_option('bindir'),
@@ -93,13 +93,13 @@ metainfo = i18n.merge_file(
 )
 
 gnome.compile_resources(
-    'pynocchio',
-    'data/pynocchio.gresource.xml',
+    'gibi',
+    'data/gibi.gresource.xml',
     source_dir: 'data',
     dependencies: metainfo,
     gresource_bundle: true,
     install: true,
-    install_dir: get_option('datadir') / 'pynocchio',
+    install_dir: get_option('datadir') / 'gibi',
 )
 
 

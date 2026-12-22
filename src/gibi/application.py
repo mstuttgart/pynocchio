@@ -4,23 +4,23 @@ from collections.abc import Sequence
 
 import gi
 
-from pynocchio.i18n import _
-from pynocchio.window import GENERAL_SHORTCUTS, PynocchioMainWindow
+from gibi.i18n import _
+from gibi.window import GENERAL_SHORTCUTS, GibiMainWindow
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402  # pyright: ignore[reportMissingModuleSource]
 
-APPLICATION_ID = "io.github.mstuttgart.Pynocchio"
+APPLICATION_ID = "io.github.mstuttgart.Gibi"
 
 
-class PynocchioApplication(Adw.Application):
+class GibiApplication(Adw.Application):
     def __init__(self) -> None:
         super().__init__(application_id=APPLICATION_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
 
         new_window = Gio.SimpleAction.new("new-window", None)
-        new_window.connect("activate", lambda *_: PynocchioMainWindow(application=self).present())
+        new_window.connect("activate", lambda *_: GibiMainWindow(application=self).present())
         self.add_action(new_window)
 
         about = Gio.SimpleAction.new("about", None)
@@ -36,7 +36,7 @@ class PynocchioApplication(Adw.Application):
 
     def _show_about(self, action: Gio.SimpleAction, parameter: GLib.Variant | None) -> None:
         dialog = Adw.AboutDialog.new_from_appdata(
-            f"/io/github/mstuttgart/Pynocchio/{APPLICATION_ID}.metainfo.xml"
+            f"/io/github/mstuttgart/Gibi/{APPLICATION_ID}.metainfo.xml"
         )
 
         dialog.set_copyright("Copyright © 2014-2025 Michell Stuttgart")
@@ -71,7 +71,7 @@ class PynocchioApplication(Adw.Application):
         window = self.get_active_window()
 
         if window is None:
-            window = PynocchioMainWindow(application=self)
+            window = GibiMainWindow(application=self)
 
         window.present()
 
@@ -79,16 +79,16 @@ class PynocchioApplication(Adw.Application):
         empty = [
             window
             for window in self.get_windows()
-            if isinstance(window, PynocchioMainWindow) and window.comic is None
+            if isinstance(window, GibiMainWindow) and window.comic is None
         ]
 
         for file in files:
-            window = empty.pop(0) if empty else PynocchioMainWindow(application=self)
+            window = empty.pop(0) if empty else GibiMainWindow(application=self)
             window.open_file(file)
             window.present()
 
     def do_window_removed(self, window: Gtk.Window) -> None:
-        if isinstance(window, PynocchioMainWindow):
+        if isinstance(window, GibiMainWindow):
             window.release_resources()
 
         Adw.Application.do_window_removed(self, window)

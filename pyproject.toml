@@ -1,5 +1,5 @@
 [project]
-name = "pynocchio"
+name = "gibi"
 version = "5.0.0.dev0"
 description = "A simple and distraction-free comic book reader for Linux"
 readme = "README.md"
@@ -88,7 +88,7 @@ addopts = "-ra --strict-markers --strict-config"
 
 [tool.coverage.run]
 branch = true
-source = ["pynocchio"]
+source = ["gibi"]
 patch = ["subprocess"]
 
 [tool.coverage.report]

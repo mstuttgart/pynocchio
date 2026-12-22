@@ -10,9 +10,9 @@ import gi
 from py7zr.exceptions import AbsolutePathError, ArchiveError, PasswordRequired
 from rarfile.errors import Error as RarError
 
-from pynocchio.comic import Comic
-from pynocchio.i18n import _
-from pynocchio.reader import Reader
+from gibi.comic import Comic
+from gibi.i18n import _
+from gibi.reader import Reader
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -51,7 +51,7 @@ _COMIC_ERRORS = (
 class PagePicture(Gtk.Picture):
     """Let the viewport measure the scrolling axis from the fitted axis."""
 
-    __gtype_name__ = "PynocchioPagePicture"
+    __gtype_name__ = "GibiPagePicture"
 
     fit_height = False
 
@@ -76,9 +76,9 @@ def _weak_callback[T](method: Callable[..., T], *bound: object, expired: T) -> C
     return invoke
 
 
-@Gtk.Template(resource_path="/io/github/mstuttgart/Pynocchio/ui/window.ui")
-class PynocchioMainWindow(Adw.ApplicationWindow):
-    __gtype_name__ = "PynocchioMainWindow"
+@Gtk.Template(resource_path="/io/github/mstuttgart/Gibi/ui/window.ui")
+class GibiMainWindow(Adw.ApplicationWindow):
+    __gtype_name__ = "GibiMainWindow"
 
     def __init__(self, application: Adw.Application) -> None:
         super().__init__(application=application)

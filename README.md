@@ -2,10 +2,10 @@
 <h1 align="center">
   <br>
   <a href="https://github.com/mstuttgart/pynocchio">
-    <img src="./data/artwork/logo.svg" alt="Pynocchio Logo" width="20%"/>
+    <img src="./data/icons/hicolor/scalable/apps/io.github.mstuttgart.Gibi.svg" alt="Gibi Logo" width="20%"/>
   </a>
   <br>
-  Pynocchio
+  Gibi
   <br>
 </h1>
 
@@ -42,7 +42,7 @@
 </p>
 
 > [!IMPORTANT]
-> This branch contains the ongoing development of Pynocchio 5.0.
+> This branch contains the ongoing development of Gibi 5.0, the successor to Pynocchio.
 >
 > The application is being rewritten using Python, GTK4 and libadwaita, with a focus on simplicity, maintainability, performance and native Linux desktop integration.
 >
@@ -83,12 +83,10 @@ remote. The GNOME 51 Platform and matching SDK provide Python, PyGObject,
 GTK 4, libadwaita and the Meson build tools. No host Python environment
 or uv is needed for this build.
 
-If you installed the earlier experimental Nocchio Flatpak, remove it first.
-Flatpak treats Pynocchio as a separate application because its ID changed.
-
-```sh
-flatpak uninstall --user io.github.mstuttgart.Nocchio
-```
+Gibi is a separate installation from previous Pynocchio and experimental
+Nocchio versions. It does not import their settings or bookmarks, and it does
+not remove their data. You may need to select Gibi as the default application
+for comic files and grant portal access again.
 
 From the repository root, install the runtime and SDK, then build and
 install the current checkout for your user. The build replaces the contents
@@ -96,8 +94,8 @@ of the dedicated `flatpak-build/` directory.
 
 ```sh
 flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51
-flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgart.Pynocchio.yml
-flatpak run io.github.mstuttgart.Pynocchio
+flatpak-builder --user --install --force-clean flatpak-build io.github.mstuttgart.Gibi.yml
+flatpak run io.github.mstuttgart.Gibi
 ```
 
 Use **Open** to select a CBZ, CBT, CBR or CB7 through the desktop portal. The sandbox has
@@ -105,7 +103,7 @@ no general access to your files or the network. Repeat the builder command
 to test local changes. To remove the experimental app, run
 
 ```sh
-flatpak uninstall --user io.github.mstuttgart.Pynocchio
+flatpak uninstall --user io.github.mstuttgart.Gibi
 ```
 
 For native development, install `bsdtar` (libarchive), GNU gettext and the GTK and AppStream gettext rules. Run `uv run --locked just setup` once, then
@@ -113,8 +111,8 @@ For native development, install `bsdtar` (libarchive), GNU gettext and the GTK a
 
 ## Translations
 
-Pynocchio follows the desktop locale and falls back to English. To preview
-Brazilian Portuguese with the locale installed, close all Pynocchio windows
+Gibi follows the desktop locale and falls back to English. To preview
+Brazilian Portuguese with the locale installed, close all Gibi windows
 and run `LC_ALL=pt_BR.UTF-8 LANGUAGE=pt_BR uv run --locked just run`.
 
 Keep English source strings in `_()` in Python and mark GTK labels with
@@ -123,15 +121,15 @@ repository root after setup, extract the template, merge changes into the
 catalogs, review fuzzy and untranslated entries, then validate and build.
 
 ```sh
-meson compile -C build pynocchio-pot
-meson compile -C build pynocchio-update-po
+meson compile -C build gibi-pot
+meson compile -C build gibi-update-po
 msgfmt --check --statistics -o /dev/null po/pt_BR.po
-msgcmp po/pt_BR.po po/pynocchio.pot
+msgcmp po/pt_BR.po po/gibi.pot
 uv run --locked just build
 ```
 
 To add a language, extract the template first. Run
-`msginit --input=po/pynocchio.pot --locale=LOCALE --output-file=po/LOCALE.po`
+`msginit --input=po/gibi.pot --locale=LOCALE --output-file=po/LOCALE.po`
 with the locale code substituted for `LOCALE`. Add the code to `po/LINGUAS`,
 translate the catalog, and run `meson setup --reconfigure build`. Repeat the
 validation commands for the new language. Commit the PO file and language
@@ -139,7 +137,7 @@ list. Meson generates the template and compiled catalogs locally.
 
 ## Opening comics
 
-Open one or more local CBZ, CBT, CBR or CB7 files with Pynocchio from your file
+Open one or more local CBZ, CBT, CBR or CB7 files with Gibi from your file
 manager. Each file opens in a separate window, reusing empty windows first.
 Flatpak forwards selected files through the document portal.
 

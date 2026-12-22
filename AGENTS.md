@@ -1,6 +1,6 @@
 # Agent instructions
 
-Pynocchio is a small, maintainable Linux comic reader built with Python, GTK4 and libadwaita. Prefer simple, explicit solutions and the Unix philosophy. The maintainer approves each delivery.
+Gibi is a small, maintainable Linux comic reader built with Python, GTK4 and libadwaita. Prefer simple, explicit solutions and the Unix philosophy. The maintainer approves each delivery.
 
 ## Scope, Design and Architectural Awareness
 - Read the task and relevant files; consult docs/FEATURES.md, docs/ARCHITECTURE.md and docs/ROADMAP.md only as needed. Do not repeatedly audit the entire repository.
@@ -46,7 +46,7 @@ Pynocchio is a small, maintainable Linux comic reader built with Python, GTK4 an
 
 ## Proportionate robustness
 
-- Pynocchio is a comic reader, not a general-purpose archive manager.
+- Gibi is a comic reader, not a general-purpose archive manager.
 - Prioritize common, well-formed comic archives and real-world usage.
 - Delegate archive parsing, decompression and integrity checking to the selected libraries.
 - Prefer handling expected operation failures over adding preventive validation for uncommon archive structures.

@@ -11,42 +11,42 @@ from zipfile import ZipFile
 import gi
 import pytest
 
-from pynocchio.reader import Reader
+from gibi.reader import Reader
 
 if TYPE_CHECKING:
-    from pynocchio.application import PynocchioApplication
-    from pynocchio.window import PynocchioMainWindow
+    from gibi.application import GibiApplication
+    from gibi.window import GibiMainWindow
 
 
 @pytest.fixture(scope="module")
-def app() -> "PynocchioApplication":
-    if not Path("build/pynocchio.gresource").exists():
+def app() -> "GibiApplication":
+    if not Path("build/gibi.gresource").exists():
         pytest.skip("Requires built application resources")
 
     gi.require_version("Gdk", "4.0")
     from gi.repository import Gdk, Gio
 
-    Gio.resources_register(Gio.Resource.load("build/pynocchio.gresource"))
+    Gio.resources_register(Gio.Resource.load("build/gibi.gresource"))
 
-    from pynocchio.application import PynocchioApplication
+    from gibi.application import GibiApplication
 
     if Gdk.Display.get_default() is None:
         pytest.skip("Requires a GTK display")
 
-    app = PynocchioApplication()
+    app = GibiApplication()
     app.set_flags(app.get_flags() | Gio.ApplicationFlags.NON_UNIQUE)
     app.register()
     return app
 
 
 @pytest.fixture
-def window(app: "PynocchioApplication") -> Iterator["PynocchioMainWindow"]:
-    from pynocchio.window import PynocchioMainWindow
+def window(app: "GibiApplication") -> Iterator["GibiMainWindow"]:
+    from gibi.window import GibiMainWindow
 
     app.activate()
 
     window = app.get_active_window()
-    assert isinstance(window, PynocchioMainWindow)
+    assert isinstance(window, GibiMainWindow)
 
     try:
         yield window
@@ -78,8 +78,23 @@ def book(tmp_path: Path) -> Path:
     return comic
 
 
+def test_application_identity_and_about(app: "GibiApplication", window: "GibiMainWindow") -> None:
+    from gi.repository import Adw
+
+    assert app.get_application_id() == "io.github.mstuttgart.Gibi"
+    assert window.__gtype__.name == "GibiMainWindow"
+    assert window.picture.__gtype__.name == "GibiPagePicture"
+
+    app.activate_action("about", None)
+    dialog = window.get_visible_dialog()
+
+    assert isinstance(dialog, Adw.AboutDialog)
+    assert dialog.get_application_name() == "Gibi"
+    dialog.close()
+
+
 def test_navigation_actions_preserve_state_on_load_failure(
-    window: "PynocchioMainWindow", book: Path
+    window: "GibiMainWindow", book: Path
 ) -> None:
     from gi.repository import Gio, GLib
 
@@ -114,7 +129,7 @@ def test_navigation_actions_preserve_state_on_load_failure(
     assert window.reader == Reader(3)
 
 
-def test_rectangular_page_fitting(window: "PynocchioMainWindow", book: Path) -> None:
+def test_rectangular_page_fitting(window: "GibiMainWindow", book: Path) -> None:
     from gi.repository import Gio, GLib, Gtk
 
     window.open_file(Gio.File.new_for_path(str(book)))
@@ -141,7 +156,7 @@ def test_rectangular_page_fitting(window: "PynocchioMainWindow", book: Path) -> 
     assert picture.get_paintable() == texture
 
 
-def test_same_window_replacement(window: "PynocchioMainWindow", tmp_path: Path) -> None:
+def test_same_window_replacement(window: "GibiMainWindow", tmp_path: Path) -> None:
     from gi.repository import Gio
 
     original = tmp_path / "original.cbz"
@@ -186,7 +201,7 @@ def test_same_window_replacement(window: "PynocchioMainWindow", tmp_path: Path) 
         second.read_page(0)
 
 
-def test_page_selector_and_home_shortcut(window: "PynocchioMainWindow", book: Path) -> None:
+def test_page_selector_and_home_shortcut(window: "GibiMainWindow", book: Path) -> None:
     from gi.repository import Gio, Gtk
 
     window.open_file(Gio.File.new_for_path(str(book)))
@@ -222,7 +237,7 @@ def test_page_selector_and_home_shortcut(window: "PynocchioMainWindow", book: Pa
     assert window.reader == Reader(3)
 
 
-def test_fullscreen_header(window: "PynocchioMainWindow", monkeypatch: pytest.MonkeyPatch) -> None:
+def test_fullscreen_header(window: "GibiMainWindow", monkeypatch: pytest.MonkeyPatch) -> None:
     from gi.repository import Gtk
 
     toolbar = window.toolbar_view
@@ -258,11 +273,11 @@ def test_fullscreen_header(window: "PynocchioMainWindow", monkeypatch: pytest.Mo
 
 
 def test_external_open_and_window_actions(
-    app: "PynocchioApplication", window: "PynocchioMainWindow", book: Path
+    app: "GibiApplication", window: "GibiMainWindow", book: Path
 ) -> None:
     from gi.repository import Gio, GLib
 
-    from pynocchio.window import PynocchioMainWindow
+    from gibi.window import GibiMainWindow
 
     app.activate()
     assert app.get_windows() == [window]
@@ -286,7 +301,7 @@ def test_external_open_and_window_actions(
     assert len(app.get_windows()) == 2
 
     other = next(item for item in app.get_windows() if item != window)
-    assert isinstance(other, PynocchioMainWindow)
+    assert isinstance(other, GibiMainWindow)
     assert other.comic is not None and window.comic is not None
     assert other.comic is not window.comic
     assert other.picture.get_paintable() != window.picture.get_paintable()
@@ -316,7 +331,7 @@ def test_external_open_and_window_actions(
     assert other.reader == Reader(3, 2)
 
 
-def test_encrypted_member_recovery(window: "PynocchioMainWindow", book: Path) -> None:
+def test_encrypted_member_recovery(window: "GibiMainWindow", book: Path) -> None:
     from gi.repository import Gio
 
     with ZipFile(book) as source:
@@ -364,15 +379,15 @@ def test_encrypted_member_recovery(window: "PynocchioMainWindow", book: Path) ->
 
 
 def test_closed_window_is_released(
-    app: "PynocchioApplication", window: "PynocchioMainWindow", book: Path
+    app: "GibiApplication", window: "GibiMainWindow", book: Path
 ) -> None:
     from gi.repository import Gio, GLib
 
-    from pynocchio.window import PynocchioMainWindow
+    from gibi.window import GibiMainWindow
 
     app.activate_action("new-window", None)
     other = next(item for item in app.get_windows() if item != window)
-    assert isinstance(other, PynocchioMainWindow)
+    assert isinstance(other, GibiMainWindow)
     assert other.get_mapped()
 
     other.open_file(Gio.File.new_for_path(str(book)))

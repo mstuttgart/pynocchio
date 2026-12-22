@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.mstuttgart.Pynocchio</id>
+  <id>io.github.mstuttgart.Gibi</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <name>Pynocchio</name>
+  <name>Gibi</name>
   <summary>A simple comic book reader</summary>
   <developer id="io.github.mstuttgart">
     <name translate="no">Michell Stuttgart</name>
   </developer>
   <description>
-    <p>Pynocchio is a lightweight comic book reader for Linux, designed to provide a simple and distraction-free reading experience.</p>
+    <p>Gibi is a lightweight comic book reader for Linux, designed to provide a simple and distraction-free reading experience.</p>
     <p>Features:</p>
     <ul>
       <li>Support for CBZ, CBR, CBT and CB7 files.</li>
@@ -35,7 +35,7 @@
       <image type="source">https://raw.githubusercontent.com/mstuttgart/pynocchio/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-03.png</image>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">io.github.mstuttgart.Pynocchio.desktop</launchable>
+  <launchable type="desktop-id">io.github.mstuttgart.Gibi.desktop</launchable>
   <url type="homepage">https://github.com/mstuttgart/pynocchio</url>
   <url type="bugtracker">https://github.com/mstuttgart/pynocchio/issues</url>
   <content_rating type="oars-1.1"/>

@@ -1,0 +1,1 @@
+"""Gibi comic book reader."""

@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Pynocchio
+Name=Gibi
 Comment=A simple comic book reader
-Exec=pynocchio %F
+Exec=gibi %F
 MimeType=application/vnd.comicbook+zip;application/x-cbz;application/x-cbt;application/vnd.comicbook-rar;application/x-cbr;application/x-cb7;
-Icon=io.github.mstuttgart.Pynocchio
+Icon=io.github.mstuttgart.Gibi
 Terminal=false
 Categories=Graphics;Viewer;
 Keywords=Comic;CBZ;CBT;CBR;CB7;Reader;

@@ -1,1 +1,0 @@
-"""Pynocchio comic book reader."""
