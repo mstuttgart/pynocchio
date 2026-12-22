@@ -1,4 +1,4 @@
-"""Main application window"""
+"""Main application window."""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -63,7 +63,12 @@ class PagePicture(Gtk.Picture):
 
 
 def _weak_callback[T](method: Callable[..., T], *bound: object, expired: T) -> Callable[..., T]:
-    """Keep window-owned actions and widgets from retaining their window."""
+    """Keep window-owned actions and widgets from retaining their window.
+
+    Hold the bound method weakly but retain the arguments prepended to GTK's
+    arguments. If the receiver is gone, return expired (False to let a
+    shortcut propagate, None for callbacks without a result).
+    """
     reference = WeakMethod(method)
 
     def invoke(*args: object) -> T:
@@ -78,6 +83,8 @@ def _weak_callback[T](method: Callable[..., T], *bound: object, expired: T) -> C
 
 @Gtk.Template(resource_path="/io/github/mstuttgart/Gibi/ui/window.ui")
 class GibiMainWindow(Adw.ApplicationWindow):
+    """Own one window's comic, displayed page and reading controls."""
+
     __gtype_name__ = "GibiMainWindow"
 
     def __init__(self, application: Adw.Application) -> None:
@@ -142,6 +149,9 @@ class GibiMainWindow(Adw.ApplicationWindow):
         if mode not in ("window", "width", "height"):
             return
 
+        # PagePicture derives height from fitted width and vice versa.
+        # Allow natural size on the scrolling axis only. Fitting the whole
+        # page uses the minimum size on both axes.
         self.picture.fit_height = mode == "height"
         self.picture.queue_resize()
 
@@ -212,6 +222,7 @@ class GibiMainWindow(Adw.ApplicationWindow):
         )
 
     def _exit_fullscreen(self, widget: Gtk.Widget, args: GLib.Variant | None) -> bool:
+        """Defer Escape to active dialogs, menus and the page selector."""
         if not self.is_fullscreen() or self._interaction_active():
             return False
 
@@ -221,6 +232,8 @@ class GibiMainWindow(Adw.ApplicationWindow):
 
     def _setup_navigation(self) -> None:
         controller = Gtk.ShortcutController()
+        # Capture reading keys before focused widgets can consume them.
+        # _read_shortcut decides when to leave them to the current interaction.
         controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
         self.navigation_actions: dict[str, Gio.SimpleAction] = {}
 
@@ -244,6 +257,11 @@ class GibiMainWindow(Adw.ApplicationWindow):
     def _read_shortcut(
         self, action: Gio.SimpleAction, widget: Gtk.Widget, args: GLib.Variant | None
     ) -> bool:
+        """Defer to GTK without a reader or during menu, dialog or text input.
+
+        Otherwise consume the key even at a page boundary where the action
+        is disabled. The result indicates key handling, not a page change.
+        """
         if (
             self.reader is None
             or self._interaction_active()
@@ -303,6 +321,12 @@ class GibiMainWindow(Adw.ApplicationWindow):
         self.open_file(file)
 
     def open_file(self, file: Gio.File) -> None:
+        """Replace the comic only after displaying the local file's first page.
+
+        Keep the current comic on handled open or display failures. Close a
+        failed candidate after a first-page error, or close the previous
+        comic before taking ownership of the successful candidate.
+        """
         local_path = file.get_path()
 
         if local_path is None:
@@ -371,10 +395,17 @@ class GibiMainWindow(Adw.ApplicationWindow):
         self._navigate_to(target)
 
     def _navigate_to(self, target: Reader) -> None:
+        """Try a proposed position without reloading the current page."""
         if self.comic is not None and target != self.reader:
             self._show_page(self.comic, target)
 
     def _show_page(self, comic: Comic, reader: Reader) -> bool:
+        """Return whether the requested page was displayed.
+
+        Handled read or decode errors leave the displayed page and position
+        unchanged. On success, update the reader, image and navigation controls
+        and reset scrolling. The caller manages the comic's lifetime.
+        """
         try:
             data = comic.read_page(reader.index)
             texture = Gdk.Texture.new_from_bytes(GLib.Bytes.new(data))
@@ -400,6 +431,12 @@ class GibiMainWindow(Adw.ApplicationWindow):
         return True
 
     def release_resources(self) -> None:
+        """Release the comic and image and detach the manually parented menu.
+
+        Call on window removal only. The reader is not reset for reuse.
+        """
+        # The native PropertyAction targets its own window. Weak Python
+        # callbacks alone cannot break this reference cycle.
         self.remove_action("fullscreen")
         self.context_menu.unparent()
 

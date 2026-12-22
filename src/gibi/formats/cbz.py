@@ -6,6 +6,12 @@ from .archive import Archive, ArchiveEntry
 
 
 class Cbz(Archive):
+    """Read ZIP members by ZipInfo so duplicate names remain distinct.
+
+    Unsupported ZIP versions raise BadZipFile on open. Encrypted members,
+    unsupported compression and zlib errors raise BadZipFile on read.
+    """
+
     def __init__(self, path: Path) -> None:
         try:
             self._archive = ZipFile(path)

@@ -7,7 +7,15 @@ from .archive import Archive, ArchiveEntry
 
 
 class Cbr(Archive):
+    """Read unencrypted, non-solid RAR archives with bsdtar.
+
+    Duplicate names and bsdtar pattern matching can affect member selection
+    even with strict parsing and CRC checks.
+    """
+
     def __init__(self, path: Path) -> None:
+        # These process-wide rarfile settings select bsdtar and avoid
+        # temporary archives during page reads.
         config.USE_EXTRACT_HACK = 0
         tool_setup(unrar=False, unar=False, bsdtar=True, sevenzip=False, force=True)
         self._archive = RarFile(path, errors="strict", crc_check=True)

@@ -5,6 +5,12 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Reader:
+    """Represent an immutable page position, independent of page loading.
+
+    Construction raises ValueError unless the zero-based index falls within
+    a positive page count. The displayed page number is one-based.
+    """
+
     page_count: int
     index: int = 0
 
@@ -17,6 +23,7 @@ class Reader:
         return self.index + 1
 
     def move(self, offset: int) -> "Reader":
+        """Propose a relative move, keeping this position if it would cross a boundary."""
         target = self.index + offset
 
         if 0 <= target < self.page_count:
@@ -25,7 +32,11 @@ class Reader:
         return self
 
     def select_page(self, text: str) -> "Reader | None":
-        """Return the requested one-based position, or None for invalid input."""
+        """Return the requested one-based position, or None for invalid input.
+
+        Accept only decimal digits without surrounding whitespace and a
+        page number within the document.
+        """
         if not text.isdecimal():
             return None
 

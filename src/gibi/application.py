@@ -16,6 +16,8 @@ APPLICATION_ID = "io.github.mstuttgart.Gibi"
 
 
 class GibiApplication(Adw.Application):
+    """Manage reading windows and application-wide actions."""
+
     def __init__(self) -> None:
         super().__init__(application_id=APPLICATION_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
 
@@ -66,7 +68,7 @@ class GibiApplication(Adw.Application):
         dialog.present(self.get_active_window())
 
     def do_activate(self) -> None:
-        """Activate the application."""
+        """Present the active window or create one if none is active."""
 
         window = self.get_active_window()
 
@@ -76,6 +78,10 @@ class GibiApplication(Adw.Application):
         window.present()
 
     def do_open(self, files: Sequence[Gio.File], n_files: int, hint: str) -> None:
+        """Present a separate window for each file, even after a handled open error.
+
+        Reuse each initially empty window at most once per request.
+        """
         empty = [
             window
             for window in self.get_windows()
@@ -88,6 +94,7 @@ class GibiApplication(Adw.Application):
             window.present()
 
     def do_window_removed(self, window: Gtk.Window) -> None:
+        """Release reading resources when GTK removes a window from the application."""
         if isinstance(window, GibiMainWindow):
             window.release_resources()
 
