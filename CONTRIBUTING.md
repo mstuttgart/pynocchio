@@ -3,6 +3,33 @@
 Start with the [reading guide](docs/FEATURES.md), [architecture](docs/ARCHITECTURE.md)
 and [roadmap](docs/ROADMAP.md). Run commands from the repository root.
 
+## Development conventions
+
+Write code, comments, docstrings, documentation and pull requests in English.
+Follow [PEP 8](https://peps.python.org/pep-0008/) with the project's
+[Ruff settings](pyproject.toml). Follow the existing type annotation style
+and check changes with mypy in strict mode.
+
+- Give each function or class a clear responsibility. Prefer straightforward
+  implementations, the standard library and existing dependencies. Keep
+  reading logic independent of GTK.
+- Group related statements together. Use blank lines between independent
+  guards and distinct steps such as setup, validation, computation, side
+  effects and returning a result. Separate control flow from unrelated work
+  while keeping related clauses together. Use spacing to clarify intent
+  before adding comments. Review the grouping after formatting and avoid
+  unrelated whitespace changes.
+- Use concise [PEP 257](https://peps.python.org/pep-0257/) docstrings for
+  contracts such as ownership, failure behavior and return values. Use
+  comments to explain non-obvious decisions. Update affected documentation
+  when behavior or contracts change.
+- Let archive libraries handle parsing and integrity checks. Handle expected
+  failures without hiding programming errors. Release resources safely and
+  preserve the current page when a replacement fails. Use real examples to
+  guide compatibility fixes.
+- Test the behavior or contract that changed. For a regression, reproduce
+  the failure in a focused test.
+
 ## Native development
 
 Install the following on Linux.
@@ -113,19 +140,38 @@ The manifest pins Python dependencies and includes architecture-specific
 wheels for x86_64 and aarch64. When updating the SDK or Python dependencies,
 check both sets against the runtime Python ABI (currently CPython 3.14).
 
+## Maintaining NEWS
+
+Update [NEWS](NEWS) for user-visible changes, significant fixes, compatibility
+changes and migration steps. Describe what readers will notice and any action
+they need to take. Group related changes under the release marked
+`(unreleased)` until publication. Leave routine internal work in Git history.
+
 ## Submitting changes
 
 1. Check [existing issues](https://github.com/mstuttgart/gibi/issues).
    Discuss scope, new dependencies and changes to behavior or architecture
    with the maintainer first.
-2. Create a focused branch from `develop`. Keep reading logic independent
-   of GTK. Include regression tests where relevant and update Meson when
-   adding installed modules.
-3. Run the checks above. Rebuild after resource or build changes.
-4. Use an imperative commit subject with a component prefix, such as
-   `docs: Explain local Flatpak builds`. Open a pull request against
-   `develop` describing the purpose, design decisions, dependencies,
-   validation, remaining manual checks and limitations. Wait for maintainer review.
+2. Branch from `develop` and keep the contribution small enough to review
+   as one change. Update Meson when adding installed modules.
+3. Rebuild after resource or build changes and run the
+   [checks and tests](#checks-and-tests).
+4. Open a pull request against `develop`. Summarize the purpose, changes,
+   relevant design decisions, dependencies, actual validation results,
+   outstanding manual checks and known limitations. Wait for maintainer review.
+
+### Commit messages
+
+Use `component: Imperative description` for new commit subjects. Choose
+a component that helps readers locate the change.
+
+- `window: Preserve the current page when opening a comic fails`
+- `docs: Explain local Flatpak builds`
+
+Use the body to explain non-obvious motivations or trade-offs. Leave
+existing history intact.
+
+## GNOME references
 
 Refer to the [GNOME Human Interface Guidelines](https://developer.gnome.org/hig/),
 [accessibility checklist](https://developer.gnome.org/hig/guidelines/accessibility.html)
