@@ -44,8 +44,9 @@ class Cb7(Archive):
     def read(self, entry: ArchiveEntry) -> bytes:
         """Extract one member into a fresh in-memory writer.
 
-        Translate EOF and LZMA extraction errors and missing output keys
-        to ArchiveError. The declared size does not strictly limit memory use.
+        Translate EOFError and LZMAError during extraction to ArchiveError.
+        Raise ValueError if the requested name is missing from the output.
+        The declared size does not strictly limit memory use.
         """
         member = self._members[entry.index]
         factory = BytesIOFactory(member.uncompressed)
