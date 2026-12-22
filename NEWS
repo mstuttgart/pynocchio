@@ -1,0 +1,22 @@
+Gibi 5.0 (unreleased)
+=====================
+
+Gibi succeeds Pynocchio with a new GTK 4 and libadwaita interface.
+
+- Open local CBZ, CBT (uncompressed TAR), CBR (RAR3 and RAR5) and CB7
+  comics in independent windows, including from the file manager.
+- Read JPEG, PNG and WebP pages in natural filename order. Jump to a
+  page, use keyboard shortcuts or read fullscreen. Fit pages to the
+  window, width or height.
+- Use the interface in English or Brazilian Portuguese.
+
+Encrypted comics and solid RAR and 7-Zip archives are unsupported.
+Large comics may pause the interface while loading.
+
+Migration
+---------
+
+Gibi installs separately from Pynocchio and experimental Nocchio builds.
+It leaves their data in place and does not import settings or bookmarks.
+You may need to select Gibi as your default comic reader and grant file
+access again through the desktop portal.

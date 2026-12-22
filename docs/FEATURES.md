@@ -1,20 +1,38 @@
-# Product scope
+# Reading comics
 
-Gibi is the GTK4 successor to Pynocchio and preserves its license, history and contributor credits. It is a small Linux comic reader with a minimal interface and accessible controls. Official distribution targets Flatpak and Flathub. The PyQt5 and PySide6 versions are behavioral references, not architectural templates. Start with fresh user data; no legacy data migration.
+Use **Open** (Ctrl+O) to replace the comic in the current window or
+**New Window** (Ctrl+N) to start another. Opening multiple files from
+the file manager reuses empty windows first, then creates one window
+per remaining file. Canceling or failing to open a comic keeps the
+previous page visible.
 
-## Current delivery: CB7
-- Open a local CBZ (ZIP), CBT (uncompressed TAR), CBR (RAR3 and RAR5) or CB7 (7-Zip), list supported image entries in natural order, display the first page and navigate forward/backward.
-- Preserve aspect ratio and handle cancellation, empty archives, invalid files and page boundaries. Keep the current comic and page visible if opening or reading fails.
-- Read only requested page data; do not extract an archive to disk.
-- CBR supports stored and individually compressed pages. Reject solid, encrypted and password-protected archives. Duplicate or conflicting member names can cause repeated pages or read failures. Pattern characters in compressed names may cause failed or incorrect selection even with integrity checks enabled.
-- CB7 supports stored and non-solid compressed pages with unique regular-file names. Reject encrypted and password-protected archives. A page can fail to load if py7zr sanitizes its name.
+## Navigation
 
-## Proposed stable 5.0 scope
-CBZ, CBT, CBR, CB7 and PDF; single-page reading; fit width/height/window; page selection, keyboard navigation and fullscreen; responsive reading and bounded resource use; desktop file opening, MIME integration, system appearance, translations and Flatpak distribution. Validate exact scope before release. PDF backend selection remains open.
+| Action | Shortcut |
+| --- | --- |
+| Previous or next page | Left or Right, Shift+Space or Space |
+| First or last page | Home or End |
+| Enter a page number | Ctrl+G |
+| Toggle fullscreen | F11 |
+| Show shortcuts | Ctrl+? |
+| Close window or quit Gibi | Ctrl+W or Ctrl+Q |
 
-## Later
-Recent files, reading progress, bookmarks, double-page and manga modes, manual zoom, thumbnails, reading metadata from `ComicInfo.xml` and `MetronInfo.xml`, rotation, image directories, adjacent documents, continuous reading and export. These are candidates, not commitments. No database until a feature needs it.
+Select the page counter to jump to a page. The main menu lets you fit
+the page to the window, width or height while preserving its proportions.
+In fullscreen, move the pointer to the top edge to reveal the header.
+Escape leaves fullscreen once menus and dialogs are closed.
 
-## Reading performance
+## File limitations
 
-The reader indexes JPEG, PNG and WebP filenames. Archive indexing, page reads and image decoding temporarily run synchronously on the GTK thread. Large or highly compressed pages may pause the interface and consume substantial memory. Only the requested page is read, with no page cache. Reassess robustness before stable release. Defer resource limits, asynchronous loading and caching until representative tests justify them.
+See [supported comics](../README.md#supported-comics). Pages appear in
+natural filename order, so page 2 comes before page 10.
+
+- CBR supports stored and individually compressed pages. Duplicate or
+  conflicting names can cause repeated pages or read failures. Pattern
+  characters in compressed names such as `page[2].jpg` can select the
+  wrong page or prevent it from loading.
+- CB7 requires unique file names. Some pages cannot be read if the
+  extraction library changes their names.
+
+Gibi reads pages on demand. Large archives and highly compressed pages
+can temporarily pause the interface or use substantial memory.
