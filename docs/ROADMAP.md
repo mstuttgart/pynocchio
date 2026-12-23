@@ -22,6 +22,21 @@ for the unreleased changes and [Features](FEATURES.md) for current limits.
   migration guidance. Assess responsiveness and memory use with representative
   comics before deciding on resource limits, asynchronous loading or caching.
 
+## Pending interface checks on GNOME
+
+Orca, physical touch (including hybrid input) and virtual keyboard testing
+are not required for the 5.0 release.
+
+- Check what Orca reads in English and Brazilian Portuguese. Use the results
+  to decide whether page context or page change announcements need work.
+- Test a physical touchscreen and switching between touch and a pointer.
+  Check page selection with the virtual keyboard open.
+- Check enlarged text with typical comic page counts. In virtual tests,
+  five-digit counters pushed the minimum window width above 360 pixels.
+- Verify selection and cancellation in the external file chooser on very
+  small displays. Its frame exceeded the 360 × 294 test display, but whether
+  users could reach all controls remains unverified.
+
 ## Open decisions
 
 PDF support was proposed separately. Its backend and release timing

@@ -16,6 +16,8 @@ def test_brazilian_portuguese_catalog(tmp_path: Path) -> None:
 
     translate = gettext.translation("gibi", tmp_path, languages=["pt_BR"]).gettext
     assert translate("Fit to Window") == "Ajustar à janela"
+    assert translate("Open Comic") == "Abrir quadrinho"
+    assert translate("Could not open this comic") == "Não foi possível abrir este quadrinho"
     assert translate("Could not read this page") == "Não foi possível ler esta página"
     assert translate("About Gibi") == "Sobre o Gibi"
 

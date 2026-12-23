@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gibi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 21:53-0300\n"
-"PO-Revision-Date: 2026-12-20 21:53-0300\n"
+"POT-Creation-Date: 2026-12-23 08:01-0300\n"
+"PO-Revision-Date: 2026-12-23 08:01-0300\n"
 "Last-Translator: Pynocchio project\n"
 "Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
@@ -30,11 +30,11 @@ msgstr "Quadrinho;CBZ;CBT;CBR;CB7;Leitor;"
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:12
 msgid ""
-"Gibi is a lightweight comic book reader for Linux, designed to provide "
-"a simple and distraction-free reading experience."
+"Gibi is a lightweight comic book reader for Linux, designed to provide a "
+"simple and distraction-free reading experience."
 msgstr ""
-"O Gibi é um leitor de quadrinhos leve para Linux, desenvolvido para "
-"oferecer uma experiência de leitura simples e sem distrações."
+"O Gibi é um leitor de quadrinhos leve para Linux, desenvolvido para oferecer "
+"uma experiência de leitura simples e sem distrações."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:13
 msgid "Features:"
@@ -80,7 +80,7 @@ msgstr "Navegação entre páginas com o título oculto"
 msgid "A comic page fitted to the window width"
 msgstr "Página de quadrinhos ajustada à largura da janela"
 
-#: data/ui/window.ui:9 src/gibi/window.py:22
+#: data/ui/window.ui:9 src/gibi/window.py:23
 msgid "New Window"
 msgstr "Nova janela"
 
@@ -100,7 +100,7 @@ msgstr "Ajustar à altura"
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
-#: data/ui/window.ui:38 src/gibi/window.py:25
+#: data/ui/window.ui:38 src/gibi/window.py:26
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos de teclado"
 
@@ -108,11 +108,11 @@ msgstr "Atalhos de teclado"
 msgid "About Gibi"
 msgstr "Sobre o Gibi"
 
-#: data/ui/window.ui:82 data/ui/window.ui:84 src/gibi/window.py:31
+#: data/ui/window.ui:82 data/ui/window.ui:84 src/gibi/window.py:32
 msgid "Previous Page"
 msgstr "Página anterior"
 
-#: data/ui/window.ui:93 src/gibi/window.py:35
+#: data/ui/window.ui:93 src/gibi/window.py:36
 msgid "Go to Page"
 msgstr "Ir para a página"
 
@@ -124,7 +124,7 @@ msgstr "Número da página"
 msgid "Go"
 msgstr "Ir"
 
-#: data/ui/window.ui:137 data/ui/window.ui:139 src/gibi/window.py:32
+#: data/ui/window.ui:137 data/ui/window.ui:139 src/gibi/window.py:33
 msgid "Next Page"
 msgstr "Próxima página"
 
@@ -132,70 +132,71 @@ msgstr "Próxima página"
 msgid "Open"
 msgstr "Abrir"
 
-#: data/ui/window.ui:160
-msgid "Main Menu"
-msgstr "Menu principal"
-
-#: data/ui/window.ui:174
-msgid "No Comic Open"
-msgstr "Nenhum quadrinho aberto"
-
-#: data/ui/window.ui:175
-msgid "Open a comic book to start reading"
-msgstr "Abra um quadrinho para começar a ler"
-
-#: data/ui/window.ui:180 src/gibi/window.py:23 src/gibi/window.py:267
+#: data/ui/window.ui:154 data/ui/window.ui:181 src/gibi/window.py:24
+#: src/gibi/window.py:374
 msgid "Open Comic"
 msgstr "Abrir quadrinho"
 
-#: src/gibi/application.py:45
+#: data/ui/window.ui:161
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: data/ui/window.ui:175
+msgid "No Comic Open"
+msgstr "Nenhum quadrinho aberto"
+
+#: data/ui/window.ui:176
+msgid "Open a comic book to start reading"
+msgstr "Abra um quadrinho para começar a ler"
+
+#: src/gibi/application.py:47
 msgid "Contributors"
 msgstr "Colaboradores"
 
-#: src/gibi/window.py:24
+#: src/gibi/window.py:25
 msgid "Toggle Fullscreen"
 msgstr "Alternar tela cheia"
 
-#: src/gibi/window.py:26
+#: src/gibi/window.py:27
 msgid "Close Window"
 msgstr "Fechar janela"
 
-#: src/gibi/window.py:27
+#: src/gibi/window.py:28
 msgid "Quit"
 msgstr "Sair"
 
-#: src/gibi/window.py:33
+#: src/gibi/window.py:34
 msgid "First Page"
 msgstr "Primeira página"
 
-#: src/gibi/window.py:34
+#: src/gibi/window.py:35
 msgid "Last Page"
 msgstr "Última página"
 
-#: src/gibi/window.py:236
+#: src/gibi/window.py:343
 msgid "General"
 msgstr "Geral"
 
-#: src/gibi/window.py:237
+#: src/gibi/window.py:344
 msgid "Navigation"
 msgstr "Navegação"
 
-#: src/gibi/window.py:259
+#: src/gibi/window.py:366
 msgid "Comic books (*.cbz, *.cbr, *.cbt, *.cb7)"
 msgstr "Quadrinhos (*.cbz, *.cbr, *.cbt, *.cb7)"
 
-#: src/gibi/window.py:275
+#: src/gibi/window.py:382
 msgid "Could not select a comic"
 msgstr "Não foi possível selecionar um quadrinho"
 
-#: src/gibi/window.py:285
+#: src/gibi/window.py:398
 msgid "Choose a local comic file"
 msgstr "Escolha um arquivo de quadrinhos local"
 
-#: src/gibi/window.py:293
-msgid "Could not open comic or no supported pages"
-msgstr "Não foi possível abrir o quadrinho ou nenhuma página é compatível"
+#: src/gibi/window.py:406
+msgid "Could not open this comic"
+msgstr "Não foi possível abrir este quadrinho"
 
-#: src/gibi/window.py:358
+#: src/gibi/window.py:478
 msgid "Could not read this page"
 msgstr "Não foi possível ler esta página"
