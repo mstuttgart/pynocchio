@@ -3,6 +3,8 @@ Gibi 5.0 (unreleased)
 
 Gibi succeeds Pynocchio with a new GTK 4 and libadwaita interface.
 
+- Keep fullscreen controls visible after touching the page. A themed
+  background keeps them readable over light and dark artwork.
 - Open local CBZ, CBT (uncompressed TAR), CBR (RAR3 and RAR5) and CB7
   comics in independent windows, including from the file manager.
 - Read JPEG, PNG and WebP pages in natural filename order. Jump to a

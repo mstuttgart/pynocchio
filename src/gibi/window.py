@@ -164,9 +164,16 @@ class GibiMainWindow(Adw.ApplicationWindow):
         self.add_action(Gio.PropertyAction.new("fullscreen", self, "fullscreened"))
         self.connect("notify::fullscreened", self._fullscreen_changed)
         self._pointer_in_header = False
+        self._using_touch = False
+
+        # Observe the press before child widgets handle it, without claiming the sequence.
+        touch = Gtk.GestureClick(touch_only=True)
+        touch.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        touch.connect("pressed", _weak_callback(self._touch_pressed, expired=None))
+        self.add_controller(touch)
 
         motion = Gtk.EventControllerMotion()
-        motion.connect("enter", _weak_callback(self._pointer_moved, expired=None))
+        motion.connect("enter", _weak_callback(self._pointer_entered, expired=None))
         motion.connect("motion", _weak_callback(self._pointer_moved, expired=None))
         motion.connect("leave", _weak_callback(self._pointer_left, expired=None))
         self.toolbar_view.add_controller(motion)
@@ -187,12 +194,32 @@ class GibiMainWindow(Adw.ApplicationWindow):
         )
         self.add_controller(controller)
 
+    def _touch_pressed(self, *_: object) -> None:
+        """Keep controls available across touch release and fullscreen entry."""
+        self._using_touch = True
+        self._update_header()
+
     def _fullscreen_changed(self, *_: object) -> None:
         self._pointer_in_header = False
-        self.toolbar_view.set_extend_content_to_top_edge(self.is_fullscreen())
+        fullscreen = self.is_fullscreen()
+        if not fullscreen:
+            self._using_touch = False
+
+        self.toolbar_view.set_top_bar_style(
+            Adw.ToolbarStyle.RAISED if fullscreen else Adw.ToolbarStyle.FLAT
+        )
+        self.toolbar_view.set_extend_content_to_top_edge(fullscreen)
         self._update_header()
 
     def _pointer_moved(self, controller: Gtk.EventControllerMotion, x: float, y: float) -> None:
+        # Touch can also generate pointer crossings and motion.
+        device = controller.get_current_event_device()
+        if device is not None and device.get_source() == Gdk.InputSource.MOUSE:
+            self._using_touch = False
+
+        self._pointer_entered(controller, x, y)
+
+    def _pointer_entered(self, controller: Gtk.EventControllerMotion, x: float, y: float) -> None:
         if not self.is_fullscreen():
             return
 
@@ -208,6 +235,7 @@ class GibiMainWindow(Adw.ApplicationWindow):
     def _update_header(self, *_: object) -> None:
         self.toolbar_view.set_reveal_top_bars(
             not self.is_fullscreen()
+            or self._using_touch
             or self._pointer_in_header
             or self.menu_button.get_active()
             or self.page_selector.get_active()

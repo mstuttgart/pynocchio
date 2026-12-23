@@ -5,7 +5,7 @@ import weakref
 from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 import gi
@@ -270,6 +270,56 @@ def test_fullscreen_header(window: "GibiMainWindow", monkeypatch: pytest.MonkeyP
     window.notify("fullscreened")
     assert not toolbar.get_extend_content_to_top_edge()
     assert toolbar.get_reveal_top_bars()
+
+
+def test_fullscreen_touch(
+    window: "GibiMainWindow", book: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from gi.repository import Adw, Gdk, Gio, Gtk
+
+    window.open_file(Gio.File.new_for_path(str(book)))
+    toolbar = window.toolbar_view
+    touch = next(
+        controller
+        for controller in window.observe_controllers()
+        if isinstance(controller, Gtk.GestureClick) and controller.get_touch_only()
+    )
+    motion = Mock(spec=Gtk.EventControllerMotion)
+    device = motion.get_current_event_device.return_value
+
+    # Touch can start in the menu before fullscreen is requested.
+    touch.emit("pressed", 1, 100, 100)
+    monkeypatch.setattr(window, "is_fullscreen", lambda: True)
+    window.notify("fullscreened")
+    assert toolbar.get_top_bar_style() == Adw.ToolbarStyle.RAISED
+    assert toolbar.get_reveal_top_bars()
+
+    device.get_source.return_value = Gdk.InputSource.MOUSE
+    window._pointer_moved(motion, 100, 150)
+    assert not toolbar.get_reveal_top_bars()
+
+    touch.emit("pressed", 1, 100, 100)
+    touch.emit("released", 1, 100, 100)
+    device.get_source.return_value = Gdk.InputSource.TOUCHSCREEN
+    window._pointer_moved(motion, 100, 150)
+    window._pointer_left(motion)
+    assert toolbar.get_reveal_top_bars()
+
+    window.page_selector.popup()
+    device.get_source.return_value = Gdk.InputSource.MOUSE
+    window._pointer_moved(motion, 100, 150)
+    assert toolbar.get_reveal_top_bars()
+    window.page_selector.popdown()
+    assert not toolbar.get_reveal_top_bars()
+
+    touch.emit("pressed", 1, 100, 100)
+    monkeypatch.setattr(window, "is_fullscreen", lambda: False)
+    window.notify("fullscreened")
+    assert toolbar.get_top_bar_style() == Adw.ToolbarStyle.FLAT
+
+    monkeypatch.setattr(window, "is_fullscreen", lambda: True)
+    window.notify("fullscreened")
+    assert not toolbar.get_reveal_top_bars()
 
 
 def test_external_open_and_window_actions(
