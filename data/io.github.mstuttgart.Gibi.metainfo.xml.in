@@ -27,11 +27,11 @@
       <image type="source">https://raw.githubusercontent.com/mstuttgart/gibi/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-01.png</image>
     </screenshot>
     <screenshot>
-      <caption>Page navigation with the title hidden</caption>
+      <caption>Page navigation below the comic title</caption>
       <image type="source">https://raw.githubusercontent.com/mstuttgart/gibi/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-02.png</image>
     </screenshot>
     <screenshot>
-      <caption>A comic page fitted to the window width</caption>
+      <caption>The start screen with no comic open</caption>
       <image type="source">https://raw.githubusercontent.com/mstuttgart/gibi/084d59b7493e07918e38e32e2955d1bf6fff3cc7/.github/screenshot-03.png</image>
     </screenshot>
   </screenshots>

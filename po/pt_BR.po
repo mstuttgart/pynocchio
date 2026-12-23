@@ -73,12 +73,12 @@ msgid "A full comic page fitted to the window"
 msgstr "Página inteira de quadrinhos ajustada à janela"
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:30
-msgid "Page navigation with the title hidden"
-msgstr "Navegação entre páginas com o título oculto"
+msgid "Page navigation below the comic title"
+msgstr "Navegação entre páginas abaixo do título do quadrinho"
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:34
-msgid "A comic page fitted to the window width"
-msgstr "Página de quadrinhos ajustada à largura da janela"
+msgid "The start screen with no comic open"
+msgstr "Tela inicial sem nenhum quadrinho aberto"
 
 #: data/ui/window.ui:9 src/gibi/window.py:23
 msgid "New Window"
