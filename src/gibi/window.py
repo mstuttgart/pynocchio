@@ -403,7 +403,7 @@ class GibiMainWindow(Adw.ApplicationWindow):
         try:
             comic = Comic(path)
         except _COMIC_ERRORS:
-            self.overlay.add_toast(Adw.Toast(title=_("Could not open comic or no supported pages")))
+            self.overlay.add_toast(Adw.Toast(title=_("Could not open this comic")))
             return
 
         if not self._show_page(comic, Reader(comic.page_count)):

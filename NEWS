@@ -3,6 +3,8 @@ Gibi 5.0 (unreleased)
 
 Gibi succeeds Pynocchio with a new GTK 4 and libadwaita interface.
 
+- The header’s Open button now shows an “Open Comic” tooltip. If a comic
+  fails to open, Gibi shows a shorter message and keeps the current page.
 - Press Space to activate a focused button or turn the page while reading.
   F10 now opens the main menu even when the fullscreen header is hidden.
 - Keep fullscreen controls visible after touching the page. A themed
