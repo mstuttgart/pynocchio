@@ -10,8 +10,14 @@ fit it to your window or switch to fullscreen.
 
 ## Supported comics
 
-Open local **CBZ** (ZIP), **CBT** (uncompressed TAR), **CBR** (RAR3 or RAR5)
-and **CB7** (7-Zip) files containing JPEG, PNG or WebP pages. Encrypted
+Open local
+
+- **CBZ** (ZIP)
+- **CBT** (uncompressed TAR)
+- **CBR** (RAR3 or RAR5)
+- **CB7** (7-Zip) 
+
+files containing JPEG, PNG or WebP pages. Encrypted
 comics and solid RAR or 7-Zip archives are unsupported. See the
 [reading guide](docs/FEATURES.md) for shortcuts and filename limitations.
 
