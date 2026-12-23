@@ -201,18 +201,46 @@ def test_same_window_replacement(window: "GibiMainWindow", tmp_path: Path) -> No
         second.read_page(0)
 
 
-def test_page_selector_and_home_shortcut(window: "GibiMainWindow", book: Path) -> None:
-    from gi.repository import Gio, Gtk
+def _activate_shortcut(window: "GibiMainWindow", key: str) -> bool:
+    """Invoke the window shortcut directly, without synthesizing a key event."""
+    from gi.repository import Gtk
 
-    window.open_file(Gio.File.new_for_path(str(book)))
-    home = next(
+    action = next(
         shortcut.get_action()
         for controller in window.observe_controllers()
         if isinstance(controller, Gtk.ShortcutController)
         for shortcut in controller
-        if shortcut.get_trigger().to_string() == "Home"
+        if shortcut.get_trigger().to_string() == key
     )
+    return bool(action.activate(Gtk.ShortcutActionFlags.EXCLUSIVE, window, None))
 
+
+def test_space_defers_to_buttons(window: "GibiMainWindow", tmp_path: Path) -> None:
+    from gi.repository import Gio
+
+    book = tmp_path / "pages.cbz"
+    with ZipFile(book, "w") as archive:
+        archive.writestr("1.png", _png(2, 3))
+        archive.writestr("2.png", _png(2, 3))
+
+    window.open_file(Gio.File.new_for_path(str(book)))
+    for button in (window.page_selector, window.menu_button):
+        assert button.grab_focus()
+        assert not _activate_shortcut(window, "space")
+
+    assert _activate_shortcut(window, "Right")
+    assert window.reader == Reader(2, 1)
+    assert _activate_shortcut(window, "Home")
+    assert window.scroller.grab_focus()
+    assert _activate_shortcut(window, "space")
+    assert _activate_shortcut(window, "space")
+    assert window.reader == Reader(2, 1)
+
+
+def test_page_selector_and_home_shortcut(window: "GibiMainWindow", book: Path) -> None:
+    from gi.repository import Gio
+
+    window.open_file(Gio.File.new_for_path(str(book)))
     assert window.activate_action("win.go-to", None)
     assert window.page_popover.get_visible()
     window.page_input.set_text("4")
@@ -229,11 +257,11 @@ def test_page_selector_and_home_shortcut(window: "GibiMainWindow", book: Path) -
 
     assert window.activate_action("win.go-to", None)
     assert window.page_popover.get_visible()
-    assert not home.activate(Gtk.ShortcutActionFlags.EXCLUSIVE, window, None)
+    assert not _activate_shortcut(window, "Home")
     assert window.reader == Reader(3, 2)
 
     window.page_popover.popdown()
-    assert home.activate(Gtk.ShortcutActionFlags.EXCLUSIVE, window, None)
+    assert _activate_shortcut(window, "Home")
     assert window.reader == Reader(3)
 
 
@@ -270,6 +298,30 @@ def test_fullscreen_header(window: "GibiMainWindow", monkeypatch: pytest.MonkeyP
     window.notify("fullscreened")
     assert not toolbar.get_extend_content_to_top_edge()
     assert toolbar.get_reveal_top_bars()
+
+
+def test_fullscreen_menu_shortcut(
+    window: "GibiMainWindow", book: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from gi.repository import Gio
+
+    window.open_file(Gio.File.new_for_path(str(book)))
+    assert not _activate_shortcut(window, "F10")
+
+    monkeypatch.setattr(window, "is_fullscreen", lambda: True)
+    window.notify("fullscreened")
+    assert _activate_shortcut(window, "F10")
+    assert window.menu_button.get_active()
+    assert window.toolbar_view.get_reveal_top_bars()
+    assert not window._exit_fullscreen(window, None)
+
+    window.menu_button.popdown()
+    assert not window.toolbar_view.get_reveal_top_bars()
+
+    # Simulate the focus restored by a dialog opened from the menu.
+    assert window.menu_button.grab_focus()
+    window.notify("visible-dialog")
+    assert window.get_focus() == window.scroller
 
 
 def test_fullscreen_touch(

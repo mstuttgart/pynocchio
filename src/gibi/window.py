@@ -163,6 +163,7 @@ class GibiMainWindow(Adw.ApplicationWindow):
     def _setup_fullscreen(self) -> None:
         self.add_action(Gio.PropertyAction.new("fullscreen", self, "fullscreened"))
         self.connect("notify::fullscreened", self._fullscreen_changed)
+        self.connect("notify::visible-dialog", _weak_callback(self._dialog_changed, expired=None))
         self._pointer_in_header = False
         self._using_touch = False
 
@@ -190,6 +191,12 @@ class GibiMainWindow(Adw.ApplicationWindow):
             Gtk.Shortcut.new(
                 Gtk.KeyvalTrigger.new(Gdk.KEY_Escape, Gdk.ModifierType(0)),
                 Gtk.CallbackAction.new(_weak_callback(self._exit_fullscreen, expired=False)),
+            )
+        )
+        controller.add_shortcut(
+            Gtk.Shortcut.new(
+                Gtk.KeyvalTrigger.new(Gdk.KEY_F10, Gdk.ModifierType(0)),
+                Gtk.CallbackAction.new(_weak_callback(self._fullscreen_menu, expired=False)),
             )
         )
         self.add_controller(controller)
@@ -249,6 +256,31 @@ class GibiMainWindow(Adw.ApplicationWindow):
             or self.menu_button.get_active()
         )
 
+    def _dialog_changed(self, *_: object) -> None:
+        """Avoid restoring focus to a menu button hidden while a dialog was open."""
+        focus = self.get_focus()
+        if (
+            self.get_visible_dialog() is None
+            and not self.toolbar_view.get_reveal_top_bars()
+            and focus is not None
+            and focus.is_ancestor(self.header_bar)
+        ):
+            self.stack.child_focus(Gtk.DirectionType.TAB_FORWARD)
+
+    def _fullscreen_menu(self, widget: Gtk.Widget, args: GLib.Variant | None) -> bool:
+        """Handle F10 only when GTK cannot reach the hidden primary menu."""
+        if (
+            not self.is_fullscreen()
+            or self.toolbar_view.get_reveal_top_bars()
+            or self._interaction_active()
+        ):
+            return False
+
+        self.toolbar_view.set_reveal_top_bars(True)
+        self.menu_button.popup()
+
+        return True
+
     def _exit_fullscreen(self, widget: Gtk.Widget, args: GLib.Variant | None) -> bool:
         """Defer Escape to active dialogs, menus and the page selector."""
         if not self.is_fullscreen() or self._interaction_active():
@@ -272,28 +304,33 @@ class GibiMainWindow(Adw.ApplicationWindow):
             self.add_action(action)
             self.navigation_actions[name] = action
 
-            callback = Gtk.CallbackAction.new(
-                _weak_callback(self._read_shortcut, action, expired=False)
-            )
-
             for accelerator in accelerators.split():
+                callback = Gtk.CallbackAction.new(
+                    _weak_callback(self._read_shortcut, action, accelerator, expired=False)
+                )
                 trigger = Gtk.ShortcutTrigger.parse_string(accelerator)
                 controller.add_shortcut(Gtk.Shortcut.new(trigger, callback))
 
         self.add_controller(controller)
 
     def _read_shortcut(
-        self, action: Gio.SimpleAction, widget: Gtk.Widget, args: GLib.Variant | None
+        self,
+        action: Gio.SimpleAction,
+        accelerator: str,
+        widget: Gtk.Widget,
+        args: GLib.Variant | None,
     ) -> bool:
-        """Defer to GTK without a reader or during menu, dialog or text input.
+        """Leave button activation, text input and active popups or dialogs to GTK.
 
         Otherwise consume the key even at a page boundary where the action
         is disabled. The result indicates key handling, not a page change.
         """
+        focus = self.get_focus()
         if (
             self.reader is None
             or self._interaction_active()
-            or isinstance(self.get_focus(), Gtk.Text)
+            or isinstance(focus, Gtk.Text)
+            or (accelerator == "space" and isinstance(focus, Gtk.Button))
         ):
             return False
 
