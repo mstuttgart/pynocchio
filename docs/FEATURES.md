@@ -19,7 +19,10 @@ previous page visible.
 
 Select the page counter to jump to a page. The main menu lets you fit
 the page to the window, width or height while preserving its proportions.
+
 In fullscreen, move the pointer to the top edge to reveal the header.
+Touch the page to show the controls and keep them visible after you lift
+your finger. Move the mouse to restore automatic hiding.
 Escape leaves fullscreen once menus and dialogs are closed.
 
 ## File limitations
