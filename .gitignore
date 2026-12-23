@@ -33,3 +33,4 @@ flatpak-repo/
 *.swp
 *.swo
 *~
+.vscode/
