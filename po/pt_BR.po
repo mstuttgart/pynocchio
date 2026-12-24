@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gibi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 08:01-0300\n"
-"PO-Revision-Date: 2026-12-23 08:01-0300\n"
+"POT-Creation-Date: 2026-12-24 06:24-0300\n"
+"PO-Revision-Date: 2026-12-24 06:24-0300\n"
 "Last-Translator: Pynocchio project\n"
 "Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
@@ -21,8 +21,8 @@ msgstr "Gibi"
 
 #: data/io.github.mstuttgart.Gibi.desktop:4
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:7
-msgid "A simple comic book reader"
-msgstr "Um leitor de quadrinhos simples"
+msgid "Read comic books"
+msgstr "Leia quadrinhos"
 
 #: data/io.github.mstuttgart.Gibi.desktop:10
 msgid "Comic;CBZ;CBT;CBR;CB7;Reader;"
@@ -30,53 +30,45 @@ msgstr "Quadrinho;CBZ;CBT;CBR;CB7;Leitor;"
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:12
 msgid ""
-"Gibi is a lightweight comic book reader for Linux, designed to provide a "
-"simple and distraction-free reading experience."
+"Gibi lets you read your comic book collection in a clean, distraction-free "
+"interface."
 msgstr ""
-"O Gibi é um leitor de quadrinhos leve para Linux, desenvolvido para oferecer "
-"uma experiência de leitura simples e sem distrações."
+"Gibi permite ler sua coleção de quadrinhos em uma interface limpa e sem "
+"distrações."
 
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:13
-msgid "Features:"
-msgstr "Recursos:"
+#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:14
+msgid "Read CBZ, CBR, CBT and CB7 comic books."
+msgstr "Leia quadrinhos nos formatos CBZ, CBR, CBT e CB7."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:15
-msgid "Support for CBZ, CBR, CBT and CB7 files."
-msgstr "Suporte a arquivos CBZ, CBR, CBT e CB7."
+msgid "Fit pages to the window, width or height."
+msgstr "Ajuste as páginas à janela, à largura ou à altura."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:16
-msgid "Minimalist interface built with GTK4 and libadwaita."
-msgstr "Interface minimalista desenvolvida com GTK4 e libadwaita."
+msgid "Enjoy distraction-free fullscreen reading."
+msgstr "Leia em tela cheia sem distrações."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:17
-msgid "Fullscreen reading."
-msgstr "Leitura em tela cheia."
+msgid "Navigate pages using keyboard shortcuts."
+msgstr "Navegue pelas páginas usando atalhos de teclado."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:18
-msgid "Multiple page fitting modes."
-msgstr "Vários modos de ajuste de página."
+msgid "Read different comics in independent windows."
+msgstr "Leia diferentes quadrinhos em janelas independentes."
 
 #: data/io.github.mstuttgart.Gibi.metainfo.xml.in:19
-msgid "Keyboard navigation and direct page selection."
-msgstr "Navegação pelo teclado e seleção direta de páginas."
+msgid "Read your local collection offline."
+msgstr "Leia sua coleção local sem conexão com a internet."
 
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:20
-msgid "Independent reading windows."
-msgstr "Janelas de leitura independentes."
-
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:21
-msgid "Offline reading."
-msgstr "Leitura offline."
-
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:26
+#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:24
 msgid "A full comic page fitted to the window"
 msgstr "Página inteira de quadrinhos ajustada à janela"
 
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:30
+#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:28
 msgid "Page navigation below the comic title"
 msgstr "Navegação entre páginas abaixo do título do quadrinho"
 
-#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:34
+#: data/io.github.mstuttgart.Gibi.metainfo.xml.in:32
 msgid "The start screen with no comic open"
 msgstr "Tela inicial sem nenhum quadrinho aberto"
 
