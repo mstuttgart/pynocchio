@@ -41,5 +41,7 @@ Copyright (C) 2014-2025 by Michell Stuttgart
 Gibi is licensed under the [GNU GPL version 3 only](LICENSE).
 See About Gibi for contributor credits.
 
-The screenshots feature [Pepper&Carrot](https://www.peppercarrot.com/)
-by David Revoy, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The first two AppStream screenshots show pages from
+[Pepper&Carrot, episode 17](https://www.peppercarrot.com/en/webcomic/ep17_A-Fresh-Start.html)
+by David Revoy (English translation by Alex Gryson), scaled to fit the window.
+The comic is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
